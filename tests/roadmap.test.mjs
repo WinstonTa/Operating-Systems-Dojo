@@ -18,3 +18,5 @@ test('exam 1 Batch 2 rows link the new CPU and concurrency lessons',()=>{
 })
 
 test('Exam 2 links all Batch 3 lessons without claiming full exam coverage',()=>{const exam=read('exam-roadmap')[1];const ids=new Set(exam.units.flatMap(u=>u.lessonIds));for(const id of ['deadlock-resources','deadlock-graphs','deadlock-recovery','bankers-algorithm','deadlock-prevention','liveness-failures','concurrency-bug-patterns','postgres-deadlock','linux-lockdep'])assert.ok(ids.has(id),id);assert.ok(exam.units.every(u=>u.status==='partial'||u.status==='planned'||u.status==='optional'))})
+
+test('Exam 3 links every Batch 4 lesson and retains file-system reading scope',()=>{const exam=read('exam-roadmap')[2],ids=new Set(exam.units.flatMap(u=>u.lessonIds));for(const group of read('curriculum').groups.filter(g=>['io-systems','storage-devices','crash-storage'].includes(g.id)))for(const id of group.lessonIds)assert.ok(ids.has(id),id);assert.equal(exam.units.find(u=>u.title==='Optional Fast File System reading').status,'optional')})

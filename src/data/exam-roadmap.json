@@ -370,46 +370,69 @@
         "lessonIds": [
           "hardware-hierarchy",
           "os-structure",
-          "syscall-boundary"
+          "syscall-boundary",
+          "io-devices",
+          "io-dma",
+          "precise-interrupts",
+          "io-stack"
         ],
-        "note": "Device classes, IOMMU, precise interrupts, MSI-X and driver case studies pending."
+        "note": "Device classes, register access, DMA/IOMMU, precise interrupts and driver privilege are modeled. The case-study primary reports and USB video are not supplied."
       },
       {
         "title": "I/O software goals, data paths and buffering",
         "status": "partial",
         "lessonIds": [
           "hardware-hierarchy",
-          "intro-persistence"
+          "intro-persistence",
+          "io-dma",
+          "precise-interrupts",
+          "io-stack",
+          "io-buffering"
         ],
-        "note": "Programmed/interrupt/DMA comparison, buffering layers and spooling pending."
+        "note": "Six software goals, three data paths, buffer limits and FIFO spooling now have dedicated practice."
       },
       {
         "title": "User-space I/O and io_uring",
-        "status": "planned",
-        "lessonIds": [],
-        "note": "Shared rings, FUSE, DPDK and associated readings pending."
+        "status": "partial",
+        "lessonIds": [
+          "io-user-space"
+        ],
+        "note": "Shared submission/completion rings, FUSE, user-space fast paths and defensive monitoring context; simplified queue model, not real io_uring calls."
       },
       {
         "title": "Magnetic disks and arm scheduling",
         "status": "partial",
         "lessonIds": [
-          "hardware-hierarchy"
+          "hardware-hierarchy",
+          "disk-latency",
+          "disk-arm-scheduling"
         ],
-        "note": "FCFS, shortest seek first and elevator calculations pending."
+        "note": "Exact Q6 queue with 6 ms/cylinder: FCFS 876 ms, SSF 360 ms, LOOK-up 348 ms. Strict SCAN needs an endpoint; illustrated endpoint 49 yields 456 ms."
       },
       {
         "title": "SSDs, NVMe, RAID, partitions and stable storage",
         "status": "partial",
         "lessonIds": [
-          "intro-persistence"
+          "intro-persistence",
+          "flash-operations",
+          "flash-ftl",
+          "nvme-queues",
+          "raid-layouts",
+          "raid-parity",
+          "storage-integrity",
+          "crash-consistency",
+          "journal-recovery",
+          "journal-modes"
         ],
-        "note": "Flash translation, TRIM, NVMe queues, RAID, GPT and crash consistency pending."
+        "note": "Flash translation and GC, queues, RAID layouts/XOR, rebuild arithmetic, partition concepts and crash-consistent journaling. The handout's rebuild-error probability needs clarification; the lab explicitly states its assumptions."
       },
       {
         "title": "Clocks and time",
-        "status": "planned",
-        "lessonIds": [],
-        "note": "Y2038, monotonic and realtime clock topics pending."
+        "status": "partial",
+        "lessonIds": [
+          "io-clocks"
+        ],
+        "note": "Monotonic versus realtime timeouts, last signed 32-bit second and time64 migration caveats are modeled."
       },
       {
         "title": "Files, directory structures and path resolution",
