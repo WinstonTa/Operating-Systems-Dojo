@@ -16,6 +16,19 @@ const chapterLabel = (lesson:typeof lessons[number]) => { const source=sourceFor
 function initialProgress():string[] {
   try { const raw = window.localStorage.getItem(STORAGE); const value:unknown = raw ? JSON.parse(raw) : []; return Array.isArray(value) ? [...new Set(value.filter((x):x is string => typeof x === 'string' && challenges.some(c=>c.id===x)))] : [] } catch { return [] }
 }
+function SchedulerTimeline({model}:{model:Scenario['model']}) {
+  const ticks=String(model.Timeline??'').split(' ').filter(Boolean)
+  const arrival=String(model.Arrivals).split(',').map(Number)
+  const first=String(model['First run']).split(',')
+  const completion=String(model.Completion).split(',')
+  const remaining=String(model.Remaining).split(',')
+  return <section className="scheduler-trace" aria-label="CPU scheduling timeline">
+    <div className="panel-kicker">CPU TIMELINE · ONE CELL PER TIME UNIT</div>
+    {ticks.length?<div className="scheduler-ticks" role="list" aria-label="Executed CPU time slots">{ticks.map((job,i)=><div key={i} role="listitem" className={'scheduler-tick job-'+job} aria-label={'Time '+i+' to '+(i+1)+': '+job}><b>{job}</b><small>{i}–{i+1}</small></div>)}</div>:<p className="muted">Run a tick or finish the workload to build the timeline.</p>}
+    <div className="scheduler-table-wrap"><table className="scheduler-table"><caption>Per-job scheduling metrics</caption><thead><tr>{['Job','Arrival','Remaining','First run','Completion','Response','Turnaround'].map(label=><th key={label} scope="col">{label}</th>)}</tr></thead><tbody>{['A','B','C'].map((job,i)=><tr key={job}><th scope="row">{job}</th><td>{arrival[i]}</td><td>{remaining[i]}</td><td>{first[i]==='-'?'—':first[i]}</td><td>{completion[i]==='-'?'—':completion[i]}</td><td>{first[i]==='-'?'—':Number(first[i])-arrival[i]}</td><td>{completion[i]==='-'?'—':Number(completion[i])-arrival[i]}</td></tr>)}</tbody></table></div>
+    <p className="fineprint">Response = first run − arrival; turnaround = completion − arrival. CPU-only, zero context-switch cost model.</p>
+  </section>
+}
 function App() {
   const [lessonId,setLessonId]=useState(lessons[0].id)
   const [section,setSection]=useState<Section>('learn')
@@ -59,7 +72,7 @@ function App() {
         const c=challenges.filter(x=>x.lessonId===lesson.id)
         const count=c.filter(x=>completed.includes(x.id)).length
         return <button key={lesson.id} className={'chapter '+(view==='course'&&lesson.id===selected.id?'selected':'')} onClick={()=>switchLesson(lesson.id)} aria-current={view==='course'&&lesson.id===selected.id?'page':undefined}>
-          <span className="chapter-number">{sourceFor(lesson.references[0].sourceId).chapter||"•"}</span><span className="chapter-text"><strong>{lesson.title}</strong><small>{collectionFor(sourceFor(lesson.references[0].sourceId).collection).shortTitle} · {count}/{c.length} checks</small></span><ChevronRight size={16}/></button>
+          <span className="chapter-number" title={sourceFor(lesson.references[0].sourceId).chapter}>{(sourceFor(lesson.references[0].sourceId).chapter||'').length>5?'LEC':sourceFor(lesson.references[0].sourceId).chapter||"•"}</span><span className="chapter-text"><strong>{lesson.title}</strong><small>{collectionFor(sourceFor(lesson.references[0].sourceId).collection).shortTitle} · {count}/{c.length} checks</small></span><ChevronRight size={16}/></button>
       })}</section>})}{filtered.length===0&&<p className="muted nav-empty">No matching chapters.</p>}</nav>
       <div className="sidebar-label">REVIEW TOOLS</div><button className={'resource-nav '+(view==='exams'?'selected':'')} aria-current={view==='exams'?'page':undefined} onClick={()=>{setView('exams');setMobile(false)}}><ListChecks size={18}/> Exam review roadmap</button><div className="sidebar-label">OPTIONAL · SUPPLEMENTS</div><button className={'resource-nav '+(view==='supplements'?'selected':'')} aria-current={view==='supplements'?'page':undefined} onClick={()=>{setView('supplements');setMobile(false)}}><Terminal size={18}/> Command-line supplements</button><div className="sidebar-foot"><span className="status-dot"/> Local-first • No account required<br/><span className="foot-note">Visual models ≠ real kernel execution</span></div>
     </aside>
@@ -94,6 +107,7 @@ function App() {
               {Object.entries(scenario.model).map(([label,value])=><div key={label} className="state-card"><span>{label.toUpperCase()}</span><strong>{String(value)}</strong></div>)}
               {selected.id==='posix-shared-memory'&&<><div className="state-card"><span>NAMED OBJECT</span><strong>{scenario.nameExists?'exists':'absent'}</strong><small>shm_open / shm_unlink</small></div><div className="state-card"><span>OBJECT SIZE</span><strong>{scenario.size} B</strong><small>ftruncate</small></div><div className="state-card"><span>MAPPING</span><strong>{scenario.mapped?'mapped':'unmapped'}</strong><small>Value: {scenario.sharedValue}</small></div></>}
             </div>
+            {selected.id==='cpu-scheduling'&&<SchedulerTimeline model={scenario.model}/>}
             <div className="actions">{(availableActions[selected.id]??[]).map(([action,label])=><button key={action} onClick={()=>setScenario(current=>transition(current,action))}><Play size={14}/>{label}</button>)}</div>
             <div className="event-log"><div className="log-title"><Terminal size={15}/> EVENT TRACE</div><ol aria-live="polite">{scenario.log.map((event,i)=><li key={i}><span>{String(i).padStart(2,'0')}</span>{event}</li>)}</ol></div>
           </div>
