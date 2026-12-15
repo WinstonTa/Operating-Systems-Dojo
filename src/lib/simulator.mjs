@@ -16,7 +16,10 @@ import { deadlockModels, deadlockActions, applyDeadlock } from './simulations/de
 
 import { bugModels, bugActions, applyBugs } from './simulations/concurrency-bugs.mjs'
 
+import { ioModels, ioActions, applyIo } from './simulations/io.mjs'
+
 const domains = [
+  { models: ioModels, actions: ioActions, apply: applyIo },
   { models: bugModels, actions: bugActions, apply: applyBugs },
   { models: deadlockModels, actions: deadlockActions, apply: applyDeadlock },
   { models: classicModels, actions: classicActions, apply: applyClassic },

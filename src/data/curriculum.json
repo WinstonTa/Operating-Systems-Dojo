@@ -312,6 +312,21 @@
       "chapter": "Lockdep",
       "title": "Runtime locking correctness validator",
       "url": "https://docs.kernel.org/locking/lockdep-design.html"
+    },
+    {
+      "id": "cecs326-io",
+      "collection": "cecs326",
+      "chapter": "I/O Systems",
+      "title": "Input/Output Systems — Cornell handout",
+      "url": null,
+      "access": "course-only"
+    },
+    {
+      "id": "ostep-36",
+      "collection": "ostep",
+      "chapter": "36",
+      "title": "I/O Devices",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
     }
   ],
   "groups": [
@@ -401,6 +416,19 @@
         "process-creation",
         "process-termination",
         "program-execution"
+      ]
+    },
+    {
+      "id": "io-systems",
+      "title": "Input/output systems",
+      "lessonIds": [
+        "io-devices",
+        "io-dma",
+        "precise-interrupts",
+        "io-stack",
+        "io-buffering",
+        "io-user-space",
+        "io-clocks"
       ]
     },
     {

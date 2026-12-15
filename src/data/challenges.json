@@ -2128,5 +2128,320 @@
     "hint": "Runtime coverage matters.",
     "explanation": "It validates recorded usage and combinations, not arbitrary unseen paths.",
     "sourceType": "Original practice"
+  },
+  {
+    "id": "io-devices-q1",
+    "lessonId": "io-devices",
+    "difficulty": "foundation",
+    "prompt": "Which interface naturally supports numbered sectors?",
+    "options": [
+      "Block device",
+      "Keyboard stream",
+      "Interrupt vector"
+    ],
+    "answer": 0,
+    "hint": "Think addressable units.",
+    "explanation": "Block devices expose numbered blocks.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-devices-q2",
+    "lessonId": "io-devices",
+    "difficulty": "foundation",
+    "prompt": "What does MMIO map into address space?",
+    "options": [
+      "Only ordinary RAM",
+      "Device registers",
+      "Only executable instructions"
+    ],
+    "answer": 1,
+    "hint": "The device responds to selected addresses.",
+    "explanation": "MMIO provides register access through mapped addresses.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-devices-q3",
+    "lessonId": "io-devices",
+    "difficulty": "foundation",
+    "prompt": "What does a canonical status register indicate?",
+    "options": [
+      "The file's pathname",
+      "The CPU scheduler algorithm",
+      "Device readiness or completion"
+    ],
+    "answer": 2,
+    "hint": "The driver checks before issuing work.",
+    "explanation": "Status reports the controller state.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-dma-q1",
+    "lessonId": "io-dma",
+    "difficulty": "foundation",
+    "prompt": "What moves bulk data without CPU copying each word?",
+    "options": [
+      "DMA",
+      "A wall clock",
+      "A directory entry"
+    ],
+    "answer": 0,
+    "hint": "Think transfer engine.",
+    "explanation": "DMA performs the data movement.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-dma-q2",
+    "lessonId": "io-dma",
+    "difficulty": "foundation",
+    "prompt": "Which mechanism bounds permitted device memory accesses?",
+    "options": [
+      "Disk elevator",
+      "IOMMU mappings",
+      "Printer queue"
+    ],
+    "answer": 1,
+    "hint": "Device-side translation/protection.",
+    "explanation": "An IOMMU restricts device DMA addresses.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-dma-q3",
+    "lessonId": "io-dma",
+    "difficulty": "foundation",
+    "prompt": "Why might polling be preferable for very fast completion?",
+    "options": [
+      "Interrupts never work",
+      "It changes disk geometry",
+      "Interrupt handling overhead can exceed polling cost"
+    ],
+    "answer": 2,
+    "hint": "Compare costs.",
+    "explanation": "A short poll may be cheaper than an interrupt.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "precise-interrupts-q1",
+    "lessonId": "precise-interrupts",
+    "difficulty": "foundation",
+    "prompt": "Which property is necessary for precise restart?",
+    "options": [
+      "Later instructions have not committed",
+      "Every CPU register is zero",
+      "All devices are idle"
+    ],
+    "answer": 0,
+    "hint": "Think architectural boundary.",
+    "explanation": "Later instructions must not alter the committed state.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "precise-interrupts-q2",
+    "lessonId": "precise-interrupts",
+    "difficulty": "foundation",
+    "prompt": "What should the urgent ISR generally do?",
+    "options": [
+      "Run every long operation before acknowledging",
+      "Acknowledge quickly and defer suitable work",
+      "Reboot on every interrupt"
+    ],
+    "answer": 1,
+    "hint": "Keep the critical path short.",
+    "explanation": "Deferred work reduces time in the urgent handler.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "precise-interrupts-q3",
+    "lessonId": "precise-interrupts",
+    "difficulty": "foundation",
+    "prompt": "What do MSI-X vectors enable?",
+    "options": [
+      "Erase-block programming",
+      "File-system journaling",
+      "Separate interrupt delivery for device queues"
+    ],
+    "answer": 2,
+    "hint": "Think routing and affinity.",
+    "explanation": "Multiple vectors can be routed independently.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-stack-q1",
+    "lessonId": "io-stack",
+    "difficulty": "foundation",
+    "prompt": "Which layer translates common requests into device registers?",
+    "options": [
+      "Device driver",
+      "User formatting library only",
+      "Wall-clock service"
+    ],
+    "answer": 0,
+    "hint": "Hardware-specific knowledge.",
+    "explanation": "Drivers implement the device protocol.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-stack-q2",
+    "lessonId": "io-stack",
+    "difficulty": "foundation",
+    "prompt": "Which layer manages common naming and buffering?",
+    "options": [
+      "Device firmware only",
+      "Device-independent I/O",
+      "The disk head"
+    ],
+    "answer": 1,
+    "hint": "Common policy across devices.",
+    "explanation": "The OS supplies a uniform layer.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-stack-q3",
+    "lessonId": "io-stack",
+    "difficulty": "foundation",
+    "prompt": "Why can kernel-driver failure crash the OS?",
+    "options": [
+      "Every application has a physical disk",
+      "It disables all clocks by definition",
+      "It executes with kernel privilege"
+    ],
+    "answer": 2,
+    "hint": "Think isolation.",
+    "explanation": "Privileged errors can affect system-wide state.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-buffering-q1",
+    "lessonId": "io-buffering",
+    "difficulty": "foundation",
+    "prompt": "Why spool printer jobs?",
+    "options": [
+      "Serialize complete jobs for a dedicated device",
+      "Eliminate every storage write",
+      "Make the CPU execute in user mode"
+    ],
+    "answer": 0,
+    "hint": "Think shared submissions, exclusive output.",
+    "explanation": "The spooler queues and serializes jobs.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-buffering-q2",
+    "lessonId": "io-buffering",
+    "difficulty": "foundation",
+    "prompt": "What can double buffering overlap?",
+    "options": [
+      "Two unrelated time epochs",
+      "Filling one buffer while draining another",
+      "Two simultaneous writes to the same exclusive resource by definition"
+    ],
+    "answer": 1,
+    "hint": "Separate buffers.",
+    "explanation": "It supports producer/consumer overlap.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-buffering-q3",
+    "lessonId": "io-buffering",
+    "difficulty": "foundation",
+    "prompt": "What does a volatile buffered acknowledgment not guarantee?",
+    "options": [
+      "A request was submitted",
+      "Some bytes are in memory",
+      "Data survived power loss"
+    ],
+    "answer": 2,
+    "hint": "Volatile memory loses contents.",
+    "explanation": "Durability requires appropriate persistence guarantees.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-user-space-q1",
+    "lessonId": "io-user-space",
+    "difficulty": "foundation",
+    "prompt": "What is the role of a completion ring?",
+    "options": [
+      "Report completed operation results",
+      "Hold disk platters",
+      "Replace all file permissions"
+    ],
+    "answer": 0,
+    "hint": "The operation may finish asynchronously.",
+    "explanation": "Completion entries communicate results.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-user-space-q2",
+    "lessonId": "io-user-space",
+    "difficulty": "foundation",
+    "prompt": "What is a performance advantage of batching?",
+    "options": [
+      "Every request becomes durable",
+      "Fewer transitions per group of requests",
+      "No device ever waits"
+    ],
+    "answer": 1,
+    "hint": "Amortize entry overhead.",
+    "explanation": "Batching reduces per-request costs.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-user-space-q3",
+    "lessonId": "io-user-space",
+    "difficulty": "foundation",
+    "prompt": "What is a defensive monitoring concern?",
+    "options": [
+      "All monitoring is impossible",
+      "Every request necessarily creates a process",
+      "Observing only traditional syscall paths can miss asynchronous operations"
+    ],
+    "answer": 2,
+    "hint": "Coverage must match the actual path.",
+    "explanation": "Security monitoring needs suitable coverage of asynchronous I/O.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-clocks-q1",
+    "lessonId": "io-clocks",
+    "difficulty": "foundation",
+    "prompt": "Which clock is appropriate for an elapsed timeout?",
+    "options": [
+      "CLOCK_MONOTONIC",
+      "A manually adjusted calendar",
+      "A disk track number"
+    ],
+    "answer": 0,
+    "hint": "It should not jump with calendar changes.",
+    "explanation": "Use a monotonic time source.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-clocks-q2",
+    "lessonId": "io-clocks",
+    "difficulty": "foundation",
+    "prompt": "When is the last representable signed 32-bit Unix second?",
+    "options": [
+      "January 1 2000",
+      "2038-01-19 03:14:07 UTC",
+      "2038-01-19 03:14:08 UTC"
+    ],
+    "answer": 1,
+    "hint": "2^31−1 seconds.",
+    "explanation": "The following second exceeds the signed range.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "io-clocks-q3",
+    "lessonId": "io-clocks",
+    "difficulty": "foundation",
+    "prompt": "What must mitigation address?",
+    "options": [
+      "Only the display font",
+      "Only the motherboard clock",
+      "Kernel, user-space ABI and persisted time representations"
+    ],
+    "answer": 2,
+    "hint": "All layers can store a timestamp.",
+    "explanation": "A 64-bit kernel alone cannot fix legacy representations.",
+    "sourceType": "Original practice"
   }
 ]

@@ -1709,6 +1709,253 @@
     ]
   },
   {
+    "id": "io-devices",
+    "title": "Device classes and register interfaces",
+    "eyebrow": "Block devices, streams and MMIO",
+    "objective": "Distinguish block and character interfaces and trace a canonical device command.",
+    "concept": "Block devices expose addressable fixed-sized blocks; character devices commonly expose streams. TCP is a stream interface but not ordinarily a character device node. A device controller offers registers for status, command and data; its firmware implements the device-specific protocol. The CPU may use special I/O instructions or memory-mapped I/O (MMIO), where addresses select device registers instead of RAM. Device registers may have side effects and require platform-appropriate access and ordering. OSTEP uses a bus hierarchy to explain cost and speed: memory connects closely to CPUs, with PCIe and peripheral interconnects serving devices. The toy controller accepts a command only when ready and after data is staged.",
+    "example": "A driver checks ready status, stages a word, issues a command and checks completion. Issuing another command while busy is rejected.",
+    "prediction": "Does reading an MMIO status address necessarily read ordinary RAM?",
+    "answer": "No. The mapped address selects a device register; accesses can have device-specific effects.",
+    "lab": "Read status, stage data, start the device, try a second command, then complete it.",
+    "takeaways": [
+      "Block interfaces support random addressing; stream interfaces need not.",
+      "Status, command and data registers form a device protocol.",
+      "MMIO is not an ordinary memory buffer."
+    ],
+    "challengeIds": [
+      "io-devices-q1",
+      "io-devices-q2",
+      "io-devices-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§II, p. 3"
+        ]
+      },
+      {
+        "sourceId": "ostep-36",
+        "locators": [
+          "§§36.1–36.3, 36.6; Figs. 36.1–36.3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "io-dma",
+    "title": "Polling, interrupts, DMA and IOMMU",
+    "eyebrow": "CPU work versus device work",
+    "objective": "Compare CPU overhead and distinguish transfer offload from isolation.",
+    "concept": "Polling repeatedly checks status. Interrupt-driven completion lets the CPU do other work while the device operates, but interrupts themselves have overhead; fast devices may benefit from polling or batching. Programmed I/O (PIO) uses the CPU to move data; DMA offloads data transfer to a controller after setup. Polling/interrupts describe completion notification, while PIO/DMA describe movement; they can be combined. An IOMMU translates and constrains device DMA addresses, analogous to CPU memory protection, provided mappings and hardware are configured correctly. The handout's Thunderclap example motivates limiting peripheral trust; this is a defensive toy with an authorized buffer, not an attack simulation. Model: four units, polling costs one CPU check plus one transfer per unit, interrupt-driven PIO costs one handler and transfer per unit, DMA costs setup and final interrupt only.",
+    "example": "For four units, the toy DMA controller does four transfers independently; CPU counts two setup/completion operations, versus eight check/copy operations for polling PIO. A DMA request outside the mapped buffer is denied.",
+    "prediction": "Does enabling DMA alone constrain the addresses a device can access?",
+    "answer": "No. DMA offloads transfer; an IOMMU and correct mappings constrain it.",
+    "lab": "Choose polling PIO, interrupt PIO or DMA; advance units, inspect CPU work, and test an out-of-range request.",
+    "takeaways": [
+      "DMA and interrupts solve different overheads.",
+      "Interrupt batching trades latency for overhead.",
+      "IOMMU isolation depends on correct configuration."
+    ],
+    "challengeIds": [
+      "io-dma-q1",
+      "io-dma-q2",
+      "io-dma-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§II, §V, pp. 3–4; Q2"
+        ]
+      },
+      {
+        "sourceId": "ostep-36",
+        "locators": [
+          "§§36.3–36.5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "precise-interrupts",
+    "title": "Precise interrupts and deferred work",
+    "eyebrow": "Restartable architectural state",
+    "objective": "Explain the four precise-interrupt properties and the handler/deferred-work split.",
+    "concept": "A precise interrupt presents a consistent architectural boundary: the PC is saved, all earlier instructions have completed, later instructions have not committed, and the state of the instruction at the saved PC is known. The architecture defines whether an instruction is restarted or resumed after the boundary. Device notification passes through interrupt delivery to an ISR; a short handler acknowledges the event and can schedule later work. The lecture's top-half/bottom-half distinction is conceptual; actual Linux interrupt contexts and deferred work mechanisms vary. MSI-X provides multiple message-signaled vectors (up to 2048 per function in the standard), enabling separate queue/CPU affinities; the handout contrasts this with cascaded legacy PIC lines. This simulation counts committed instructions, not microarchitectural speculative effects.",
+    "example": "At the boundary before instruction 3, instructions 0–2 committed, the saved PC is 3, and later instructions have no committed architectural effects. The ISR acknowledges; deferred work completes, then execution resumes.",
+    "prediction": "Can speculative instructions beyond the saved PC have committed architectural state in a precise restart model?",
+    "answer": "No. Later architectural effects must not be committed at that boundary.",
+    "lab": "Choose a precise or deliberately imprecise boundary, enter the ISR, acknowledge, run deferred work and attempt restart.",
+    "takeaways": [
+      "A known instruction boundary allows correct restart.",
+      "Keep urgent interrupt work short.",
+      "An interrupt need not cause a process switch."
+    ],
+    "challengeIds": [
+      "precise-interrupts-q1",
+      "precise-interrupts-q2",
+      "precise-interrupts-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§III, §V, pp. 3–5; Q5"
+        ]
+      },
+      {
+        "sourceId": "ostep-36",
+        "locators": [
+          "§36.4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "io-stack",
+    "title": "I/O software layers and driver fault isolation",
+    "eyebrow": "Uniform interfaces and privileged code",
+    "objective": "Locate an I/O fault in the stack and explain device independence.",
+    "concept": "The course's four layers, from top to bottom, are user-space I/O (libraries and applications), device-independent OS services (naming, buffering, access checks and common errors), drivers (generic requests translated to device-specific operations), and interrupt handlers (urgent device notifications). Six goals are device independence, uniform naming, error handling, synchronous/asynchronous service, buffering, and sharing versus dedicated ownership. Drivers implement kernel interfaces such as Linux operation tables; loadable modules can introduce implementations without rebuilding the whole kernel. Privileged driver failures may affect the entire kernel. User-space driver designs such as DriverKit reduce that particular blast radius but still require safe mediation and recovery. The handout cites CrowdStrike's July 2024 outage as a privileged component parsing failure; the primary incident report was not supplied here. The handout also cites misleading ENOSPC errors when a watch quota is exhausted; an errno must be interpreted in its operation context.",
+    "example": "A request moves from library to common OS layer to driver and handler. A simulated malformed record causes a fault at the driver layer; in the user-space configuration, the service fails without the toy kernel failing.",
+    "prediction": "Why can a driver bug have a larger blast radius than an ordinary application bug?",
+    "answer": "A kernel-mode driver shares privileged execution and may damage kernel state.",
+    "lab": "Advance a request through four layers, inject a driver fault, compare kernel/user-space modes, and reset.",
+    "takeaways": [
+      "Uniform interfaces hide device-specific details.",
+      "Privilege boundaries affect fault containment.",
+      "Error messages should preserve operation context."
+    ],
+    "challengeIds": [
+      "io-stack-q1",
+      "io-stack-q2",
+      "io-stack-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§I, §IV, §VI, §VIII, pp. 2,4–6; Q1, Q4"
+        ]
+      },
+      {
+        "sourceId": "ostep-36",
+        "locators": [
+          "§§36.7–36.8"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "io-buffering",
+    "title": "Buffering, spooling and device sharing",
+    "eyebrow": "Bridging rate and ownership mismatches",
+    "objective": "Trace queue capacity and serialize printer jobs.",
+    "concept": "Buffering bridges rate and transfer-size differences: user buffers support library operations, kernel buffers decouple producers and devices, and double buffering can overlap filling one buffer with draining another. Buffers can be volatile: a successful buffered write is not automatically durable. Spooling queues whole jobs on storage so multiple clients can submit to a dedicated device such as a printer without interleaving pages. A spooler schedules jobs one at a time. Spooling is unnecessary for exclusive single-client use if that client can directly feed the device; it may still offer convenience. This model uses two volatile buffer slots and a separate FIFO printer-job queue, not actual devices.",
+    "example": "A and B submit print jobs; the spooler finishes A before starting B. A two-slot buffer refuses a third pending item until one drains.",
+    "prediction": "Does double buffering make a printer genuinely able to print two jobs simultaneously?",
+    "answer": "No. Buffering overlaps preparation; spooling serializes the dedicated device.",
+    "lab": "Fill and drain the two-slot buffer, submit A and B, start and finish the active print job.",
+    "takeaways": [
+      "Buffering and spooling address different mismatches.",
+      "A full buffer needs backpressure or a defined loss policy.",
+      "Buffered completion is not necessarily persistence."
+    ],
+    "challengeIds": [
+      "io-buffering-q1",
+      "io-buffering-q2",
+      "io-buffering-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§IV, §VII, pp. 4–5; Q10"
+        ]
+      },
+      {
+        "sourceId": "ostep-36",
+        "locators": [
+          "§36.7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "io-user-space",
+    "title": "User-space I/O and shared rings",
+    "eyebrow": "Submission, completion and isolation",
+    "objective": "Trace a simplified asynchronous submission/completion ring and compare system interfaces.",
+    "concept": "Standard I/O libraries format and buffer data in user space. FUSE allows file-system logic in a user-space service with kernel mediation. The handout introduces io_uring as shared submission and completion rings: batching reduces syscall transitions, but setup, submission or waiting may still require syscalls depending on configuration. DPDK/SPDK illustrate user-space fast paths with carefully mediated device access; VFIO and IOMMU may provide isolation. The lecture mentions a 2025 monitoring concern: security tools that observe only traditional syscall entry points may miss activity via asynchronous interfaces. The primary incident source was not provided; this lesson discusses defensive visibility only, not evasion techniques. The toy uses two submission entries and two completion entries, and explicitly rejects submissions or processing when queues are full.",
+    "example": "Submit two work items, process them in the kernel model, then reap completions. Submission does not imply completion; a completion queue must be consumed.",
+    "prediction": "Does shared-ring I/O mean there are never any kernel entries or permission checks?",
+    "answer": "No. Shared queues reduce some transitions, not the need for setup, kernel processing or access controls.",
+    "lab": "Submit entries until full, process work, observe completion queue backpressure, reap results.",
+    "takeaways": [
+      "Submission and completion are separate.",
+      "Batching may reduce transition overhead.",
+      "Monitoring must cover the actual operation path, not only one entry mechanism."
+    ],
+    "challengeIds": [
+      "io-user-space-q1",
+      "io-user-space-q2",
+      "io-user-space-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§VIII, p. 6; Q3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "io-clocks",
+    "title": "Clocks, elapsed time and Y2038",
+    "eyebrow": "Monotonic deadlines versus calendar timestamps",
+    "objective": "Choose a clock for timeouts and explain signed 32-bit time overflow.",
+    "concept": "A clock driver supports time-of-day, scheduling timers, alarms and watchdogs. CLOCK_REALTIME represents calendar time and may be adjusted; CLOCK_MONOTONIC measures elapsed time without discontinuous wall-clock adjustments (specific suspend behavior varies by clock). Use monotonic time for ordinary elapsed deadlines; use realtime for calendar timestamps. A signed 32-bit Unix-second counter has maximum 2147483647, corresponding to 2038-01-19 03:14:07 UTC; the next second is not representable and a two's-complement wrap model produces 1901-12-13 20:45:52 UTC. Real overflow behavior depends on the representation/API. Mitigation includes 64-bit time interfaces throughout kernel, libc, application and storage protocols; older 32-bit embedded systems and legacy formats can remain vulnerable. The handout cites Linux 5.6 time64 work; kernel support alone does not migrate all user ABIs.",
+    "example": "A five-second timeout starts at monotonic 0. Move wall clock backward ten seconds; after five monotonic ticks the deadline still expires. Advance a modeled 32-bit epoch counter from its maximum.",
+    "prediction": "Should an elapsed timeout be based on the difference of two wall-clock values if NTP steps the clock?",
+    "answer": "No. A monotonic clock avoids that discontinuity.",
+    "lab": "Tick elapsed time, adjust wall clock, compare deadlines, then advance the modeled signed counter across its boundary.",
+    "takeaways": [
+      "Realtime answers when; monotonic answers elapsed duration.",
+      "Last representable second is not the first overflowing second.",
+      "Time64 migration must include all interfaces that store time."
+    ],
+    "challengeIds": [
+      "io-clocks-q1",
+      "io-clocks-q2",
+      "io-clocks-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§XII, p. 8; Q9"
+        ]
+      }
+    ]
+  },
+  {
     "id": "files-directories",
     "title": "Files and directories",
     "eyebrow": "Open files, offsets, links and directory trees",
