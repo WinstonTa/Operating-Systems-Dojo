@@ -1,0 +1,47 @@
+name: Verify Dojo
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Smoke test production preview
+        run: |
+          npm run preview -- --port 4173 --strictPort > /tmp/dojo-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://localhost:4173/ -o /tmp/dojo-index.html; then break; fi
+            sleep 1
+          done
+          grep -q 'id="root"' /tmp/dojo-index.html
+          asset=$(grep -oE 'src="/assets/[^"]+\.js"' /tmp/dojo-index.html | head -1 | cut -d'"' -f2)
+          test -n "$asset"
+          curl --fail --silent "http://localhost:4173$asset" -o /dev/null
+  linux-examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile and run original C demos
+        run: |
+          mkdir -p /tmp/dojo-examples
+          for source in examples/*.c; do
+            target="/tmp/dojo-examples/$(basename "$source" .c)"
+            cc -std=c11 -Wall -Wextra -Werror -pthread "$source" -o "$target"
+            timeout 15s "$target"
+          done
