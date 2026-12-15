@@ -6,7 +6,10 @@ import { ipcActions, applyIpc } from './simulations/ipc.mjs'
 
 import { foundationModels, foundationActions, applyFoundation } from './simulations/foundations.mjs'
 
+import { cpuModels, cpuActions, applyCpu } from './simulations/cpu.mjs'
+
 const domains = [
+  { models: cpuModels, actions: cpuActions, apply: applyCpu },
   { models: foundationModels, actions: foundationActions, apply: applyFoundation },
   { models: memoryModels, actions: memoryActions, apply: applyMemory },
   { models: filesystemModels, actions: filesystemActions, apply: applyFilesystem },

@@ -973,5 +973,290 @@
     "hint": "The paper reports a specific early system.",
     "explanation": "The design idea persists, but modern API details differ.",
     "sourceType": "Original practice"
+  },
+  {
+    "id": "process-state-q1",
+    "lessonId": "process-state",
+    "difficulty": "foundation",
+    "prompt": "A is blocked on I/O; completion moves it to?",
+    "options": [
+      "Ready",
+      "Running unconditionally",
+      "Terminated"
+    ],
+    "answer": 0,
+    "hint": "It must become eligible first.",
+    "explanation": "A completion wakes the process; scheduling is separate.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "process-state-q2",
+    "lessonId": "process-state",
+    "difficulty": "foundation",
+    "prompt": "Which PCB information resumes the next instruction?",
+    "options": [
+      "Filename only",
+      "Saved program counter and registers",
+      "Number of CPUs only"
+    ],
+    "answer": 1,
+    "hint": "Think CPU context.",
+    "explanation": "The saved PC and register state resume interrupted execution.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "process-state-q3",
+    "lessonId": "process-state",
+    "difficulty": "foundation",
+    "prompt": "Which transition does OSTEP Figure 4.2 show?",
+    "options": [
+      "Ready directly to blocked",
+      "Blocked directly to running",
+      "Running to ready on descheduling"
+    ],
+    "answer": 2,
+    "hint": "A runnable task can be preempted.",
+    "explanation": "Descheduling puts a running task back in the ready set.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "process-api-shell-q1",
+    "lessonId": "process-api-shell",
+    "difficulty": "foundation",
+    "prompt": "Which return value identifies the child branch after fork succeeds?",
+    "options": [
+      "-1",
+      "0",
+      "Parent PID"
+    ],
+    "answer": 1,
+    "hint": "The parent gets the child's PID.",
+    "explanation": "Zero distinguishes the child.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "process-api-shell-q2",
+    "lessonId": "process-api-shell",
+    "difficulty": "foundation",
+    "prompt": "After successful exec in PID 4101, what is its PID?",
+    "options": [
+      "4101",
+      "A fresh PID",
+      "0"
+    ],
+    "answer": 0,
+    "hint": "Exec replaces an image.",
+    "explanation": "The process identity remains.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "process-api-shell-q3",
+    "lessonId": "process-api-shell",
+    "difficulty": "foundation",
+    "prompt": "Why redirect stdout before exec?",
+    "options": [
+      "Exec always closes every descriptor",
+      "The child must create a new kernel",
+      "The new program inherits the configured descriptor"
+    ],
+    "answer": 2,
+    "hint": "Think descriptor inheritance.",
+    "explanation": "A program writing fd 1 can be redirected without knowing the destination.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "limited-direct-execution-q1",
+    "lessonId": "limited-direct-execution",
+    "difficulty": "foundation",
+    "prompt": "What lets the OS regain control from a looping user task?",
+    "options": [
+      "Timer interrupt",
+      "An ordinary function return that never happens",
+      "A longer filename"
+    ],
+    "answer": 0,
+    "hint": "Think hardware preemption.",
+    "explanation": "The timer supplies a protected entry even without cooperation.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "limited-direct-execution-q2",
+    "lessonId": "limited-direct-execution",
+    "difficulty": "foundation",
+    "prompt": "Does every syscall imply a process switch?",
+    "options": [
+      "Yes",
+      "No",
+      "Only on SSDs"
+    ],
+    "answer": 1,
+    "hint": "A mode switch and context switch differ.",
+    "explanation": "The kernel can return to the same process.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "limited-direct-execution-q3",
+    "lessonId": "limited-direct-execution",
+    "difficulty": "foundation",
+    "prompt": "Who configures allowed trap entry points?",
+    "options": [
+      "Untrusted user code",
+      "The compiler of each app",
+      "The kernel during initialization"
+    ],
+    "answer": 2,
+    "hint": "The hardware uses a protected table.",
+    "explanation": "Allowing arbitrary kernel entry would undermine protection.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "cpu-scheduling-q1",
+    "lessonId": "cpu-scheduling",
+    "difficulty": "foundation",
+    "prompt": "For simultaneous 8/4/2 jobs in FCFS order, average turnaround?",
+    "options": [
+      "8",
+      "34/3 ≈ 11.33",
+      "14/3 ≈ 4.67"
+    ],
+    "answer": 1,
+    "hint": "Add completion times 8,12,14.",
+    "explanation": "Turnaround equals completion at arrival zero.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "cpu-scheduling-q2",
+    "lessonId": "cpu-scheduling",
+    "difficulty": "foundation",
+    "prompt": "SJF average turnaround for those jobs?",
+    "options": [
+      "22/3 ≈ 7.33",
+      "34/3 ≈ 11.33",
+      "14"
+    ],
+    "answer": 0,
+    "hint": "Run C then B then A.",
+    "explanation": "Completion times 2,6,14 total 22.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "cpu-scheduling-q3",
+    "lessonId": "cpu-scheduling",
+    "difficulty": "foundation",
+    "prompt": "Which policy can preempt a running long job when a shorter remaining job arrives?",
+    "options": [
+      "FCFS",
+      "Nonpreemptive SJF",
+      "STCF"
+    ],
+    "answer": 2,
+    "hint": "Remaining time matters after arrival.",
+    "explanation": "STCF reselects the shortest remaining runnable job.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "cpu-scheduling-q4",
+    "lessonId": "cpu-scheduling",
+    "difficulty": "foundation",
+    "prompt": "RR quantum 2, same workload: C's first response?",
+    "options": [
+      "2",
+      "4",
+      "14"
+    ],
+    "answer": 1,
+    "hint": "A then B each gets two ticks.",
+    "explanation": "C first runs at time four.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "priority-scheduling-q1",
+    "lessonId": "priority-scheduling",
+    "difficulty": "foundation",
+    "prompt": "What is the starvation remedy described in the handout?",
+    "options": [
+      "Age waiting tasks",
+      "Disable all interrupts",
+      "Remove the ready queue"
+    ],
+    "answer": 0,
+    "hint": "Raise priority with time.",
+    "explanation": "Aging helps long-waiting runnable tasks receive service.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "priority-scheduling-q2",
+    "lessonId": "priority-scheduling",
+    "difficulty": "foundation",
+    "prompt": "What is starvation?",
+    "options": [
+      "Every task must be deadlocked",
+      "One task is indefinitely denied service while other work proceeds",
+      "All jobs finish together"
+    ],
+    "answer": 1,
+    "hint": "Other tasks may be running.",
+    "explanation": "Starvation is not necessarily deadlock.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "priority-scheduling-q3",
+    "lessonId": "priority-scheduling",
+    "difficulty": "foundation",
+    "prompt": "Which quantum concern affects real RR schedulers?",
+    "options": [
+      "Long quantum eliminates all waiting",
+      "Quantum never matters",
+      "Very small quantum raises switching overhead"
+    ],
+    "answer": 2,
+    "hint": "Context switches cost time.",
+    "explanation": "Excessive switching can waste CPU time.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "mlfq-scheduling-q1",
+    "lessonId": "mlfq-scheduling",
+    "difficulty": "foundation",
+    "prompt": "Where does a new job enter MLFQ?",
+    "options": [
+      "Lowest queue",
+      "Highest queue",
+      "Always the blocked queue"
+    ],
+    "answer": 1,
+    "hint": "Assume it may be short or interactive.",
+    "explanation": "New jobs start at highest priority.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "mlfq-scheduling-q2",
+    "lessonId": "mlfq-scheduling",
+    "difficulty": "foundation",
+    "prompt": "After a job uses its entire level allotment?",
+    "options": [
+      "Demote one queue unless already lowest",
+      "Forget the CPU usage and stay forever",
+      "Terminate it"
+    ],
+    "answer": 0,
+    "hint": "The scheduler learns from CPU usage.",
+    "explanation": "Demotion reflects cumulative usage.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "mlfq-scheduling-q3",
+    "lessonId": "mlfq-scheduling",
+    "difficulty": "foundation",
+    "prompt": "Why periodically boost priority?",
+    "options": [
+      "To abolish all scheduling",
+      "To guarantee no context switches",
+      "To improve service to low-priority jobs and adapt to behavior changes"
+    ],
+    "answer": 2,
+    "hint": "Think starvation and phases.",
+    "explanation": "A boost gives lower jobs a chance at high-priority service.",
+    "sourceType": "Original practice"
   }
 ]

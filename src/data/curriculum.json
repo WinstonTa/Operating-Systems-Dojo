@@ -189,6 +189,49 @@
       "chapter": "1974",
       "title": "The UNIX Time-Sharing System",
       "url": "https://dsf.berkeley.edu/cs262/unix.pdf"
+    },
+    {
+      "id": "ostep-4",
+      "collection": "ostep",
+      "chapter": "4",
+      "title": "The Abstraction: The Process",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf"
+    },
+    {
+      "id": "ostep-5",
+      "collection": "ostep",
+      "chapter": "5",
+      "title": "Interlude: Process API",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf"
+    },
+    {
+      "id": "ostep-6",
+      "collection": "ostep",
+      "chapter": "6",
+      "title": "Mechanism: Limited Direct Execution",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf"
+    },
+    {
+      "id": "ostep-7",
+      "collection": "ostep",
+      "chapter": "7",
+      "title": "Scheduling: Introduction",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf"
+    },
+    {
+      "id": "ostep-8",
+      "collection": "ostep",
+      "chapter": "8",
+      "title": "The Multi-Level Feedback Queue",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf"
+    },
+    {
+      "id": "cecs326-processes",
+      "collection": "cecs326",
+      "chapter": "Processes and Threads",
+      "title": "Processes and Threads — Cornell handout",
+      "url": null,
+      "access": "course-only"
     }
   ],
   "groups": [
@@ -205,6 +248,18 @@
         "intro-concurrency",
         "intro-persistence",
         "unix-design"
+      ]
+    },
+    {
+      "id": "cpu-fundamentals",
+      "title": "Processes and CPU scheduling",
+      "lessonIds": [
+        "process-state",
+        "process-api-shell",
+        "limited-direct-execution",
+        "cpu-scheduling",
+        "priority-scheduling",
+        "mlfq-scheduling"
       ]
     },
     {

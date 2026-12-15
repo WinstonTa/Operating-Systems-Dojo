@@ -361,6 +361,235 @@
     ]
   },
   {
+    "id": "process-state",
+    "title": "Process states and the PCB",
+    "eyebrow": "From executable to runnable process",
+    "objective": "Trace dispatch, preemption, blocking and wakeup; identify what the PCB must retain.",
+    "concept": "The process is the OS abstraction of a running program. Its machine state includes address space, PC, registers, stack pointer and open files. The kernel creates an entry, maps code and static data (possibly lazily), prepares stack arguments, heap and standard I/O. A process control block (PCB) records identity, scheduling state, saved CPU context, address-space references, open-file references, parent and wait information. OSTEP Fig. 4.2 has four internal transitions: ready→running (dispatch), running→ready (preemption), running→blocked (I/O or event wait), blocked→ready (completion). A blocked process cannot directly execute without becoming eligible for dispatch. The handout asks for five legal transitions but supplies no fifth edge; the lab follows OSTEP, with creation and exit outside the three-state graph. Linux exposes additional real states, so ps is not identical to this toy graph.",
+    "example": "A starts at PC 100; it runs, requests I/O, and saves its context. The scheduler dispatches B at PC 500. Completion makes A ready, not automatically running.",
+    "prediction": "Why cannot A run immediately just because an I/O operation completes?",
+    "answer": "Completion makes A eligible. The scheduler must still select A; B may keep its CPU.",
+    "lab": "Dispatch A, advance its PC, block it, dispatch B, wake A, then preempt B and restore A.",
+    "takeaways": [
+      "PCB retains enough context to resume, not just a PID.",
+      "Mechanism saves/restores; policy selects a process.",
+      "The supplied OSTEP graph has four internal edges; exact instructor fifth transition is unresolved."
+    ],
+    "challengeIds": [
+      "process-state-q1",
+      "process-state-q2",
+      "process-state-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-4",
+        "locators": [
+          "§§4.1–4.5; Figs. 4.1–4.5"
+        ]
+      },
+      {
+        "sourceId": "cecs326-processes",
+        "locators": [
+          "§I, p. 2; Q1–2, p. 7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "process-api-shell",
+    "title": "Process API and shell composition",
+    "eyebrow": "fork, exec, wait and file descriptors",
+    "objective": "Explain how a shell creates a child, redirects output, executes a program and waits.",
+    "concept": "fork duplicates the calling execution context with distinct PID and private virtual memory; inherited descriptors can refer to the same open-file descriptions. The child sees zero, parent sees child PID, and a failed fork returns -1 to the caller. Scheduling may choose either branch first. wait/waitpid synchronize with child termination and collect status. Successful exec replaces code, data, stack and program entry, preserving PID and eligible open descriptors (close-on-exec descriptors are closed). A shell can arrange redirection before exec using close/dup2/open and compose processes through pipe descriptors. A shell built-in need not fork; ordinary external commands commonly do. Process control via signals and permissions is distinct from CPU scheduling.",
+    "example": "A shell forks PID 4101, redirects child stdout to a file, execs a report program, then waits. The report writes to the redirected descriptor; its PID remains 4101.",
+    "prediction": "Does exec create a second child?",
+    "answer": "No. It replaces the current process image; fork is the creation operation.",
+    "lab": "Fork, redirect, exec, wait, then exit the child and reap it; try operations before fork.",
+    "takeaways": [
+      "Do not assume parent/child execution order without synchronization.",
+      "Redirection occurs before exec, using descriptors rather than modifying the utility.",
+      "wait observes termination and reclaims the waitable child."
+    ],
+    "challengeIds": [
+      "process-api-shell-q1",
+      "process-api-shell-q2",
+      "process-api-shell-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-5",
+        "locators": [
+          "§§5.1–5.7"
+        ]
+      },
+      {
+        "sourceId": "cecs326-processes",
+        "locators": [
+          "§I, p. 2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "limited-direct-execution",
+    "title": "Limited direct execution",
+    "eyebrow": "Trap tables, timer interrupts and context switching",
+    "objective": "Separate direct CPU execution, protected entry and kernel preemption.",
+    "concept": "Limited direct execution runs ordinary instructions natively while hardware restricts privileged operations. At boot the kernel configures the trap table and timer. A syscall enters a predefined kernel handler, saves user state and raises privilege; return-from-trap restores user execution. In cooperative scheduling a process must yield, block or otherwise enter the kernel; a noncooperative OS can regain control through a timer interrupt. A scheduler may then save kernel context and switch to another process before returning to user mode. Interrupt handling and context switching are separate; not every trap changes the running process. Interrupt masking alone on one core cannot exclude another core.",
+    "example": "A user process loops without calling the kernel. A timer interrupt enters the kernel; the scheduler chooses B, saves A's context and restores B's. B resumes user-mode execution.",
+    "prediction": "Can a timer interrupt enter the kernel even when A never voluntarily yields?",
+    "answer": "Yes, when timer interrupts are enabled and configured. That is how preemptive control is maintained.",
+    "lab": "Try a privileged instruction, enter a syscall, return, trigger a timer interrupt and choose a context switch.",
+    "takeaways": [
+      "Direct execution minimizes emulation overhead.",
+      "The kernel controls valid entry points.",
+      "Timer interrupts provide opportunities to regain control; the scheduler chooses whether to switch."
+    ],
+    "challengeIds": [
+      "limited-direct-execution-q1",
+      "limited-direct-execution-q2",
+      "limited-direct-execution-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-6",
+        "locators": [
+          "§§6.1–6.4; Figs. 6.1–6.3"
+        ]
+      },
+      {
+        "sourceId": "cecs326-processes",
+        "locators": [
+          "§I, p. 2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cpu-scheduling",
+    "title": "CPU scheduling policies and metrics",
+    "eyebrow": "FCFS, SJF, STCF and round robin",
+    "objective": "Calculate response and turnaround from a trace and compare policy trade-offs.",
+    "concept": "Turnaround = completion − arrival; response = first run − arrival. FCFS (FIFO) serves jobs in arrival order, which can create a convoy behind long jobs. SJF chooses the shortest available job nonpreemptively; with all jobs arriving together, known lengths and no I/O, it minimizes mean turnaround. With staggered arrivals, preemptive shortest time-to-completion first (STCF, also SRTF) reevaluates remaining work. Round robin rotates runnable jobs after a quantum, improving early response at the cost of possible longer turnaround; tiny quanta can waste time switching. Real workloads may block on I/O, and future burst lengths are often unknown. This lab has CPU-only workloads, unit ticks and zero switch cost; overhead is discussed rather than charged.",
+    "example": "All arrive at 0 with A=8, B=4, C=2. FCFS finishes at 8,12,14; mean turnaround 34/3≈11.33. SJF finishes C=2,B=6,A=14; mean 22/3≈7.33. With RR quantum 2, first responses are A=0,B=2,C=4.",
+    "prediction": "Which improves mean turnaround for the simultaneous 8/4/2 workload, FCFS or SJF?",
+    "answer": "SJF: 7.33 vs 11.33. Short jobs finish early without changing total CPU work.",
+    "lab": "Pick FCFS, SJF, STCF or RR; step or finish the workload, change quantum and test staggered arrivals.",
+    "takeaways": [
+      "Metrics describe distinct goals; turnaround is not response.",
+      "SJF's optimality depends on assumptions.",
+      "RR quantum trades responsiveness against switch overhead."
+    ],
+    "challengeIds": [
+      "cpu-scheduling-q1",
+      "cpu-scheduling-q2",
+      "cpu-scheduling-q3",
+      "cpu-scheduling-q4"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-7",
+        "locators": [
+          "§§7.1–7.10; Figs. 7.1–7.10"
+        ]
+      },
+      {
+        "sourceId": "cecs326-processes",
+        "locators": [
+          "§VI, p. 7; Q9, p. 8"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "priority-scheduling",
+    "title": "Priority, aging and scheduling trade-offs",
+    "eyebrow": "Fairness versus responsiveness",
+    "objective": "Trace starvation under strict priority and the effect of aging.",
+    "concept": "Priority scheduling selects the highest-priority runnable task, using a tie-breaking policy among equal priorities. A continuous supply of high-priority work can postpone a low-priority task indefinitely (starvation); unlike deadlock, other work still progresses. Aging raises a waiting task's effective priority over time. Priority inheritance is a distinct technique used when a higher-priority task waits for a lock owned by a lower-priority task. The handout describes Linux CFS historically and mentions the transition toward EEVDF; this lab is a priority-policy illustration, not an implementation of either Linux scheduler.",
+    "example": "An always-ready H has priority 3 while L starts at 0. Strict priority always chooses H. If L gains one point each waiting tick, it can eventually tie or overtake H.",
+    "prediction": "Does aging by itself solve a cycle of tasks waiting for one another's locks?",
+    "answer": "No. Aging addresses scheduler starvation, not a circular resource dependency.",
+    "lab": "Run strict priority for several ticks, enable aging, and observe low-priority work get a turn.",
+    "takeaways": [
+      "Priority conventions differ; larger numbers mean higher priority here.",
+      "Starvation allows other jobs to progress.",
+      "Aging and priority inheritance address different problems."
+    ],
+    "challengeIds": [
+      "priority-scheduling-q1",
+      "priority-scheduling-q2",
+      "priority-scheduling-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-processes",
+        "locators": [
+          "§VI, p. 7; Q10, p. 8"
+        ]
+      },
+      {
+        "sourceId": "ostep-7",
+        "locators": [
+          "§7.2, fairness"
+        ]
+      },
+      {
+        "sourceId": "ostep-8",
+        "locators": [
+          "§8.1, §8.3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mlfq-scheduling",
+    "title": "Multilevel feedback queues",
+    "eyebrow": "Learn from CPU usage, boost and account",
+    "objective": "Trace queue demotion, I/O accounting, equal-priority RR and priority boosts.",
+    "concept": "MLFQ chooses the highest runnable queue and uses RR within a queue. New jobs enter the top queue. Early rules reset an allotment when a job yields for I/O, which can reward a CPU-bound job for frequent yielding. Refined rule 4 counts total CPU time at a level across bursts; when the allotment is exhausted the job drops a level. Periodic rule 5 boosts all unfinished jobs to the top, reducing starvation and adapting to changing behavior. Quanta and allotments can differ by level. This model uses three queues, one-tick RR, two ticks of allotment per level and a boost every eight CPU/idle ticks. Blocking and completion are explicit actions; it is a small deterministic implementation of the refined rules, not a production scheduler.",
+    "example": "A enters Q2, runs a tick, blocks for I/O and becomes ready again. Its used allotment remains one. One more tick exhausts the allotment and demotes it to Q1.",
+    "prediction": "Does issuing I/O before allotment expiration reset the refined accounting?",
+    "answer": "No. The accumulated CPU usage remains charged at that priority.",
+    "lab": "Tick A, block and wake A, add B, observe demotion and round robin, and compare an explicit or periodic boost.",
+    "takeaways": [
+      "Highest ready queue wins; equal queue peers rotate.",
+      "Accounting survives I/O yields.",
+      "Boost timing and allotments affect both interactivity and fairness."
+    ],
+    "challengeIds": [
+      "mlfq-scheduling-q1",
+      "mlfq-scheduling-q2",
+      "mlfq-scheduling-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-8",
+        "locators": [
+          "§§8.1–8.6; Figs. 8.1–8.6"
+        ]
+      },
+      {
+        "sourceId": "cecs326-processes",
+        "locators": [
+          "§VI, p. 7"
+        ]
+      }
+    ]
+  },
+  {
     "id": "address-spaces",
     "title": "Address spaces",
     "eyebrow": "Virtual addresses, isolation and transparency",
