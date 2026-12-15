@@ -37,7 +37,7 @@ npx playwright install chromium
 node scripts/browser-smoke.mjs
 ```
 
-Linux CI installs browser OS dependencies as well. See [examples/README.md](examples/README.md) for native C instructions.
+Linux CI uses the version-matched official Playwright image with browser OS dependencies preinstalled. See [examples/README.md](examples/README.md) for native C instructions.
 
 ## Architecture and expansion
 
