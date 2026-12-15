@@ -2,13 +2,19 @@
 
 An interactive, local-first operating systems learning lab. Learn through **Understand → See → Predict → Try → Explain → Practice → Revisit**.
 
-## Curriculum (V2 · batch 1)
+## Curriculum (V2 · batch 2)
 
-- 28 lessons in five topic groups: introduction to operating systems (9), memory virtualization (9), processes and execution (3), files and file systems (3), and IPC (4).
-- 65 original graded practice checks; 7 original Linux C examples.
+- 44 lessons in eight topic groups: introduction (9), processes and CPU scheduling (6), threads and synchronization (6), classic synchronization problems (4), memory virtualization (9), processes and execution (3), files and file systems (3), and IPC (4).
+- 114 original graded practice checks; 7 original Linux C examples.
 - Deterministic browser simulations are illustrative, not actual kernel calls. C programs run separately on Linux.
 - Search, topic navigation, multi-source references and browser-local progress. No accounts or backend.
-- Original explanations informed by OSTEP, TLPI, the CECS 326 Fall 2026 introduction handout, and Ritchie & Thompson's 1974 UNIX paper. The exam sheets say there is no required textbook this term. See [CONTENT_MAP.md](CONTENT_MAP.md) and [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
+- Original explanations informed by OSTEP, TLPI, the CECS 326 Fall 2026 introduction and processes/threads handouts, and Ritchie & Thompson's 1974 UNIX paper. The exam sheets say there is no required textbook this term. See [CONTENT_MAP.md](CONTENT_MAP.md) and [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
+
+### Batch 2 · Processes and threads
+
+- Six process and CPU scheduling lessons, six thread/synchronization lessons, and four classic synchronization lessons; 49 original graded checks.
+- Compare FCFS, SJF, STCF and RR using a step-by-step CPU timeline and per-job response/turnaround metrics. Explore aging, MLFQ, mutexes, condition variables, semaphores, bounded buffers, circular wait, reader/writer admission and priority inheritance.
+- Course-only handout locators and OSTEP chapters 4–8, 26–28, 30–31. OSTEP 32 and the full assigned case-study papers have not been supplied; the dedicated deadlock unit remains pending. The course handout's five-transition question and exact four-condition answer are not fully specified in the supplied sources; see lesson caveats.
 
 ### Course review tools
 
@@ -55,7 +61,7 @@ Linux CI uses the version-matched official Playwright image with browser OS depe
 | `src/data/cli-supplements.json` | Optional guides and ungraded self-checks |
 | `src/lib/curriculum.mjs` | Pure structural and cross-reference validation |
 | `src/lib/simulator.mjs` | Common state/transition facade and domain registry |
-| `src/lib/simulations/` | Foundations, memory, filesystem, process and IPC domain implementations |
+| `src/lib/simulations/` | Foundations, CPU scheduling, threads, classic synchronization, memory, filesystem, process and IPC domain implementations |
 | `src/App.tsx` | Learning interface and browser progress |
 | `tests/`, `scripts/` | Validation, unit and browser checks |
 

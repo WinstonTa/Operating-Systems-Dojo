@@ -50,3 +50,30 @@ These lessons use original explanations, questions and models. The course handou
 
 - Exam 1: introduction, processes and threads. Exam 2: memory management and deadlock. Exam 3: I/O and filesystem abstraction/naming. The roadmap includes existing related lessons and planned gaps; OSTEP 41 is optional per Exam 3. Public reading links were transcribed from the supplied sheets, not independently checked for availability.
 - FOSSwire UNIX/Linux quick reference (p. 1) and Canonical Ubuntu Server CLI pro tips (April 2020, pp. 1–2) are optional, searchable guides with original examples, supplemental self-checks, and explicitly labeled historical caveats. They are not registered as graded core lessons. No raw source PDFs are committed to the public repo.
+
+## Batch 2 — Processes and Threads
+
+The supplied 11 PDFs total 166 pages: course handout §§I–VI and OSTEP chapters 4–8, 26–28, 30–31. All 16 new core lessons have original deterministic interactive models and 49 original questions; the existing 28 lessons and 65 questions remain available.
+
+| Lesson ID | Source locators | Focus | Checks |
+|---|---|---|---:|
+| process-state | ostep-4 (§§4.1–4.5; Figs. 4.1–4.5); cecs326-processes (§I, p. 2; Q1–2, p. 7) | From executable to runnable process | 3 |
+| process-api-shell | ostep-5 (§§5.1–5.7); cecs326-processes (§I, p. 2) | fork, exec, wait and file descriptors | 3 |
+| limited-direct-execution | ostep-6 (§§6.1–6.4; Figs. 6.1–6.3); cecs326-processes (§I, p. 2) | Trap tables, timer interrupts and context switching | 3 |
+| cpu-scheduling | ostep-7 (§§7.1–7.10; Figs. 7.1–7.10); cecs326-processes (§VI, p. 7; Q9, p. 8) | FCFS, SJF, STCF and round robin | 4 |
+| priority-scheduling | cecs326-processes (§VI, p. 7; Q10, p. 8); ostep-7 (§7.2, fairness); ostep-8 (§8.1, §8.3) | Fairness versus responsiveness | 3 |
+| mlfq-scheduling | ostep-8 (§§8.1–8.6; Figs. 8.1–8.6); cecs326-processes (§VI, p. 7) | Learn from CPU usage, boost and account | 3 |
+| thread-models | ostep-26 (pp. 1–3; §26.1, Fig. 26.1); cecs326-processes (§II, p. 3; Q3, p. 7) | Shared address space, independent execution | 3 |
+| pthread-api | ostep-27 (§§27.1–27.6; Figs. 27.1–27.3); ostep-26 (§26.2); cecs326-processes (§II, p. 3) | Arguments, results, and lifetime | 3 |
+| critical-regions | ostep-26 (§§26.3–26.6); ostep-28 (§§28.1–28.5); cecs326-processes (§III, p. 4; Q4, p. 7) | Atomicity, lost updates, and correctness | 3 |
+| lock-implementations | ostep-28 (§§28.1–28.17); cecs326-processes (§IV, p. 5) | Test-and-set, CAS, ticket locks, sleep and wake | 3 |
+| condition-variables | ostep-30 (§§30.1–30.4; Figs. 30.3–30.5); ostep-27 (§27.4); cecs326-processes (§IV, p. 5) | Predicates, atomic wait and rechecking | 3 |
+| semaphore-counting | ostep-31 (§§31.1–31.3, 31.7–31.8; Fig. 31.5); cecs326-processes (§IV, p. 5) | P/down/wait and V/up/post | 3 |
+| bounded-buffer | ostep-31 (§31.4); ostep-30 (§30.2); cecs326-processes (§V, p. 6; Q7, p. 8) | Counting empty/full slots and protecting data | 3 |
+| dining-philosophers | ostep-31 (§31.6); cecs326-processes (§V, p. 6; Q8, p. 8) | Deadlock as a lock-order problem | 3 |
+| readers-writers | ostep-31 (§31.5); cecs326-processes (§V, p. 6) | Shared readers, exclusive writer and fairness | 3 |
+| priority-inversion | cecs326-processes (§IV, p. 5; Q6, p. 8); ostep-28 (§28.4; §28.14) | Mars Pathfinder course case | 3 |
+
+**Source limits:** OSTEP Figure 4.2 depicts four internal process-state transitions; the handout asks for five without identifying the extra one. The common four-condition mutual-exclusion formulation is explicitly labeled rather than represented as a supplied answer key. OSTEP 32 and full external papers (including the Therac-25, Pathfinder, fork and threads readings) were not uploaded. The classic problems introduce circular wait and priority inversion without claiming the full deadlock unit. Scheduling traces use a small deterministic CPU-only workload and zero switch cost; they are not production Linux schedulers. MLFQ and priority inheritance are simplified models. The UNIX/Linux and Ubuntu guides remain optional and ungraded.
+
+**Exam roadmap:** Exam 1 links all sixteen additions; Exam 2 links the introductory circular-wait material without marking the dedicated deadlock unit complete.
