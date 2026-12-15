@@ -1956,6 +1956,303 @@
     ]
   },
   {
+    "id": "disk-latency",
+    "title": "Magnetic disk geometry and access time",
+    "eyebrow": "Seek, rotation and transfer",
+    "objective": "Calculate latency and throughput with consistent units.",
+    "concept": "Platters rotate around a spindle; tracks contain sectors. The arm moves the head to a track (seek), waits for the sector to rotate underneath, and transfers data. Logical addresses hide physical geometry. Track skew accommodates track changes; zones can have different sectors per track. The simple service-time model adds seek, rotation and transfer, excluding queueing and cache hits. Average rotation is 30000/RPM milliseconds for uniform positions. Sequential transfers amortize positioning cost. A volatile write-back cache can acknowledge before persistence.",
+    "example": "At 7200 RPM, 9 ms seek, 100 decimal MB/s, and 4096 bytes, rotation is 4.167 ms and transfer 0.041 ms; total 13.208 ms.",
+    "prediction": "Does doubling transfer bandwidth necessarily halve random-read latency?",
+    "answer": "No; positioning can dominate.",
+    "lab": "Change RPM, seek and size; compare component times.",
+    "takeaways": [
+      "Seek + rotation + transfer",
+      "Use consistent units",
+      "Acknowledgment need not mean durability"
+    ],
+    "challengeIds": [
+      "disk-latency-q1",
+      "disk-latency-q2",
+      "disk-latency-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§IX, p. 7"
+        ]
+      },
+      {
+        "sourceId": "ostep-37",
+        "locators": [
+          "§§37.1–37.4; Eq. 37.1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "disk-arm-scheduling",
+    "title": "FCFS, SSF and elevator disk scheduling",
+    "eyebrow": "The lecture queue and reversal assumptions",
+    "objective": "Compute seek distance for the supplied queue.",
+    "concept": "FCFS follows arrival order; shortest seek first (SSF/SSTF) greedily selects the nearest pending cylinder and may starve distant requests with continuing arrivals. SCAN moves toward a physical endpoint before reversing; LOOK reverses at the furthest pending request. The handout supplies head 20, queue 10,22,20,2,40,6,38 and 6 ms/cylinder, but no physical endpoint. The elevator-up calculation uses LOOK; a separate SCAN case assumes endpoint 49. Requests are all available initially, ties follow arrival order, and rotation/transfer are excluded. Real devices may also optimize rotational delay (SPTF).",
+    "example": "FCFS 146 cylinders = 876 ms. SSF 60 = 360 ms. LOOK-up 58 = 348 ms (12 ms less than SSF). SCAN to 49 costs 76 = 456 ms.",
+    "prediction": "Can strict SCAN be computed uniquely without a disk endpoint?",
+    "answer": "No; the LOOK result uses the supplied queue alone.",
+    "lab": "Choose a policy, step through requests or finish; inspect path and cost.",
+    "takeaways": [
+      "SSF is greedy",
+      "LOOK and SCAN differ at reversal",
+      "Results depend on workload"
+    ],
+    "challengeIds": [
+      "disk-arm-scheduling-q1",
+      "disk-arm-scheduling-q2",
+      "disk-arm-scheduling-q3",
+      "disk-arm-scheduling-q4"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§IX, p. 7; Q6, p. 9"
+        ]
+      },
+      {
+        "sourceId": "ostep-37",
+        "locators": [
+          "§37.5; SSTF, elevator/SCAN, SPTF"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flash-operations",
+    "title": "NAND flash pages and erase blocks",
+    "eyebrow": "Read, program, erase and wear",
+    "objective": "Trace the raw flash state machine.",
+    "concept": "SLC, MLC and TLC encode one, two and three bits per cell in the chapter's terminology. Reads and programs operate on pages, while erasure operates on a larger block. The simplified model starts invalid; erase makes pages programmable, and program makes a page valid. A programmed page cannot be overwritten in place without erasing the block. Preserve other live pages first. Erase is expensive; repeated program/erase cycles cause wear, and disturbances may affect neighboring cells. The chapter's latencies and endurance figures are historical illustrations.",
+    "example": "Erase, program pages 0 and 1; reprogramming page 0 fails. Erasing again destroys both.",
+    "prediction": "Can one erase only page 0?",
+    "answer": "No, erase is block-wide.",
+    "lab": "Erase, program and read; test overwrite rejection.",
+    "takeaways": [
+      "Program and erase granularity differ",
+      "Erase destroys neighboring contents",
+      "Cycling wears cells"
+    ],
+    "challengeIds": [
+      "flash-operations-q1",
+      "flash-operations-q2",
+      "flash-operations-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§X, p. 7"
+        ]
+      },
+      {
+        "sourceId": "ostep-44",
+        "locators": [
+          "§§44.1–44.4; Figs. 44.1–44.2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flash-ftl",
+    "title": "Flash translation layer and garbage collection",
+    "eyebrow": "Out-of-place writes, mapping and TRIM",
+    "objective": "Trace logical mapping and garbage collection.",
+    "concept": "The FTL provides a logical block interface over physical flash pages. Direct mapping requires read/erase/rewrite of a block on overwrite. Log-structured mapping appends new versions and marks old versions stale. GC copies live pages outside a victim, updates the map, then erases the victim. Page mapping trades memory for flexibility; hybrid mappings reduce table size at a cost. Mapping information must persist or be reconstructed. TRIM marks logical blocks no longer needed, not immediate secure erasure. Wear leveling distributes erase cycles, including cold-data movement where needed. Write amplification is physical bytes written divided by host bytes written. The toy uses three four-page blocks, equal-sized page writes and excludes metadata.",
+    "example": "Write A,B,C,D, overwrite A and B, then collect block 0. Copy C and D before erase: 8 physical programs / 6 host writes = 1.33.",
+    "prediction": "Does TRIM immediately erase a physical block?",
+    "answer": "No; it declares the logical data unnecessary.",
+    "lab": "Write A–D, overwrite, trim B, collect and inspect mappings.",
+    "takeaways": [
+      "Out-of-place writes leave stale pages",
+      "Move live data before erasing",
+      "TRIM is not secure deletion"
+    ],
+    "challengeIds": [
+      "flash-ftl-q1",
+      "flash-ftl-q2",
+      "flash-ftl-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§X, p. 7"
+        ]
+      },
+      {
+        "sourceId": "ostep-44",
+        "locators": [
+          "§§44.5–44.10; TRIM aside"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nvme-queues",
+    "title": "NVMe and modern I/O queues",
+    "eyebrow": "Parallel queues without mechanical seek",
+    "objective": "Compare host and controller scheduling.",
+    "concept": "SSDs lack mechanical seek and rotation. NVMe is a protocol, commonly over PCIe, that supports multiple submission/completion queues and parallelism. The handout describes Linux none as a common default; configuration varies. Hosts can still merge, prioritize or limit I/O, while controllers schedule channels, queue work and perform garbage collection. Queue affinity and count depend on hardware/configuration. The toy compares one and two channels serving two queues; it does not emulate real NVMe ordering.",
+    "example": "Two queues each contain a request. Two channels complete two requests per tick; one channel completes one.",
+    "prediction": "Does no mechanical seek imply no I/O scheduling anywhere?",
+    "answer": "No; host policies and controllers still manage work.",
+    "lab": "Submit to both queues and compare one/two channels.",
+    "takeaways": [
+      "Protocol is distinct from medium",
+      "No seek does not mean no latency",
+      "Parallelism depends on resources"
+    ],
+    "challengeIds": [
+      "nvme-queues-q1",
+      "nvme-queues-q2",
+      "nvme-queues-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§X, p. 7; Q7"
+        ]
+      },
+      {
+        "sourceId": "ostep-44",
+        "locators": [
+          "§44.5; internal parallelism"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "raid-layouts",
+    "title": "RAID striping, mirroring and parity",
+    "eyebrow": "Capacity and fail-stop disk failures",
+    "objective": "Compare placement, usable capacity and failure patterns.",
+    "concept": "RAID presents a logical disk backed by multiple devices. RAID 0 stripes without redundancy. OSTEP's four-disk RAID 1 example uses mirror pairs, also called striped mirrors/RAID 10; a four-way mirror differs. RAID 4 dedicates a parity disk, RAID 5 rotates parity, RAID 6 uses two independent parity relationships. With N equal disks of B blocks, capacities are NB, NB/2 for paired mirrors, (N−1)B and (N−2)B respectively. RAID 10 can survive one failure in each pair, not both in one pair. The fail-stop model assumes whole detectable failures; silent corruption and backups are separate. RAID 6 is modeled only for layout and failure tolerance, not actual coding.",
+    "example": "Four disks × four blocks: RAID 0=16, paired mirrors=8, RAID 4/5=12, RAID 6=8.",
+    "prediction": "Does RAID 10 tolerate any two failures?",
+    "answer": "No; both members of one pair can be lost.",
+    "lab": "Select a level and toggle disk failures.",
+    "takeaways": [
+      "Capacity, performance and reliability differ",
+      "Pair placement matters",
+      "Redundancy is not backup"
+    ],
+    "challengeIds": [
+      "raid-layouts-q1",
+      "raid-layouts-q2",
+      "raid-layouts-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§XI, p. 8"
+        ]
+      },
+      {
+        "sourceId": "ostep-38",
+        "locators": [
+          "§§38.1–38.9; Fig. 38.8"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "raid-parity",
+    "title": "Parity reconstruction and small-write cost",
+    "eyebrow": "XOR and the write hole",
+    "objective": "Reconstruct a missing stripe word and count update I/Os.",
+    "concept": "Single parity is A XOR B XOR C. A known missing word can be reconstructed by XORing remaining words and parity. A small update reads old data and parity, XORs out old data and in new data, then writes data and parity: four physical I/Os. Full-stripe writes compute new parity without reading old data. RAID 4's dedicated parity disk is a bottleneck for small writes; RAID 5 distributes it. A crash between the writes can leave parity inconsistent (write hole); additional durability mechanisms are needed. One XOR equation cannot recover two unknowns, and parity alone does not identify arbitrary silent corruption.",
+    "example": "A=5, B=9, C=12, P=0; lose B and reconstruct 9. Change A to 7, parity becomes 2.",
+    "prediction": "Can one XOR parity uniquely reconstruct two unknown words?",
+    "answer": "No; one equation is insufficient.",
+    "lab": "Lose a word, recover, restore, compare small/full-stripe writes.",
+    "takeaways": [
+      "XOR reverses itself",
+      "Small writes incur read-modify-write",
+      "Parity needs crash-consistent updates"
+    ],
+    "challengeIds": [
+      "raid-parity-q1",
+      "raid-parity-q2",
+      "raid-parity-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§XI, p. 8"
+        ]
+      },
+      {
+        "sourceId": "ostep-38",
+        "locators": [
+          "§§38.6–38.9; parity small writes"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "storage-integrity",
+    "title": "Rebuild risk, partitions and stable storage",
+    "eyebrow": "Probability assumptions and integrity",
+    "objective": "Calculate rebuild estimates and distinguish integrity from redundancy.",
+    "concept": "The handout introduces GPT with 64-bit LBAs, RAID rebuild and integrity. Redundancy tolerates some device failures; checksums detect corruption; verified redundant copies or erasure coding may support repair. Neither substitutes for backups. Rebuild time is bytes / sustained bytes per second, ignoring overhead. Under an illustrative independent per-bit probability p, reading n bits has probability 1−(1−p)^n of at least one error. The handout's 20 TB at 150 MB/s gives 37 hours. Its quoted ~16% at 10^-14 per bit is inconsistent with a full 20 TB decimal read under this model: 1.6 expected errors implies 79.81%; 10^-15 yields 14.79%. Vendor URE specifications are not necessarily independent probabilities; an unreadable sector is not automatically a second whole-drive failure. This is not an empirical forecast.",
+    "example": "20 TB / 150 MB/s = 37.04 h; p=10^-14 gives 79.81% in this simplified model.",
+    "prediction": "Does parity alone establish end-to-end data integrity?",
+    "answer": "No; checksums and verification address corruption.",
+    "lab": "Change read size, speed and assumed error probability.",
+    "takeaways": [
+      "State probability assumptions",
+      "URE differs from whole-drive failure",
+      "Backups remain separate"
+    ],
+    "challengeIds": [
+      "storage-integrity-q1",
+      "storage-integrity-q2",
+      "storage-integrity-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§XI, p. 8; Q8"
+        ]
+      },
+      {
+        "sourceId": "ostep-38",
+        "locators": [
+          "§38.2, §38.9"
+        ]
+      }
+    ]
+  },
+  {
     "id": "files-directories",
     "title": "Files and directories",
     "eyebrow": "Open files, offsets, links and directory trees",

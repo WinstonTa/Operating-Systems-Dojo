@@ -2443,5 +2443,380 @@
     "hint": "All layers can store a timestamp.",
     "explanation": "A 64-bit kernel alone cannot fix legacy representations.",
     "sourceType": "Original practice"
+  },
+  {
+    "id": "disk-latency-q1",
+    "lessonId": "disk-latency",
+    "difficulty": "foundation",
+    "prompt": "Average rotation at 7200 RPM?",
+    "options": [
+      "4.17 ms",
+      "8.33 ms",
+      "72 ms"
+    ],
+    "answer": 0,
+    "hint": "Half a revolution.",
+    "explanation": "30000/7200 ≈ 4.17.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "disk-latency-q2",
+    "lessonId": "disk-latency",
+    "difficulty": "foundation",
+    "prompt": "Service time?",
+    "options": [
+      "Seek × transfer",
+      "Seek + rotation + transfer",
+      "RPM + bytes"
+    ],
+    "answer": 1,
+    "hint": "Add phases.",
+    "explanation": "The three times add.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "disk-latency-q3",
+    "lessonId": "disk-latency",
+    "difficulty": "foundation",
+    "prompt": "Why large sequential reads improve throughput?",
+    "options": [
+      "They transfer no data",
+      "They eliminate all rotation",
+      "They amortize positioning"
+    ],
+    "answer": 2,
+    "hint": "More bytes per seek.",
+    "explanation": "Positioning is shared across more data.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "disk-arm-scheduling-q1",
+    "lessonId": "disk-arm-scheduling",
+    "difficulty": "foundation",
+    "prompt": "FCFS distance?",
+    "options": [
+      "58",
+      "146",
+      "60"
+    ],
+    "answer": 1,
+    "hint": "Sum absolute movements from 20.",
+    "explanation": "146 cylinders.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "disk-arm-scheduling-q2",
+    "lessonId": "disk-arm-scheduling",
+    "difficulty": "foundation",
+    "prompt": "SSF time?",
+    "options": [
+      "360 ms",
+      "348 ms",
+      "876 ms"
+    ],
+    "answer": 0,
+    "hint": "60 cylinders at 6 ms.",
+    "explanation": "360 ms.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "disk-arm-scheduling-q3",
+    "lessonId": "disk-arm-scheduling",
+    "difficulty": "foundation",
+    "prompt": "LOOK saves how much over SSF?",
+    "options": [
+      "120 ms",
+      "0 ms",
+      "12 ms"
+    ],
+    "answer": 2,
+    "hint": "Two cylinders.",
+    "explanation": "2 × 6 = 12 ms.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "disk-arm-scheduling-q4",
+    "lessonId": "disk-arm-scheduling",
+    "difficulty": "foundation",
+    "prompt": "Strict SCAN also needs?",
+    "options": [
+      "Physical endpoint",
+      "File name",
+      "CPU width"
+    ],
+    "answer": 0,
+    "hint": "Where does it reverse?",
+    "explanation": "SCAN visits the boundary.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "flash-operations-q1",
+    "lessonId": "flash-operations",
+    "difficulty": "foundation",
+    "prompt": "Unit of erasure?",
+    "options": [
+      "Block",
+      "Single page",
+      "Pathname"
+    ],
+    "answer": 0,
+    "hint": "Larger unit.",
+    "explanation": "Erase resets a block.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "flash-operations-q2",
+    "lessonId": "flash-operations",
+    "difficulty": "foundation",
+    "prompt": "What writes an erased page?",
+    "options": [
+      "Seek",
+      "Program",
+      "Mount"
+    ],
+    "answer": 1,
+    "hint": "Change charge state.",
+    "explanation": "Program writes data.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "flash-operations-q3",
+    "lessonId": "flash-operations",
+    "difficulty": "foundation",
+    "prompt": "Wear increases with?",
+    "options": [
+      "Directory renaming",
+      "Wall-clock adjustment",
+      "Program/erase cycles"
+    ],
+    "answer": 2,
+    "hint": "Physical cycling.",
+    "explanation": "Cells age with cycling.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "flash-ftl-q1",
+    "lessonId": "flash-ftl",
+    "difficulty": "foundation",
+    "prompt": "An overwrite changes?",
+    "options": [
+      "Logical-to-physical mapping",
+      "Physical block is instantly erased",
+      "CPU count"
+    ],
+    "answer": 0,
+    "hint": "Logical address remains.",
+    "explanation": "Map points to new version.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "flash-ftl-q2",
+    "lessonId": "flash-ftl",
+    "difficulty": "foundation",
+    "prompt": "8 flash programs / 6 host writes?",
+    "options": [
+      "0.75",
+      "1.33",
+      "8"
+    ],
+    "answer": 1,
+    "hint": "Physical / host.",
+    "explanation": "Approximately 1.33.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "flash-ftl-q3",
+    "lessonId": "flash-ftl",
+    "difficulty": "foundation",
+    "prompt": "GC must do what before erase?",
+    "options": [
+      "Delete all maps",
+      "Ignore live data",
+      "Copy live pages and update mappings"
+    ],
+    "answer": 2,
+    "hint": "Preserve current data.",
+    "explanation": "Relocate before erase.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "nvme-queues-q1",
+    "lessonId": "nvme-queues",
+    "difficulty": "foundation",
+    "prompt": "Which cost disappears?",
+    "options": [
+      "Mechanical seek/rotation",
+      "All transfer time",
+      "All queueing"
+    ],
+    "answer": 0,
+    "hint": "No moving parts.",
+    "explanation": "SSD has no moving arm.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "nvme-queues-q2",
+    "lessonId": "nvme-queues",
+    "difficulty": "foundation",
+    "prompt": "Multiple queues help?",
+    "options": [
+      "Force serialization",
+      "Reduce contention and expose parallelism",
+      "Prevent all failures"
+    ],
+    "answer": 1,
+    "hint": "Independent work.",
+    "explanation": "Queues can exploit parallel resources.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "nvme-queues-q3",
+    "lessonId": "nvme-queues",
+    "difficulty": "foundation",
+    "prompt": "What can still reorder work?",
+    "options": [
+      "Nothing",
+      "Disk arm",
+      "Controller and host policies"
+    ],
+    "answer": 2,
+    "hint": "Scheduling has other purposes.",
+    "explanation": "Queues and flash channels still need management.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "raid-layouts-q1",
+    "lessonId": "raid-layouts",
+    "difficulty": "foundation",
+    "prompt": "Four equal disks in RAID 5 capacity?",
+    "options": [
+      "Three disks",
+      "Four disks",
+      "One disk"
+    ],
+    "answer": 0,
+    "hint": "One parity equivalent.",
+    "explanation": "(N−1)B.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "raid-layouts-q2",
+    "lessonId": "raid-layouts",
+    "difficulty": "foundation",
+    "prompt": "Pairs (0,1),(2,3): which failure loses data?",
+    "options": [
+      "0 and 2",
+      "0 and 1",
+      "Any single failure"
+    ],
+    "answer": 1,
+    "hint": "Both copies.",
+    "explanation": "The same pair is lost.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "raid-layouts-q3",
+    "lessonId": "raid-layouts",
+    "difficulty": "foundation",
+    "prompt": "Any two fail-stop failures tolerated by?",
+    "options": [
+      "RAID 0",
+      "RAID 5",
+      "RAID 6"
+    ],
+    "answer": 2,
+    "hint": "Double parity.",
+    "explanation": "Two independent equations.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "raid-parity-q1",
+    "lessonId": "raid-parity",
+    "difficulty": "foundation",
+    "prompt": "B if A=5,C=12,P=0?",
+    "options": [
+      "9",
+      "0",
+      "17"
+    ],
+    "answer": 0,
+    "hint": "XOR.",
+    "explanation": "5 XOR 12 = 9.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "raid-parity-q2",
+    "lessonId": "raid-parity",
+    "difficulty": "foundation",
+    "prompt": "Small parity write costs?",
+    "options": [
+      "One read",
+      "Two reads and two writes",
+      "Six erases"
+    ],
+    "answer": 1,
+    "hint": "Read old values.",
+    "explanation": "Four I/Os.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "raid-parity-q3",
+    "lessonId": "raid-parity",
+    "difficulty": "foundation",
+    "prompt": "Write hole means?",
+    "options": [
+      "All reads sequential",
+      "Larger files",
+      "Crash leaves parity and data inconsistent"
+    ],
+    "answer": 2,
+    "hint": "Separate writes.",
+    "explanation": "Both updates may not persist.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "storage-integrity-q1",
+    "lessonId": "storage-integrity",
+    "difficulty": "foundation",
+    "prompt": "20 TB at 150 MB/s?",
+    "options": [
+      "37 h",
+      "37 s",
+      "3.7 min"
+    ],
+    "answer": 0,
+    "hint": "Divide decimal bytes by rate.",
+    "explanation": "37.04 hours.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "storage-integrity-q2",
+    "lessonId": "storage-integrity",
+    "difficulty": "foundation",
+    "prompt": "Detect silent corruption with?",
+    "options": [
+      "Striping",
+      "Checksums",
+      "Spindle speed"
+    ],
+    "answer": 1,
+    "hint": "Verification.",
+    "explanation": "Checksums reveal mismatches.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "storage-integrity-q3",
+    "lessonId": "storage-integrity",
+    "difficulty": "foundation",
+    "prompt": "Does ~16% follow directly from the stated assumptions?",
+    "options": [
+      "Yes always",
+      "Yes independent of read size",
+      "No, the model gives about 80%"
+    ],
+    "answer": 2,
+    "hint": "1−exp(−1.6).",
+    "explanation": "The handout value needs other assumptions.",
+    "sourceType": "Original practice"
   }
 ]

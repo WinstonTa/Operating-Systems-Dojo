@@ -327,6 +327,27 @@
       "chapter": "36",
       "title": "I/O Devices",
       "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
+    },
+    {
+      "id": "ostep-37",
+      "collection": "ostep",
+      "chapter": "37",
+      "title": "Hard Disk Drives",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf"
+    },
+    {
+      "id": "ostep-38",
+      "collection": "ostep",
+      "chapter": "38",
+      "title": "Redundant Arrays of Inexpensive Disks",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-raid.pdf"
+    },
+    {
+      "id": "ostep-44",
+      "collection": "ostep",
+      "chapter": "44",
+      "title": "Flash-based SSDs",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf"
     }
   ],
   "groups": [
@@ -429,6 +450,20 @@
         "io-buffering",
         "io-user-space",
         "io-clocks"
+      ]
+    },
+    {
+      "id": "storage-devices",
+      "title": "Storage devices and scheduling",
+      "lessonIds": [
+        "disk-latency",
+        "disk-arm-scheduling",
+        "flash-operations",
+        "flash-ftl",
+        "nvme-queues",
+        "raid-layouts",
+        "raid-parity",
+        "storage-integrity"
       ]
     },
     {
