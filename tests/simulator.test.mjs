@@ -9,7 +9,7 @@ test('decrement at zero blocks; post releases without negative values',()=>{cons
 test('post then wait decrements',()=>{const p=step(createScenario('posix-semaphores'),'post-sem','wait-sem');assert.equal(p.semaphore,0);assert.equal(p.blocked,false)})
 test('reader sees shared writer value after attach',()=>{const s=step(createScenario('sysv-shared-memory'),'attach','write','read');assert.equal(s.readerValue,1)})
 test('POSIX object requires size before map; unlink keeps mapping',()=>{const s=step(createScenario('posix-shared-memory'),'open','map');assert.equal(s.mapped,false);const next=step(s,'size','map','write','unlink');assert.equal(next.mapped,true);assert.equal(next.sharedValue,1);assert.equal(next.nameExists,false)})
-test('all nineteen scenarios expose working controls',()=>{for(const id of Object.keys(availableActions)){let s=createScenario(id);for(const [action] of availableActions[id]){s=transition(s,action)}assert.equal(s.step,availableActions[id].length)}})
+test('all registered scenarios expose working controls',()=>{for(const id of Object.keys(availableActions)){let s=createScenario(id);for(const [action] of availableActions[id]){s=transition(s,action)}assert.equal(s.step,availableActions[id].length)}})
 
 test('base-bounds catches invalid address and translates valid address',()=>{const valid=step(createScenario('base-bounds'),'bb-valid');assert.equal(valid.model.Result,'Physical 1120');const bad=step(valid,'bb-invalid');assert.equal(bad.model.Result,'Protection fault')})
 test('paging preserves offset and replaces VPN',()=>{const s=step(createScenario('paging'),'pg-b');assert.equal(s.model['VPN'],1);assert.equal(s.model['Offset'],5);assert.equal(s.model['Physical address'],117)})
@@ -24,3 +24,5 @@ test('FFS locality teaching model changes illustrative seek distance',()=>{const
 test('unknown scenarios and cross-scenario actions are rejected',()=>{assert.throws(()=>createScenario('unknown'),/Unknown scenario/);assert.throws(()=>transition(createScenario('paging'),'fork'),/Unsupported action/)})
 test('transition leaves previous state unchanged',()=>{const before=createScenario('paging');const snapshot=structuredClone(before);const after=transition(before,'pg-a');assert.deepEqual(before,snapshot);assert.notEqual(after.model,before.model);assert.notEqual(after.log,before.log)})
 test('reaped child cannot terminate again',()=>{const s=step(createScenario('process-termination'),'fork','exit','wait','exit');assert.equal(s.child,'reaped')})
+
+test('registry exposes unique controls and reset returns independent state',()=>{for(const [id,actions] of Object.entries(availableActions)){assert.equal(new Set(actions.map(a=>a[0])).size,actions.length);const a=createScenario(id),b=createScenario(id);assert.deepEqual(a,b);assert.notEqual(a.model,b.model);assert.notEqual(a.log,b.log)}})
