@@ -12,7 +12,10 @@ import { threadModels, threadActions, applyThreads } from './simulations/threads
 
 import { classicModels, classicActions, applyClassic } from './simulations/classic.mjs'
 
+import { deadlockModels, deadlockActions, applyDeadlock } from './simulations/deadlock.mjs'
+
 const domains = [
+  { models: deadlockModels, actions: deadlockActions, apply: applyDeadlock },
   { models: classicModels, actions: classicActions, apply: applyClassic },
   { models: threadModels, actions: threadActions, apply: applyThreads },
   { models: cpuModels, actions: cpuActions, apply: applyCpu },

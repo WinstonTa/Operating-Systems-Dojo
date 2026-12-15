@@ -1708,5 +1708,245 @@
     "hint": "Different sources of waiting.",
     "explanation": "They solve different scheduling problems.",
     "sourceType": "Original practice"
+  },
+  {
+    "id": "deadlock-resources-q1",
+    "lessonId": "deadlock-resources",
+    "difficulty": "foundation",
+    "prompt": "Which resource can normally be safely preempted after context save?",
+    "options": [
+      "CPU time",
+      "A mutex protecting a half-written record",
+      "An arbitrary in-progress device operation"
+    ],
+    "answer": 0,
+    "hint": "Think about preserving state.",
+    "explanation": "A scheduler can resume CPU execution from saved context.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "deadlock-resources-q2",
+    "lessonId": "deadlock-resources",
+    "difficulty": "foundation",
+    "prompt": "What is hold-and-wait?",
+    "options": [
+      "Releasing every resource before requesting another",
+      "Holding one resource while requesting another",
+      "Sharing unlimited resources"
+    ],
+    "answer": 1,
+    "hint": "Two actions overlap.",
+    "explanation": "A task can retain ownership while waiting for additional resources.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "deadlock-resources-q3",
+    "lessonId": "deadlock-resources",
+    "difficulty": "foundation",
+    "prompt": "If circular wait is structurally impossible, what follows in this resource model?",
+    "options": [
+      "Starvation is impossible",
+      "All scheduling is fair",
+      "Resource deadlock is impossible"
+    ],
+    "answer": 2,
+    "hint": "Every Coffman condition is necessary.",
+    "explanation": "Eliminating a necessary condition prevents this kind of deadlock.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "deadlock-graphs-q1",
+    "lessonId": "deadlock-graphs",
+    "difficulty": "foundation",
+    "prompt": "Which direction is a request edge?",
+    "options": [
+      "Resource → process",
+      "Process → resource",
+      "Process → itself only"
+    ],
+    "answer": 1,
+    "hint": "Who wants what?",
+    "explanation": "The requesting process points to the resource type.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "deadlock-graphs-q2",
+    "lessonId": "deadlock-graphs",
+    "difficulty": "foundation",
+    "prompt": "What does a cycle establish for single-instance resources in the current blocked graph?",
+    "options": [
+      "Deadlock",
+      "Only a possible future dependency",
+      "Nothing about waiting"
+    ],
+    "answer": 0,
+    "hint": "There is no alternative instance.",
+    "explanation": "Every member waits on another member of the cycle.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "deadlock-graphs-q3",
+    "lessonId": "deadlock-graphs",
+    "difficulty": "foundation",
+    "prompt": "What distinguishes detection from Banker's safety testing?",
+    "options": [
+      "Detection needs declared maximum claims",
+      "They always use identical vectors",
+      "Detection uses outstanding requests; safety uses remaining maximum needs"
+    ],
+    "answer": 2,
+    "hint": "Actual waits versus future potential claims.",
+    "explanation": "The two algorithms answer different questions.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "deadlock-recovery-q1",
+    "lessonId": "deadlock-recovery",
+    "difficulty": "foundation",
+    "prompt": "What does the ostrich approach trade off?",
+    "options": [
+      "Guaranteed zero downtime",
+      "Avoiding detection overhead against tolerating rare failures",
+      "Guaranteed fairness for every task"
+    ],
+    "answer": 1,
+    "hint": "Consider cost and risk.",
+    "explanation": "It accepts occasional failure instead of always paying detection cost.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "deadlock-recovery-q2",
+    "lessonId": "deadlock-recovery",
+    "difficulty": "foundation",
+    "prompt": "What is required for rollback recovery?",
+    "options": [
+      "A suitable checkpoint or undo mechanism",
+      "An extra CPU only",
+      "A longer busy loop"
+    ],
+    "answer": 0,
+    "hint": "State must be restored.",
+    "explanation": "Releasing resources alone is not enough if partial changes remain.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "deadlock-recovery-q3",
+    "lessonId": "deadlock-recovery",
+    "difficulty": "foundation",
+    "prompt": "Why is forcibly unlocking any mutex unsafe?",
+    "options": [
+      "It always makes the CPU idle",
+      "It automatically creates new processes",
+      "It can expose partially updated shared state"
+    ],
+    "answer": 2,
+    "hint": "The owner might be inside the critical region.",
+    "explanation": "Recovery must preserve the protected invariant.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "bankers-algorithm-q1",
+    "lessonId": "bankers-algorithm",
+    "difficulty": "foundation",
+    "prompt": "If Allocation=(2,1) and Max=(3,2), what is Need?",
+    "options": [
+      "(5,3)",
+      "(1,1)",
+      "(3,2)"
+    ],
+    "answer": 1,
+    "hint": "Subtract allocation from maximum.",
+    "explanation": "Need is the remaining claim for each resource.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "bankers-algorithm-q2",
+    "lessonId": "bankers-algorithm",
+    "difficulty": "foundation",
+    "prompt": "Which vector is added to Work when a simulated process finishes?",
+    "options": [
+      "Its current Allocation",
+      "Its maximum claim only",
+      "Its remaining Need only"
+    ],
+    "answer": 0,
+    "hint": "It returns what it held before the simulated grant.",
+    "explanation": "The temporarily granted need cancels out when it completes.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "bankers-algorithm-q3",
+    "lessonId": "bankers-algorithm",
+    "difficulty": "foundation",
+    "prompt": "What should happen when a feasible tentative request leaves no safe sequence?",
+    "options": [
+      "Commit it because available units existed",
+      "Terminate every process",
+      "Deny/defer it and restore original state"
+    ],
+    "answer": 2,
+    "hint": "Avoidance considers future completion.",
+    "explanation": "A feasible immediate grant can still be unsafe.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "bankers-algorithm-q4",
+    "lessonId": "bankers-algorithm",
+    "difficulty": "foundation",
+    "prompt": "Why is Banker's algorithm difficult to use generally?",
+    "options": [
+      "It requires declared maximum resource claims",
+      "It cannot use more than one resource type",
+      "It never checks availability"
+    ],
+    "answer": 0,
+    "hint": "Future demand may be unknown.",
+    "explanation": "Maximum claims must be known in advance.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "deadlock-prevention-q1",
+    "lessonId": "deadlock-prevention",
+    "difficulty": "foundation",
+    "prompt": "Acquiring all resources atomically up front attacks which condition?",
+    "options": [
+      "Circular wait only",
+      "Hold-and-wait",
+      "CPU preemption"
+    ],
+    "answer": 1,
+    "hint": "A task cannot retain a partial set while waiting.",
+    "explanation": "All-or-none reservation removes partial acquisition waits.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "deadlock-prevention-q2",
+    "lessonId": "deadlock-prevention",
+    "difficulty": "foundation",
+    "prompt": "A→B and B→A create what risk?",
+    "options": [
+      "Circular wait",
+      "Guaranteed starvation but no deadlock",
+      "A page fault"
+    ],
+    "answer": 0,
+    "hint": "Both lock order directions form a cycle.",
+    "explanation": "Use a consistent order across call sites.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "deadlock-prevention-q3",
+    "lessonId": "deadlock-prevention",
+    "difficulty": "foundation",
+    "prompt": "What is the danger of releasing and retrying in lockstep?",
+    "options": [
+      "The resource count always increases",
+      "The lock becomes a thread",
+      "Livelock"
+    ],
+    "answer": 2,
+    "hint": "Both keep acting without completing.",
+    "explanation": "Backoff or another progress policy may break symmetry.",
+    "sourceType": "Original practice"
   }
 ]

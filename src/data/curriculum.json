@@ -267,6 +267,21 @@
       "chapter": "31",
       "title": "Semaphores",
       "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf"
+    },
+    {
+      "id": "cecs326-deadlock",
+      "collection": "cecs326",
+      "chapter": "Deadlock",
+      "title": "Deadlock — Cornell handout",
+      "url": null,
+      "access": "course-only"
+    },
+    {
+      "id": "ostep-32",
+      "collection": "ostep",
+      "chapter": "32",
+      "title": "Common Concurrency Problems (v1.20)",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf"
     }
   ],
   "groups": [
@@ -317,6 +332,17 @@
         "dining-philosophers",
         "readers-writers",
         "priority-inversion"
+      ]
+    },
+    {
+      "id": "deadlock",
+      "title": "Deadlock and concurrency bugs",
+      "lessonIds": [
+        "deadlock-resources",
+        "deadlock-graphs",
+        "deadlock-recovery",
+        "bankers-algorithm",
+        "deadlock-prevention"
       ]
     },
     {

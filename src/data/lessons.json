@@ -984,6 +984,192 @@
     ]
   },
   {
+    "id": "deadlock-resources",
+    "title": "Resources and the Coffman conditions",
+    "eyebrow": "Resource lifecycle and circular dependence",
+    "objective": "Distinguish safe preemption, ordinary blocking and deadlock; identify all four necessary conditions.",
+    "concept": "A resource is something a task needs to make progress. CPU time can normally be taken back after saving execution state; a mutex protecting a partially updated invariant cannot simply be stolen. The resource lifecycle is request, use, release. In a resource deadlock, every member of a waiting set depends on an event that only another member can cause, so the set cannot proceed without outside intervention. Four necessary Coffman conditions are exclusive use, holding resources while requesting others, inability to forcibly reclaim them safely, and a circular wait. The presence of a policy that permits all four does not imply a deadlock exists at every moment. The lab is a two-task resource model, not a general proof about all communication deadlocks.",
+    "example": "T0 holds A, T1 holds B; each requests the other's resource. With all four conditions in effect, neither can release through normal completion.",
+    "prediction": "Is every blocked task deadlocked?",
+    "answer": "No. A task waiting on an independent I/O completion can become ready without any circular dependence.",
+    "lab": "Build the two-task circular wait, then disable one condition at a time in the conceptual policy checklist.",
+    "takeaways": [
+      "Preemption must preserve correctness, not just revoke ownership.",
+      "All four conditions are necessary for reusable-resource deadlock.",
+      "A waiting cycle is different from a temporary wait."
+    ],
+    "challengeIds": [
+      "deadlock-resources-q1",
+      "deadlock-resources-q2",
+      "deadlock-resources-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-deadlock",
+        "locators": [
+          "§I–II, pp. 2–3; Q1–2"
+        ]
+      },
+      {
+        "sourceId": "ostep-32",
+        "locators": [
+          "§32.3, pp. 5–7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deadlock-graphs",
+    "title": "Resource-allocation graphs",
+    "eyebrow": "Request edges, ownership edges and detection",
+    "objective": "Read a resource-allocation graph and distinguish single- and multiple-instance cycles.",
+    "concept": "A resource-allocation graph has process nodes and resource-type nodes. A request edge points from process to requested resource; an assignment edge points from resource to owner. With exactly one instance of every resource type, a cycle in the current blocked-request graph is sufficient for deadlock. With multiple instances, a cycle is necessary but not sufficient: another owner may finish and release a usable instance. For a finite reusable-resource snapshot, use available units and outstanding requests (not maximum future claims). Repeatedly find an unfinished process whose current request fits the available work vector, simulate its completion and return its allocation. Any remaining processes with allocations that cannot finish form the detected stuck set under this model. A process holding nothing can wait behind the set without being part of the resource-holding deadlock. The algorithm assumes the selected task can eventually complete once its current request is met.",
+    "example": "P0 owns A and requests B, P1 owns B and requests A. With one B, both are stuck. With a second B held by independent P2, P2 can finish, then P0, then P1.",
+    "prediction": "Does the cycle P0→B→P1→A→P0 always prove deadlock if B has two instances?",
+    "answer": "No. P2 could release the other B instance and break the dependency.",
+    "lab": "Choose single or multiple instances, run detection, and simulate P2 releasing its B. Inspect edges, work vector and finishing sequence.",
+    "takeaways": [
+      "Request and assignment edges point in opposite directions.",
+      "A single-instance cycle proves deadlock under the modeled assumptions.",
+      "Multiple-instance detection uses counts and outstanding requests, not cycle alone."
+    ],
+    "challengeIds": [
+      "deadlock-graphs-q1",
+      "deadlock-graphs-q2",
+      "deadlock-graphs-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-deadlock",
+        "locators": [
+          "§II–III, pp. 3–4; Q3"
+        ]
+      },
+      {
+        "sourceId": "ostep-32",
+        "locators": [
+          "§32.3, Fig. 32.7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deadlock-recovery",
+    "title": "Detection, recovery and the ostrich approach",
+    "eyebrow": "Observe a deadlock, then choose a recovery policy",
+    "objective": "Compare ignoring rare failures with active detection, safe preemption, rollback and termination.",
+    "concept": "The ostrich approach accepts rare failures rather than paying continual prevention or detection cost; restarting may be acceptable only when loss and downtime are tolerable. Detection allows waits to arise and identifies a stuck set. Recovery can reclaim a resource when its state can be preserved, roll a task back to a suitable checkpoint, or terminate a victim and reclaim its resources after cleanup. Arbitrarily unlocking a mutex may corrupt data; recovery must restore invariants. Victim choice may consider work lost, resources held, priority and repeated victimization. A database transaction is a natural recovery unit because its changes can be undone. The lab models rollback/termination as safe cleanup of a toy transaction; it does not kill processes or run a database.",
+    "example": "Two transactions own one resource each and then wait on one another. A detector finds the cycle; rolling back T1 releases its resource so T0 can finish. Without a checkpoint, the toy rollback action is rejected.",
+    "prediction": "Why might an engineer choose detection and recovery instead of always reserving all resources up front?",
+    "answer": "It permits more concurrency when conflicts are rare and recovery is affordable.",
+    "lab": "Construct the wait cycle, run the detector, try unsafe preemption, save a checkpoint before a new attempt, and recover by rollback or abort.",
+    "takeaways": [
+      "Detection does not by itself resolve a deadlock.",
+      "Rollback requires a recoverable state and cleanup.",
+      "Repeatedly selecting the same victim can cause starvation."
+    ],
+    "challengeIds": [
+      "deadlock-recovery-q1",
+      "deadlock-recovery-q2",
+      "deadlock-recovery-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-deadlock",
+        "locators": [
+          "§III, p. 4; Q4–5"
+        ]
+      },
+      {
+        "sourceId": "ostep-32",
+        "locators": [
+          "§32.3, Detect and Recover, pp. 13–14"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bankers-algorithm",
+    "title": "Safe states and Banker's algorithm",
+    "eyebrow": "Allocation, Max, Need, Available and Work",
+    "objective": "Evaluate a multi-resource request with a tentative safety check and rollback on refusal.",
+    "concept": "Avoidance uses declared maximum claims to admit only requests that leave a safe state. Need = Max − Allocation, component by component. A state is safe if there is an ordering in which every process could receive its remaining maximum need, finish, and return its allocation. Start Work = Available; pick a process whose Need ≤ Work, then add its Allocation to Work and mark it finished. Repeat until all finish (safe) or no eligible process remains (unsafe). For a new request, reject amounts beyond Need or Available; otherwise tentatively update Allocation and Available, test safety, and commit only if safe. An unsafe state is not necessarily currently deadlocked: future requests may not reach the maximum or may arrive in a favorable order. Advance knowledge of maxima and stable resource counts are limiting assumptions. OSTEP describes avoidance via scheduling; the handout §IV is the reading of record for the safety algorithm. This two-resource numerical example is original.",
+    "example": "Totals A=5, B=3. Allocations P0=(1,0), P1=(2,1), P2=(1,1); maxima (3,2), (3,2), (2,2); available (1,1). P1 can finish first. P0 requesting (1,1) would exhaust available with no zero-need process, so deny. P1 requesting (1,1) instead is safe.",
+    "prediction": "Is an unsafe state already proof of actual deadlock?",
+    "answer": "No. It lacks a guaranteed finishing order under declared maximum claims, not necessarily a current wait cycle.",
+    "lab": "Choose a process and request amounts for A and B, run the safety check or submit a tentative request, and inspect the finishing order and work trace.",
+    "takeaways": [
+      "Need and comparisons are vectors, not sums.",
+      "Safety simulates completion, not a real grant to every process.",
+      "A rejected tentative grant leaves Allocation and Available unchanged."
+    ],
+    "challengeIds": [
+      "bankers-algorithm-q1",
+      "bankers-algorithm-q2",
+      "bankers-algorithm-q3",
+      "bankers-algorithm-q4"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-deadlock",
+        "locators": [
+          "§IV, p. 5; Q6–7"
+        ]
+      },
+      {
+        "sourceId": "ostep-32",
+        "locators": [
+          "§32.3, Deadlock Avoidance via Scheduling, pp. 12–13"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deadlock-prevention",
+    "title": "Deadlock prevention strategies",
+    "eyebrow": "Break one necessary condition",
+    "objective": "Compare shareability, all-at-once allocation, safe release, and lock ordering.",
+    "concept": "Prevention changes the rules so one of the Coffman conditions cannot arise. Make a resource shareable when its semantics permit (e.g. spool requests instead of exclusive ownership of a printer); not every resource can be shared. Request the complete required set before doing work, or release all before waiting, to eliminate hold-and-wait; this may reduce concurrency and require knowing future demands. Reclaim safely where possible, or use trylock and voluntary rollback of prior acquisitions; this is not literal forcible mutex preemption. Assign a consistent total order to lock identities and acquire in increasing order; a finite strictly increasing cycle is impossible. Partial orders can also work when every acquisition respects an acyclic dependency relation. OSTEP additionally describes atomic CAS-based data structures; lock-free is not automatically wait-free or fair. A trylock retry loop can livelock.",
+    "example": "Two callers acquire A then B and B then A. With an enforced A-before-B protocol the reverse acquisition is rejected, so the cycle cannot form.",
+    "prediction": "Does trylock plus release-and-retry guarantee each thread eventually completes?",
+    "answer": "No. Repeated symmetric retries can livelock; fairness and progress must be designed separately.",
+    "lab": "Select naive, global order, all-at-once reservation or release-on-conflict. Advance both tasks and compare their progress.",
+    "takeaways": [
+      "Global ordering attacks circular wait.",
+      "All-at-once reservation attacks hold-and-wait.",
+      "Safe release or nonblocking structures change ownership assumptions but may introduce other costs."
+    ],
+    "challengeIds": [
+      "deadlock-prevention-q1",
+      "deadlock-prevention-q2",
+      "deadlock-prevention-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-deadlock",
+        "locators": [
+          "§V, p. 6; Q8–9"
+        ]
+      },
+      {
+        "sourceId": "ostep-32",
+        "locators": [
+          "§32.3, Prevention, pp. 7–12"
+        ]
+      }
+    ]
+  },
+  {
     "id": "address-spaces",
     "title": "Address spaces",
     "eyebrow": "Virtual addresses, isolation and transparency",
