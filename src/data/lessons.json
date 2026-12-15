@@ -1,15 +1,8 @@
 [
   {
     "id": "address-spaces",
-    "unit": "13",
     "title": "Address spaces",
     "eyebrow": "Virtual addresses, isolation and transparency",
-    "source": "vm-intro.md",
-    "refs": [
-      "13.2",
-      "13.3",
-      "13.4"
-    ],
     "objective": "Explain why each process can experience a private address space even while sharing physical RAM.",
     "concept": "An address space is each process's view of code, heap, stack and other mapped regions. Virtual addresses are not physical locations; hardware and the OS cooperate to isolate processes.",
     "example": "Two processes can use the same numeric virtual address while referring to distinct physical bytes.",
@@ -40,15 +33,8 @@
   },
   {
     "id": "base-bounds",
-    "unit": "15",
     "title": "Address translation",
     "eyebrow": "Base, bounds and protection",
-    "source": "vm-mechanism.md",
-    "refs": [
-      "15.2",
-      "15.3",
-      "15.5"
-    ],
     "objective": "Calculate a physical address from a valid virtual address, and recognize bounds faults.",
     "concept": "With dynamic relocation, the MMU checks a virtual address against a limit before adding a base register. The process can be relocated without changing its compiled addresses.",
     "example": "With base 1000 and bound 256, virtual 120 maps to physical 1120; virtual 300 is invalid.",
@@ -79,17 +65,8 @@
   },
   {
     "id": "segmentation",
-    "unit": "16",
     "title": "Segmentation",
     "eyebrow": "Logical regions and external fragmentation",
-    "source": "vm-segmentation.md",
-    "refs": [
-      "16.1",
-      "16.2",
-      "16.3",
-      "16.4",
-      "16.6"
-    ],
     "objective": "Distinguish segments from pages and reason about segment base, bounds and sharing.",
     "concept": "Segmentation divides a process into variably sized logical regions such as code, heap, and stack. Each segment can be located independently, but physical free space can become externally fragmented.",
     "example": "A 64-byte code segment mapped at base 2000 can translate code offset 20 to physical 2020.",
@@ -122,15 +99,8 @@
   },
   {
     "id": "free-space",
-    "unit": "17",
     "title": "Free-space management",
     "eyebrow": "Splitting, coalescing, allocation strategies",
-    "source": "vm-freespace.md",
-    "refs": [
-      "17.2",
-      "17.3",
-      "17.4"
-    ],
     "objective": "Predict first-fit behavior and why allocation fails despite enough total free memory.",
     "concept": "A variable-sized memory allocator must find a suitable free region, split it when allocating, and coalesce neighbors when freed. First fit and best fit choose different holes, but neither eliminates external fragmentation.",
     "example": "Free holes of 8 and 8 bytes cannot satisfy a request of 12 bytes unless they are adjacent and coalesced.",
@@ -161,16 +131,8 @@
   },
   {
     "id": "paging",
-    "unit": "18",
     "title": "Paging",
     "eyebrow": "VPNs, offsets, page tables and frames",
-    "source": "vm-paging.md",
-    "refs": [
-      "18.1",
-      "18.2",
-      "18.3",
-      "18.4"
-    ],
     "objective": "Translate a virtual address using a page number, offset and page-frame mapping.",
     "concept": "Paging partitions virtual memory into fixed-size pages and physical memory into same-sized frames. The low address bits encode offset; the high bits select the virtual page number and its mapped physical frame.",
     "example": "Using 16-byte pages, virtual 21 is VPN 1 with offset 5. If VPN 1 maps to frame 7, physical address = 7×16 + 5 = 117.",
@@ -202,18 +164,8 @@
   },
   {
     "id": "tlb",
-    "unit": "19",
     "title": "Translation lookaside buffers",
     "eyebrow": "TLB hits, misses and context switches",
-    "source": "vm-tlbs.md",
-    "refs": [
-      "19.1",
-      "19.2",
-      "19.3",
-      "19.4",
-      "19.5",
-      "19.6"
-    ],
     "objective": "Explain why cached address translations accelerate repeated accesses.",
     "concept": "A TLB is a small hardware cache of recently used virtual-to-physical translations. A hit avoids walking page tables; a miss triggers a translation lookup, and context switches must prevent confusing entries from different address spaces.",
     "example": "The first access to VPN 2 may miss, but repeating VPN 2 can hit if its translation remains cached.",
@@ -247,16 +199,8 @@
   },
   {
     "id": "small-page-tables",
-    "unit": "20",
     "title": "Smaller page tables",
     "eyebrow": "Multi-level tables and sparse address spaces",
-    "source": "vm-smalltables.md",
-    "refs": [
-      "20.1",
-      "20.2",
-      "20.3",
-      "20.4"
-    ],
     "objective": "Explain how page-table allocation adapts to sparse mapped regions.",
     "concept": "A flat page table reserves an entry for every virtual page even when most are unused. Multi-level tables allocate lower-level table pages only for populated address ranges, trading space for extra translation steps on a miss.",
     "example": "A sparse process using only a few pages may need far fewer allocated second-level tables than a fully populated linear table.",
@@ -288,17 +232,8 @@
   },
   {
     "id": "swapping",
-    "unit": "21",
     "title": "Beyond physical memory",
     "eyebrow": "Page faults, swap, and residency",
-    "source": "vm-beyondphys.md",
-    "refs": [
-      "21.1",
-      "21.2",
-      "21.3",
-      "21.4",
-      "21.5"
-    ],
     "objective": "Trace the steps taken when a referenced page is not in physical memory.",
     "concept": "The OS can keep only active virtual pages in RAM and place other pages in backing storage. Accessing a valid but nonresident page triggers a page fault; the kernel loads it, possibly selecting a victim if frames are full.",
     "example": "When page C is nonresident and RAM holds A and B, accessing C faults; a frame must be freed before C can be loaded.",
@@ -331,18 +266,8 @@
   },
   {
     "id": "replacement",
-    "unit": "22",
     "title": "Page replacement policies",
     "eyebrow": "FIFO, LRU, and Belady-style corner cases",
-    "source": "vm-beyondphys-policy.md",
-    "refs": [
-      "22.2",
-      "22.3",
-      "22.5",
-      "22.6",
-      "22.8",
-      "22.11"
-    ],
     "objective": "Compare FIFO and LRU victims on the same reference sequence.",
     "concept": "When RAM is full, a replacement policy chooses a resident page to evict. FIFO chooses the oldest insertion, while LRU chooses the page least recently referenced; different access patterns favor different policies.",
     "example": "With A,B,C loaded in that order, then A accessed again, FIFO still evicts A on the next miss, while LRU evicts B.",
@@ -376,16 +301,8 @@
   },
   {
     "id": "process-creation",
-    "unit": "24",
     "title": "Process creation",
     "eyebrow": "Fork, file descriptors and scheduling",
-    "source": "24 - Process Creation.md",
-    "refs": [
-      "24.1",
-      "24.2",
-      "24.4",
-      "24.5"
-    ],
     "objective": "Predict parent/child state and explain why fork returns twice.",
     "concept": "fork() creates a new child with its own address space and a new PID. Both resume after the call, but parent and child observe different return values. Scheduling order is not guaranteed.",
     "takeaways": [
@@ -416,16 +333,8 @@
   },
   {
     "id": "process-termination",
-    "unit": "25",
     "title": "Process termination",
     "eyebrow": "Exit status, cleanup and waiting",
-    "source": "25 - Process Termination.md",
-    "refs": [
-      "25.1",
-      "25.2",
-      "25.3",
-      "25.4"
-    ],
     "objective": "Distinguish exit() and _exit() and interpret parent wait behavior.",
     "concept": "exit() performs C library shutdown, invokes registered exit handlers, and flushes stdio streams before terminating. _exit() ends the process without running these userspace steps. The kernel records termination status until the parent reaps a waitable child.",
     "takeaways": [
@@ -456,17 +365,8 @@
   },
   {
     "id": "program-execution",
-    "unit": "27",
     "title": "Program execution",
     "eyebrow": "execve and process image replacement",
-    "source": "27 - Program Execution.md",
-    "refs": [
-      "27.1",
-      "27.2",
-      "27.3",
-      "27.4",
-      "27.5"
-    ],
     "objective": "Explain which process properties survive execve and how arguments/environment are passed.",
     "concept": "execve() replaces the current process image with a new program; it does not spawn a new PID. argv and envp establish startup inputs. File descriptors normally survive unless close-on-exec is set.",
     "takeaways": [
@@ -498,20 +398,8 @@
   },
   {
     "id": "files-directories",
-    "unit": "39",
     "title": "Files and directories",
     "eyebrow": "Open files, offsets, links and directory trees",
-    "source": "file-intro.md",
-    "refs": [
-      "39.1",
-      "39.2",
-      "39.4",
-      "39.5",
-      "39.6",
-      "39.9",
-      "39.14",
-      "39.15"
-    ],
     "objective": "Explain file descriptors and how independent names can identify the same file.",
     "concept": "An inode-like file object stores metadata and data-block pointers, while a directory maps names to objects. An open file descriptor indexes a process table; duplicated descriptors can share a single open-file description and its offset.",
     "example": "After reading 4 bytes through fd 3, a duplicated fd 4 may read from offset 4, not offset 0.",
@@ -547,19 +435,8 @@
   },
   {
     "id": "file-system-implementation",
-    "unit": "40",
     "title": "File-system implementation",
     "eyebrow": "Inodes, directories, bitmaps and access paths",
-    "source": "file-implementation.md",
-    "refs": [
-      "40.1",
-      "40.2",
-      "40.3",
-      "40.4",
-      "40.5",
-      "40.6",
-      "40.7"
-    ],
     "objective": "Explain how a simple file system connects file names, inodes and blocks.",
     "concept": "A basic UNIX-style file system tracks allocation in bitmaps, stores file metadata in inode records and file contents in data blocks. Directories map names to inode numbers, while cached metadata reduces repeated disk reads.",
     "example": "Opening a pathname requires looking up directory entries and metadata; reading bytes then locates the file's data blocks.",
@@ -594,18 +471,8 @@
   },
   {
     "id": "fast-file-system",
-    "unit": "41",
     "title": "Fast File System and locality",
     "eyebrow": "Cylinder groups, locality and large files",
-    "source": "file-ffs.md",
-    "refs": [
-      "41.1",
-      "41.2",
-      "41.3",
-      "41.4",
-      "41.5",
-      "41.6"
-    ],
     "objective": "Reason about minimizing mechanical seek cost through locality-aware placement.",
     "concept": "The classic Fast File System places nearby file metadata and data in related cylinder groups to reduce seeks and preserve locality. Large files can be distributed across groups to avoid exhausting a single area; this is a classic disk design, not a modern SSD performance model.",
     "example": "Placing a directory's files near their inodes can reduce head movement on spinning disks compared with scattering blocks.",
@@ -639,19 +506,8 @@
   },
   {
     "id": "sysv-semaphores",
-    "unit": "47",
     "title": "System V semaphores",
     "eyebrow": "Atomic operations and blocked processes",
-    "source": "47 - System V Semaphores.md",
-    "refs": [
-      "47.1",
-      "47.2",
-      "47.3",
-      "47.5",
-      "47.6",
-      "47.7",
-      "47.8"
-    ],
     "objective": "Trace semop decrement, blocking, release and IPC object lifecycle.",
     "concept": "A System V semaphore is a kernel-managed nonnegative integer in a set. semop() changes values atomically; a decrement that cannot proceed without going negative blocks by default. The creator must coordinate initialization and cleanup.",
     "takeaways": [
@@ -685,18 +541,8 @@
   },
   {
     "id": "sysv-shared-memory",
-    "unit": "48",
     "title": "System V shared memory",
     "eyebrow": "Attachment, visibility and races",
-    "source": "48 - System V Shared Memory.md",
-    "refs": [
-      "48.1",
-      "48.2",
-      "48.3",
-      "48.4",
-      "48.6",
-      "48.7"
-    ],
     "objective": "Understand shmat/shmdt, visibility and why coordination is necessary.",
     "concept": "shmget() creates/opens a shared segment, and shmat() attaches it into a process address space. Different processes may map the same underlying bytes at different virtual addresses. Shared memory carries data but does not guarantee ordered or race-free access.",
     "takeaways": [
@@ -729,17 +575,8 @@
   },
   {
     "id": "posix-semaphores",
-    "unit": "53",
     "title": "POSIX semaphores",
     "eyebrow": "Named and unnamed synchronization",
-    "source": "53 - POSIX Semaphores.md",
-    "refs": [
-      "53.1",
-      "53.2",
-      "53.3",
-      "53.4",
-      "53.5"
-    ],
     "objective": "Use sem_wait/sem_post and distinguish named from unnamed POSIX semaphores.",
     "concept": "POSIX semaphores offer a simpler interface: sem_open() opens a named semaphore, sem_wait() decrements or blocks, and sem_post() increments. Unnamed semaphores use sem_init() and can be shared across processes when placed in shared memory with pshared enabled.",
     "takeaways": [
@@ -771,17 +608,8 @@
   },
   {
     "id": "posix-shared-memory",
-    "unit": "54",
     "title": "POSIX shared memory",
     "eyebrow": "Objects, mappings and unlinking",
-    "source": "54 - POSIX Shared Memory.md",
-    "refs": [
-      "54.1",
-      "54.2",
-      "54.3",
-      "54.4",
-      "54.5"
-    ],
     "objective": "Sequence shm_open, sizing, mmap, and unlinking with correct lifecycle semantics.",
     "concept": "POSIX shared memory starts as an object opened with shm_open(). After setting its size with ftruncate(), applications map it using mmap(MAP_SHARED). Unlink removes the object name while existing mappings may remain usable until released.",
     "takeaways": [

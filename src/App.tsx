@@ -1,15 +1,18 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronRight, CircleHelp, Code2, Cpu, ExternalLink, GraduationCap, Layers3, Lightbulb, ListChecks, Menu, Play, RotateCcw, Terminal, Trophy, X, XCircle } from 'lucide-react'
 import lessons from './data/lessons.json'
+import curriculum from './data/curriculum.json'
 import challenges from './data/challenges.json'
 import { createScenario, transition, availableActions, type Scenario } from './lib/simulator.mjs'
 
 type Section = 'learn' | 'lab' | 'practice' | 'reference'
 type Feedback = { id: string; correct: boolean }
 const STORAGE = 'operating-systems-dojo-progress-v1'
-const sourceUrl = (name:string) => 'https://github.com/WinstonTa/TaskBoard/blob/main/tasks_OperatingSystemsDojo/' + encodeURIComponent(name)
+const sourceFor = (id:string) => curriculum.sources.find(s=>s.id===id)!
+const collectionFor = (id:string) => curriculum.collections.find(c=>c.id===id)!
+const chapterLabel = (lesson:typeof lessons[number]) => { const source=sourceFor(lesson.references[0].sourceId); return collectionFor(source.collection).shortTitle + ' ' + (source.chapter || source.title) }
 function initialProgress():string[] {
-  try { const raw = window.localStorage.getItem(STORAGE); const value:unknown = raw ? JSON.parse(raw) : []; return Array.isArray(value) ? value.filter((x):x is string => typeof x === 'string') : [] } catch { return [] }
+  try { const raw = window.localStorage.getItem(STORAGE); const value:unknown = raw ? JSON.parse(raw) : []; return Array.isArray(value) ? [...new Set(value.filter((x):x is string => typeof x === 'string' && challenges.some(c=>c.id===x)))] : [] } catch { return [] }
 }
 function App() {
   const [lessonId,setLessonId]=useState(lessons[0].id)
@@ -26,7 +29,7 @@ function App() {
   const selected=lessons.find(x=>x.id===lessonId)??lessons[0]
   const lessonIndex=lessons.findIndex(x=>x.id===selected.id)
   const currentChallenges=useMemo(()=>challenges.filter(x=>x.lessonId===selected.id),[selected.id])
-  const done=completed.length
+  const done=challenges.filter(c=>completed.includes(c.id)).length
   const progress=Math.round(done/challenges.length*100)
   useEffect(()=>{try{window.localStorage.setItem(STORAGE,JSON.stringify(completed))}catch{/* blocked browser storage */}},[completed])
   function switchLesson(id:string) {
@@ -40,7 +43,7 @@ function App() {
     setFeedback({id,correct})
     if(correct) setCompleted(old=>old.includes(id)?old:[...old,id])
   }
-  const filtered=lessons.filter(x=>(x.title+' '+x.eyebrow+' '+x.unit).toLowerCase().includes(query.toLowerCase()))
+  const filtered=lessons.filter(x=>(x.title+' '+x.eyebrow+' '+x.references.map(ref=>{const source=sourceFor(ref.sourceId);return collectionFor(source.collection).shortTitle+' '+source.title+' '+(source.chapter||'')}).join(' ')+' '+(curriculum.groups.find(g=>g.lessonIds.includes(x.id))?.title||'')).toLowerCase().includes(query.toLowerCase()))
   return <div className="app-shell">
     <aside className={mobile?'sidebar open':'sidebar'} aria-label="Course navigation">
       <div className="brand"><div className="brand-mark"><Cpu size={23}/></div><div><strong>OS Dojo</strong><small>LEARNING LAB / LINUX</small></div><button className="mobile-close icon-btn" onClick={()=>setMobile(false)} aria-label="Close navigation"><X size={20}/></button></div>
@@ -48,19 +51,19 @@ function App() {
       <div className="progress-wrap"><div className="progress-meta"><span>{done} / {challenges.length} challenges</span><strong>{progress}%</strong></div><div className="progress-track"><div style={{width:progress+'%'}}/></div></div>
       <label className="search-wrap"><span className="sr-only">Search chapters</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Find a chapter..."/></label>
       <div className="sidebar-label">COURSE CHAPTERS</div>
-      <nav className="chapter-nav">{filtered.map(lesson=>{
+      <nav className="chapter-nav">{curriculum.groups.map(group=>{const visible=filtered.filter(l=>group.lessonIds.includes(l.id));return visible.length>0&&<section key={group.id} className="chapter-group" aria-label={group.title}><h3>{group.title}</h3>{visible.map(lesson=>{
         const c=challenges.filter(x=>x.lessonId===lesson.id)
         const count=c.filter(x=>completed.includes(x.id)).length
         return <button key={lesson.id} className={'chapter '+(lesson.id===selected.id?'selected':'')} onClick={()=>switchLesson(lesson.id)} aria-current={lesson.id===selected.id?'page':undefined}>
-          <span className="chapter-number">{lesson.unit}</span><span className="chapter-text"><strong>{lesson.title}</strong><small>{count}/{c.length} checks completed</small></span><ChevronRight size={16}/></button>
-      })}{filtered.length===0&&<p className="muted nav-empty">No matching chapters.</p>}</nav>
+          <span className="chapter-number">{sourceFor(lesson.references[0].sourceId).chapter||"•"}</span><span className="chapter-text"><strong>{lesson.title}</strong><small>{collectionFor(sourceFor(lesson.references[0].sourceId).collection).shortTitle} · {count}/{c.length} checks</small></span><ChevronRight size={16}/></button>
+      })}</section>})}{filtered.length===0&&<p className="muted nav-empty">No matching chapters.</p>}</nav>
       <div className="sidebar-foot"><span className="status-dot"/> Local-first • No account required<br/><span className="foot-note">Visual models ≠ real kernel execution</span></div>
     </aside>
     {mobile&&<button className="scrim" onClick={()=>setMobile(false)} aria-label="Close navigation overlay"/>}
     <main className="main">
-      <header className="topbar"><button className="icon-btn menu-btn" onClick={()=>setMobile(true)} aria-label="Open navigation"><Menu/></button><span className="crumb">COURSE <ChevronRight size={14}/> CHAPTER {selected.unit}</span><span className="topright"><span className="status-dot"/> Interactive systems lab</span></header>
+      <header className="topbar"><button className="icon-btn menu-btn" onClick={()=>setMobile(true)} aria-label="Open navigation"><Menu/></button><span className="crumb">COURSE <ChevronRight size={14}/> {chapterLabel(selected)}</span><span className="topright"><span className="status-dot"/> Interactive systems lab</span></header>
       <div className="content">
-        <div className="hero-heading"><div className="eyebrow">MODULE {String(lessonIndex+1).padStart(2,'0')} / {String(lessons.length).padStart(2,'0')} <span className="slash">/</span> LINUX SYSTEMS PROGRAMMING</div><h1>{selected.title}<span className="accent-dot">.</span></h1><p>{selected.eyebrow}</p><div className="objective"><GraduationCap size={18}/><span><b>Learning goal:</b> {selected.objective}</span></div></div>
+        <div className="hero-heading"><div className="eyebrow">MODULE {String(lessonIndex+1).padStart(2,'0')} / {String(lessons.length).padStart(2,'0')} <span className="slash">/</span> {curriculum.groups.find(g=>g.lessonIds.includes(selected.id))?.title.toUpperCase()}</div><h1>{selected.title}<span className="accent-dot">.</span></h1><p>{selected.eyebrow}</p><div className="objective"><GraduationCap size={18}/><span><b>Learning goal:</b> {selected.objective}</span></div></div>
         <div className="tabs" role="tablist" aria-label="Learning modes">{([['learn','Learn',BookOpen],['lab','Interact',Cpu],['practice','Practice',ListChecks],['reference','Code & sources',Code2]] as const).map(([id,title,Icon])=><button role="tab" aria-selected={section===id} key={id} className={section===id?'tab active':'tab'} onClick={()=>switchSection(id)}><Icon size={17}/>{title}</button>)}</div>
 
         {section==='learn'&&<div className="two-col">
@@ -102,12 +105,12 @@ function App() {
           <div className="panel">
             <div className="panel-kicker"><span className="step">REFERENCE</span> {selected.sample?'REAL LINUX CODE':'INTERACTIVE CONCEPT MODEL'}</div>
             {selected.sample?<><h2>Run the C demonstration</h2><p>This original example compiles on Linux and runs real system calls. It does not execute inside the browser.</p><div className="code"><span>$ # from the repository root</span>{'\n'}$ cc -std=c11 -Wall -Wextra -pthread examples/{selected.sample} -o /tmp/os-dojo{'\n'}$ /tmp/os-dojo</div><p className="fineprint">Requires Linux and a C compiler. IPC demos may require cleanup if interrupted.</p><a className="inline-link" href={'https://github.com/WinstonTa/Operating-Systems-Dojo/blob/main/examples/'+selected.sample} target="_blank" rel="noreferrer">View C example <ExternalLink size={15}/></a></>
-            :<><h2>Explore the algorithm</h2><p>For this virtual-memory or file-system topic, use the interactive model to trace address calculations, allocation, page faults or disk layout. These models intentionally use small values so you can verify the state by hand.</p><button className="primary" onClick={()=>switchSection('lab')}><Play size={16}/> Open model</button><p className="fineprint">No executable Linux example is currently bundled for this topic. The chapter's source sections and practice tasks are provided alongside the simulation.</p></>}
+            :<><h2>Explore the algorithm</h2><p>Use the interactive model to trace the behavior described in this lesson. These models intentionally use small values so you can verify the state by hand.</p><button className="primary" onClick={()=>switchSection('lab')}><Play size={16}/> Open model</button><p className="fineprint">No executable Linux example is currently bundled for this topic. The chapter's source sections and practice tasks are provided alongside the simulation.</p></>}
           </div>
-          <div className="panel"><div className="panel-kicker">PROVENANCE</div><h2>Learning references</h2><p>This original lesson paraphrases Chapter {selected.unit}. Original source figures are not reproduced. Practice checks are author-created.</p><ul className="ref-list">{selected.refs.map(r=><li key={r}>Section {r} of Chapter {selected.unit}</li>)}</ul><a href={sourceUrl(selected.source)} target="_blank" rel="noreferrer" className="inline-link">View source chapter in TaskBoard <ExternalLink size={15}/></a><p className="fineprint">The TaskBoard repository may require permissions.</p></div>
+          <div className="panel"><div className="panel-kicker">PROVENANCE</div><h2>Learning references</h2><p>Original explanations and practice, grounded in the references below. Source figures are not reproduced.</p>{selected.references.map(ref=>{const source=sourceFor(ref.sourceId);const collection=collectionFor(source.collection);return <div className="source-entry" key={ref.sourceId}><h3>{collection.title}</h3><p>{collection.authors} · {collection.edition} · Chapter {source.chapter}: {source.title}</p><ul className="ref-list">{ref.locators.map(locator=><li key={locator}>{locator}</li>)}</ul><a className="inline-link" href={source.url} target="_blank" rel="noreferrer">Public source reference <ExternalLink size={15}/></a></div>})}</div>
         </div>}
 
-        <footer className="lesson-footer"><button className="outline" disabled={lessonIndex===0} onClick={()=>switchLesson(lessons[lessonIndex-1].id)}><ArrowLeft size={16}/> Previous chapter</button><span>CHAPTER {selected.unit} / {lessons.length} MODULES</span><button className="primary" disabled={lessonIndex===lessons.length-1} onClick={()=>switchLesson(lessons[lessonIndex+1].id)}>Next chapter <ArrowRight size={16}/></button></footer>
+        <footer className="lesson-footer"><button className="outline" disabled={lessonIndex===0} onClick={()=>switchLesson(lessons[lessonIndex-1].id)}><ArrowLeft size={16}/> Previous chapter</button><span>{chapterLabel(selected)} / {lessons.length} MODULES</span><button className="primary" disabled={lessonIndex===lessons.length-1} onClick={()=>switchLesson(lessons[lessonIndex+1].id)}>Next chapter <ArrowRight size={16}/></button></footer>
         <div className="bottom-note"><Layers3 size={16}/> Built for learning: predictable experiments, authentic Linux references, and no backend data collection. <Trophy size={16}/></div>
       </div>
     </main>
