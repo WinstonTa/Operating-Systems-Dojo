@@ -4,6 +4,7 @@ import lessons from './data/lessons.json'
 import { ExamRoadmap } from './ExamRoadmap'
 import { CliSupplements } from './CliSupplements'
 import { BankersPanel, ResourceGraph, LockdepGraph } from './DeadlockVisuals'
+import { DiskPath, FlashMap, RaidMap, JournalState } from './StorageVisuals'
 import curriculum from './data/curriculum.json'
 import challenges from './data/challenges.json'
 import { createScenario, transition, availableActions, type Scenario } from './lib/simulator.mjs'
@@ -105,13 +106,17 @@ function App() {
               {selected.id==='program-execution'&&<><div className="state-card"><span>PROCESS ID</span><strong>{scenario.pid}</strong><small>Stable across exec</small></div><div className="state-card"><span>CURRENT IMAGE</span><strong>{scenario.image}</strong><small>Old image replaced</small></div></>}
               {selected.id.includes('semaphores')&&<><div className="state-card"><span>SEMAPHORE COUNT</span><strong>{scenario.semaphore}</strong><small>Never becomes negative</small></div><div className="state-card"><span>CONSUMER</span><strong>{scenario.blocked?'blocked':'ready'}</strong><small>{scenario.blocked?'Waiting for token':'Can attempt wait'}</small></div></>}
               {selected.id==='sysv-shared-memory'&&<><div className="state-card"><span>ATTACHMENTS</span><strong>{scenario.shared?'2 processes':'none'}</strong><small>Same underlying storage</small></div><div className="state-card"><span>WRITER VALUE</span><strong>{scenario.sharedValue}</strong><small>Shared counter</small></div><div className="state-card wide"><span>LAST READER OBSERVATION</span><strong>{scenario.readerValue??'—'}</strong><small>Reading requires an attachment</small></div></>}
-              {Object.entries(scenario.model).filter(([label])=>!['bankers-algorithm','deadlock-graphs','linux-lockdep'].includes(selected.id)||!['Graph','Edges','Allocation','Max','Need','Work trace'].includes(label)).map(([label,value])=><div key={label} className="state-card"><span>{label.toUpperCase()}</span><strong>{String(value)}</strong></div>)}
+              {Object.entries(scenario.model).filter(([label])=>(!['bankers-algorithm','deadlock-graphs','linux-lockdep'].includes(selected.id)||!['Graph','Edges','Allocation','Max','Need','Work trace'].includes(label))&&(selected.id!=='flash-ftl'||!['Pages','Mapping'].includes(label))&&(selected.id!=='raid-layouts'||label!=='Layout')).map(([label,value])=><div key={label} className="state-card"><span>{label.toUpperCase()}</span><strong>{String(value)}</strong></div>)}
               {selected.id==='posix-shared-memory'&&<><div className="state-card"><span>NAMED OBJECT</span><strong>{scenario.nameExists?'exists':'absent'}</strong><small>shm_open / shm_unlink</small></div><div className="state-card"><span>OBJECT SIZE</span><strong>{scenario.size} B</strong><small>ftruncate</small></div><div className="state-card"><span>MAPPING</span><strong>{scenario.mapped?'mapped':'unmapped'}</strong><small>Value: {scenario.sharedValue}</small></div></>}
             </div>
             {selected.id==='cpu-scheduling'&&<SchedulerTimeline model={scenario.model}/>}
             {selected.id==='bankers-algorithm'&&<BankersPanel model={scenario.model}/>}
             {selected.id==='deadlock-graphs'&&<ResourceGraph model={scenario.model}/>}
             {selected.id==='linux-lockdep'&&<LockdepGraph model={scenario.model}/>}
+            {selected.id==='disk-arm-scheduling'&&<DiskPath model={scenario.model}/>}
+            {selected.id==='flash-ftl'&&<FlashMap model={scenario.model}/>}
+            {selected.id==='raid-layouts'&&<RaidMap model={scenario.model}/>}
+            {selected.id==='journal-recovery'&&<JournalState model={scenario.model}/>}
             <div className="actions">{(availableActions[selected.id]??[]).map(([action,label])=><button key={action} onClick={()=>setScenario(current=>transition(current,action))}><Play size={14}/>{label}</button>)}</div>
             <div className="event-log"><div className="log-title"><Terminal size={15}/> EVENT TRACE</div><ol aria-live="polite">{scenario.log.map((event,i)=><li key={i}><span>{String(i).padStart(2,'0')}</span>{event}</li>)}</ol></div>
           </div>
