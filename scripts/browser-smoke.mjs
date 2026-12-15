@@ -52,10 +52,11 @@ try {
   await page.getByRole('button',{name:'Submit request',exact:true}).click()
   const banker=page.getByRole('region',{name:'Banker resource matrix'})
   assert.ok((await banker.innerText()).includes('Unsafe tentative grant; rolled back'))
-  assert.match(await banker.getByRole('row').filter({has:banker.getByRole('rowheader',{name:'P0',exact:true})}).innerText(),/P0\s+\(1, 0\)/)
+  assert.match(await banker.getByRole('row').filter({has:page.getByRole('rowheader',{name:'P0',exact:true})}).innerText(),/P0\s+\(1, 0\)/)
   await page.getByRole('button',{name:'Select P1',exact:true}).click()
   await page.getByRole('button',{name:'Submit request',exact:true}).click()
   assert.ok((await banker.innerText()).includes('Safe grant'))
+  assert.match(await banker.getByRole('row').filter({has:page.getByRole('rowheader',{name:'P1',exact:true})}).innerText(),/P1\s+\(3, 2\)/)
   assert.ok((await banker.innerText()).includes('P1 → P0 → P2'))
   await page.locator('.chapter').filter({has:page.getByText('Resource-allocation graphs',{exact:true})}).click()
   await page.getByRole('tab',{name:'Interact'}).click()
@@ -114,7 +115,20 @@ try {
   assert.equal(await page.locator('.resource-section').count(),3)
   await page.getByText('Assigned reading inventory',{exact:true}).first().click()
   assert.equal(await page.getByRole('link',{name:'OSTEP 2',exact:true}).getAttribute('href'),'https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf')
-  assert.ok(await page.locator('.coverage.planned').count()>0)
+  // Coverage evolves as batches are ingested; test every current status, including zero.
+  const roadmap=read('exam-roadmap')
+  for(const exam of roadmap){
+    const region=page.getByRole('region',{name:exam.title,exact:true})
+    assert.equal(await region.locator('.resource-row').count(),exam.units.length)
+    for(const status of ['partial','planned','optional']){
+      assert.equal(await region.locator('.coverage.'+status).count(),exam.units.filter(unit=>unit.status===status).length,exam.id+' '+status+' coverage')
+    }
+    for(const unit of exam.units){
+      const row=region.locator('.resource-row').filter({has:page.getByRole('heading',{name:unit.title,exact:true})})
+      assert.equal(await row.locator('.coverage').innerText(),{partial:'Partial coverage',planned:'Planned',optional:'Optional reading'}[unit.status])
+      assert.equal(await row.getByRole('button').count(),unit.lessonIds.length)
+    }
+  }
   await page.locator('.resource-links button').first().click()
   assert.equal(await page.locator('h1').innerText(),lessons[0].title+'.')
   assert.equal(await page.locator('.progress-meta').innerText(),priorProgress)
