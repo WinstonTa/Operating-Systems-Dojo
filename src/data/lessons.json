@@ -590,6 +590,246 @@
     ]
   },
   {
+    "id": "thread-models",
+    "title": "Threads and implementation models",
+    "eyebrow": "Shared address space, independent execution",
+    "objective": "Compare processes and threads, N:1, 1:1 and M:N mappings.",
+    "concept": "Threads within a process share code, heap, global data and open files, but each has its own PC, register set and stack. Thread control blocks preserve per-thread execution state. Switching between threads of a process does not require replacing the process address space. Threads permit overlap with I/O and parallel work on several cores. The handout contrasts user-level and kernel-level threads: in a pure N:1 mapping, a blocking kernel call on the sole carrier can stall all user threads, and only one can execute at a time. A 1:1 mapping gives each thread an independently schedulable kernel entity, with more kernel resources; M:N multiplexes many user threads onto multiple kernel carriers. A runtime can mitigate blocking via nonblocking I/O or additional carriers. Kernel scheduling does not require a user-initiated syscall on every switch.",
+    "example": "Two user threads share a heap and have separate PCs. In N:1, if the only carrier is blocked, neither can run. In 1:1 or a two-carrier M:N example, an unblocked thread can continue.",
+    "prediction": "Can two user threads in a pure N:1 model execute simultaneously on separate cores?",
+    "answer": "No. There is only one kernel-scheduled carrier. Multiple carriers are needed for true parallelism.",
+    "lab": "Change the mapping, block A and inspect whether B remains runnable; try the parallel run action.",
+    "takeaways": [
+      "Threads share address space but not their execution context.",
+      "Concurrent progress and simultaneous parallel execution are distinct.",
+      "The N:1 blocking limitation is conditional on the single carrier; M:N can use several."
+    ],
+    "challengeIds": [
+      "thread-models-q1",
+      "thread-models-q2",
+      "thread-models-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-26",
+        "locators": [
+          "pp. 1–3; §26.1, Fig. 26.1"
+        ]
+      },
+      {
+        "sourceId": "cecs326-processes",
+        "locators": [
+          "§II, p. 3; Q3, p. 7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pthread-api",
+    "title": "POSIX thread creation and join",
+    "eyebrow": "Arguments, results, and lifetime",
+    "objective": "Use pthread_create and pthread_join safely and understand nondeterministic order.",
+    "concept": "pthread_create receives a thread handle pointer, optional attributes, a start routine of type void *(*)(void *), and a pointer argument. It returns an error code or zero; a successful new thread can run immediately or later. pthread_join waits for a joinable thread to terminate and optionally retrieves its void* result. Pass arguments whose lifetime covers their use; never return a pointer to an expired local variable on the worker stack. A caller-owned result object or heap allocation with clear ownership can survive completion. Joining orders subsequent work but does not make concurrent updates safe. Compile POSIX thread programs with -pthread; check return codes. Mutexes and condition variables from the same API are covered in following lessons.",
+    "example": "A parent passes a persistent input/result struct with x=7. Worker computes 14 into the result; parent joins before reading it. Reading the result early is not guaranteed safe.",
+    "prediction": "Does creating A before B guarantee A finishes first?",
+    "answer": "No. The scheduler determines execution order; join establishes a completion dependency.",
+    "lab": "Create a worker, try joining early, complete it, inspect valid result; compare an expired stack return.",
+    "takeaways": [
+      "Creation and completion are different events.",
+      "A join can block; join does not guarantee arbitrary worker ordering.",
+      "Shared objects require both synchronization and correct lifetime."
+    ],
+    "challengeIds": [
+      "pthread-api-q1",
+      "pthread-api-q2",
+      "pthread-api-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-27",
+        "locators": [
+          "§§27.1–27.6; Figs. 27.1–27.3"
+        ]
+      },
+      {
+        "sourceId": "ostep-26",
+        "locators": [
+          "§26.2"
+        ]
+      },
+      {
+        "sourceId": "cecs326-processes",
+        "locators": [
+          "§II, p. 3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "critical-regions",
+    "title": "Race conditions and critical regions",
+    "eyebrow": "Atomicity, lost updates, and correctness",
+    "objective": "Explain interleavings and evaluate the lecture's mutual exclusion requirements.",
+    "concept": "A race condition arises when an outcome depends on uncontrolled timing. A critical region accesses shared state that must be coordinated. In the abstract counter example, load/add/store can interleave and lose an increment; a real C data race on non-atomic memory has undefined behavior, not a guaranteed numeric outcome. A common four-part critical-region formulation (the handout only supplies a speed-assumption clue, not the full answer list) requires exclusion, no dependence on CPU speeds or processor count, no blocking by a process outside its critical region, and no indefinite waiting. OSTEP evaluates locks by exclusion, fairness and performance; these are related but not identical formulations. Disabling interrupts can prevent local preemption in privileged single-core code, but it does not stop other CPUs. The handout cites Therac-25 as motivation; the primary accident paper is not supplied.",
+    "example": "A and B both load 0 then add 1 and store 1. A lock held across the whole sequence allows the second thread to see the updated value instead.",
+    "prediction": "Is a lock around only the final store sufficient to protect count++?",
+    "answer": "No. The read-modify-write operation must be protected as a whole, or implemented atomically.",
+    "lab": "Run unlocked A/B interleaving, then select lock protection and repeat the same action order.",
+    "takeaways": [
+      "Exclusion is safety; progress and bounded waiting are liveness concerns.",
+      "Timing assumptions are not a synchronization primitive.",
+      "An atomic update or common lock must cover the entire shared invariant."
+    ],
+    "challengeIds": [
+      "critical-regions-q1",
+      "critical-regions-q2",
+      "critical-regions-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-26",
+        "locators": [
+          "§§26.3–26.6"
+        ]
+      },
+      {
+        "sourceId": "ostep-28",
+        "locators": [
+          "§§28.1–28.5"
+        ]
+      },
+      {
+        "sourceId": "cecs326-processes",
+        "locators": [
+          "§III, p. 4; Q4, p. 7"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lock-implementations",
+    "title": "Locks, atomics and waiting",
+    "eyebrow": "Test-and-set, CAS, ticket locks, sleep and wake",
+    "objective": "Compare broken flag protocols with atomic acquisition and waiting policies.",
+    "concept": "A mutex protects a critical section and has ownership semantics. A separate load of an unlocked flag followed by a store is broken: two threads can observe free before either sets it. Test-and-set atomically swaps a value and returns its old value; compare-and-swap changes a location only when it matches an expected value. Load-linked/store-conditional retries if the reservation is invalidated; fetch-and-add can assign tickets for FIFO service. A spin lock repeatedly tests and consumes CPU; a blocking lock queues waiters and lets the scheduler run others. A two-phase lock spins briefly before sleeping. OSTEP discusses yield, queues, wakeup races and OS support; a lock's quality depends on exclusion, fairness and overhead. A basic test-and-set spin lock is not guaranteed fair.",
+    "example": "A reads flag=0; B also reads flag=0; both store 1 and enter. With atomic test-and-set, the first gets old=0, the second gets old=1 and must wait.",
+    "prediction": "Does an atomic test-and-set automatically guarantee FIFO fairness?",
+    "answer": "No. It guarantees a single successful acquisition while free; order/fairness needs additional policy.",
+    "lab": "Select split flag, test-and-set, or blocking mutex; attempt A and B acquisition; release and retry.",
+    "takeaways": [
+      "Atomic hardware primitives remove check-then-set races.",
+      "Spin waiting may be expensive when the owner is not running.",
+      "Sleeping requires safe queue/wakeup coordination."
+    ],
+    "challengeIds": [
+      "lock-implementations-q1",
+      "lock-implementations-q2",
+      "lock-implementations-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-28",
+        "locators": [
+          "§§28.1–28.17"
+        ]
+      },
+      {
+        "sourceId": "cecs326-processes",
+        "locators": [
+          "§IV, p. 5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "condition-variables",
+    "title": "Condition variables and monitors",
+    "eyebrow": "Predicates, atomic wait and rechecking",
+    "objective": "Avoid missed wakeups and compare condition wait with spin and monitor structure.",
+    "concept": "A condition variable is a wait queue associated with shared state. A thread locks the mutex, tests a predicate, and waits in a while loop while false. pthread_cond_wait atomically releases the mutex and sleeps, then reacquires it before returning. A producer modifies state under the mutex and signals or broadcasts. A signal with no waiter is not stored as a permit; the predicate records durable state. With Mesa-style semantics, a woken thread must recheck because the condition can change before it reacquires the lock; spurious wakeups are also possible. Separate condition variables for empty and full predicates can prevent waking the wrong role; broadcast may be useful for covering conditions. A monitor encapsulates protected state and operations with mutual exclusion and condition waits; language implementation details vary. A monitor is not the same as a bare condition variable.",
+    "example": "Parent wants done=true; worker sets done and signals. If worker finishes first, checking done avoids sleeping forever. If parent waits first, atomic release lets worker acquire the lock and signal it.",
+    "prediction": "Why use while rather than if after a wakeup?",
+    "answer": "A wakeup only indicates that the predicate may now be true. Other threads may have changed it before the waiter resumes.",
+    "lab": "Wait before or after completion; simulate a spurious wake; choose predicate-based wait or a deliberately broken signal-only approach.",
+    "takeaways": [
+      "Protect the predicate with its mutex.",
+      "Wait releases and reacquires that mutex; signals are not retained.",
+      "Recheck in a loop; a monitor groups lock and state discipline."
+    ],
+    "challengeIds": [
+      "condition-variables-q1",
+      "condition-variables-q2",
+      "condition-variables-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-30",
+        "locators": [
+          "§§30.1–30.4; Figs. 30.3–30.5"
+        ]
+      },
+      {
+        "sourceId": "ostep-27",
+        "locators": [
+          "§27.4"
+        ]
+      },
+      {
+        "sourceId": "cecs326-processes",
+        "locators": [
+          "§IV, p. 5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "semaphore-counting",
+    "title": "Semaphore permits and ordering",
+    "eyebrow": "P/down/wait and V/up/post",
+    "objective": "Distinguish binary and counting semaphores and initial values.",
+    "concept": "A semaphore has an atomic permit count. P/down/sem_wait takes a permit if available, otherwise blocks; V/up/sem_post adds a permit or wakes a waiter to complete its pending wait. OSTEP uses an abstract negative value to represent waiting threads; the Dojo separately displays nonnegative available permits and pending waiters, not a claim about sem_getvalue. Initial value 1 can model binary exclusion with balanced wait/post; value 0 can enforce ordering (a signal before a wait is retained), and N permits allow N simultaneous users. POSIX mutex ownership rules differ from a semaphore; a semaphore can be posted by another thread. The earlier TLPI lessons cover actual named and interprocess variants.",
+    "example": "Initialize to zero. A waits and blocks. B posts; A completes its wait and the available count stays zero. If B posts first, A later consumes the stored permit.",
+    "prediction": "What distinguishes a semaphore post from a condition-variable signal with no waiter?",
+    "answer": "A semaphore can retain a permit; a condition signal is not a stored permit.",
+    "lab": "Set initial count 0, 1 or 2; issue waits and posts in different orders and observe waiting count.",
+    "takeaways": [
+      "Initialization defines the protocol.",
+      "One post permits one pending or future wait in this model.",
+      "A binary semaphore can serve as a lock but is not identical to an ownership-aware mutex."
+    ],
+    "challengeIds": [
+      "semaphore-counting-q1",
+      "semaphore-counting-q2",
+      "semaphore-counting-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-31",
+        "locators": [
+          "§§31.1–31.3, 31.7–31.8; Fig. 31.5"
+        ]
+      },
+      {
+        "sourceId": "cecs326-processes",
+        "locators": [
+          "§IV, p. 5"
+        ]
+      }
+    ]
+  },
+  {
     "id": "address-spaces",
     "title": "Address spaces",
     "eyebrow": "Virtual addresses, isolation and transparency",

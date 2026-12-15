@@ -232,6 +232,41 @@
       "title": "Processes and Threads — Cornell handout",
       "url": null,
       "access": "course-only"
+    },
+    {
+      "id": "ostep-26",
+      "collection": "ostep",
+      "chapter": "26",
+      "title": "Concurrency: An Introduction",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf"
+    },
+    {
+      "id": "ostep-27",
+      "collection": "ostep",
+      "chapter": "27",
+      "title": "Interlude: Thread API",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-api.pdf"
+    },
+    {
+      "id": "ostep-28",
+      "collection": "ostep",
+      "chapter": "28",
+      "title": "Locks",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf"
+    },
+    {
+      "id": "ostep-30",
+      "collection": "ostep",
+      "chapter": "30",
+      "title": "Condition Variables",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf"
+    },
+    {
+      "id": "ostep-31",
+      "collection": "ostep",
+      "chapter": "31",
+      "title": "Semaphores",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf"
     }
   ],
   "groups": [
@@ -260,6 +295,18 @@
         "cpu-scheduling",
         "priority-scheduling",
         "mlfq-scheduling"
+      ]
+    },
+    {
+      "id": "thread-sync",
+      "title": "Threads and synchronization",
+      "lessonIds": [
+        "thread-models",
+        "pthread-api",
+        "critical-regions",
+        "lock-implementations",
+        "condition-variables",
+        "semaphore-counting"
       ]
     },
     {

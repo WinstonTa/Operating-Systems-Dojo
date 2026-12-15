@@ -1258,5 +1258,275 @@
     "hint": "Think starvation and phases.",
     "explanation": "A boost gives lower jobs a chance at high-priority service.",
     "sourceType": "Original practice"
+  },
+  {
+    "id": "thread-models-q1",
+    "lessonId": "thread-models",
+    "difficulty": "foundation",
+    "prompt": "Which state is private to each thread?",
+    "options": [
+      "PC, registers and stack",
+      "The entire process heap",
+      "All open files"
+    ],
+    "answer": 0,
+    "hint": "Think execution context.",
+    "explanation": "Each thread has its own execution state within the shared address space.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "thread-models-q2",
+    "lessonId": "thread-models",
+    "difficulty": "foundation",
+    "prompt": "In pure N:1, what if the only kernel carrier blocks?",
+    "options": [
+      "Every user thread still runs on another CPU",
+      "All user threads on that carrier stall",
+      "The blocked call becomes atomic"
+    ],
+    "answer": 1,
+    "hint": "Only one kernel entity exists.",
+    "explanation": "Other user threads have no available carrier.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "thread-models-q3",
+    "lessonId": "thread-models",
+    "difficulty": "foundation",
+    "prompt": "What does M:N mean?",
+    "options": [
+      "One process per file",
+      "One CPU per process always",
+      "Many user threads mapped to multiple kernel threads"
+    ],
+    "answer": 2,
+    "hint": "Think two scheduling levels.",
+    "explanation": "The runtime schedules user threads on a pool of kernel threads.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "pthread-api-q1",
+    "lessonId": "pthread-api",
+    "difficulty": "foundation",
+    "prompt": "Which call waits for a joinable pthread to finish?",
+    "options": [
+      "pthread_create",
+      "pthread_join",
+      "pthread_mutex_init"
+    ],
+    "answer": 1,
+    "hint": "Think completion.",
+    "explanation": "Join synchronizes with thread termination.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "pthread-api-q2",
+    "lessonId": "pthread-api",
+    "difficulty": "foundation",
+    "prompt": "Which result pointer is unsafe after the worker returns?",
+    "options": [
+      "Address of a worker's local stack variable",
+      "Caller-owned result still alive",
+      "Heap allocation with clear ownership"
+    ],
+    "answer": 0,
+    "hint": "The worker's stack object lifetime ends.",
+    "explanation": "Returning its address creates a dangling pointer.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "pthread-api-q3",
+    "lessonId": "pthread-api",
+    "difficulty": "foundation",
+    "prompt": "What is required for shared counter updates by live workers?",
+    "options": [
+      "Join alone makes all updates atomic",
+      "No synchronization when two cores exist",
+      "A lock or suitable atomic operation"
+    ],
+    "answer": 2,
+    "hint": "Join comes after the work.",
+    "explanation": "Join cannot repair a race that already occurred.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "critical-regions-q1",
+    "lessonId": "critical-regions",
+    "difficulty": "foundation",
+    "prompt": "Which sequence can lose an increment?",
+    "options": [
+      "A loads 0, B loads 0, A stores 1, B stores 1",
+      "A finishes before B loads",
+      "Both use one atomic increment"
+    ],
+    "answer": 0,
+    "hint": "Both may compute from the same old value.",
+    "explanation": "The second store overwrites rather than accumulates.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "critical-regions-q2",
+    "lessonId": "critical-regions",
+    "difficulty": "foundation",
+    "prompt": "What is wrong with relying on one CPU being faster?",
+    "options": [
+      "It ensures bounded waiting",
+      "Correctness depends on a timing assumption",
+      "It makes every update atomic"
+    ],
+    "answer": 1,
+    "hint": "Scheduling is not predictable.",
+    "explanation": "Correctness should hold across possible interleavings.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "critical-regions-q3",
+    "lessonId": "critical-regions",
+    "difficulty": "foundation",
+    "prompt": "Why is disabling interrupts on one CPU insufficient on multicore?",
+    "options": [
+      "It clears all memory",
+      "It makes all CPUs idle",
+      "Another CPU can still execute the critical region"
+    ],
+    "answer": 2,
+    "hint": "Interrupt state is local.",
+    "explanation": "Other cores can access shared memory concurrently.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "lock-implementations-q1",
+    "lessonId": "lock-implementations",
+    "difficulty": "foundation",
+    "prompt": "What makes separate flag load and store unsafe?",
+    "options": [
+      "Both threads can observe free before either writes",
+      "The flag must always be negative",
+      "Loads never access memory"
+    ],
+    "answer": 0,
+    "hint": "Think check then act.",
+    "explanation": "Atomic acquisition must combine the observation and update.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "lock-implementations-q2",
+    "lessonId": "lock-implementations",
+    "difficulty": "foundation",
+    "prompt": "What does test-and-set return?",
+    "options": [
+      "Always zero",
+      "The prior value of the location it updates",
+      "The thread's exit code"
+    ],
+    "answer": 1,
+    "hint": "Atomic exchange.",
+    "explanation": "A returned old zero can indicate successful acquisition.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "lock-implementations-q3",
+    "lessonId": "lock-implementations",
+    "difficulty": "foundation",
+    "prompt": "Which approach avoids burning CPU during long contention?",
+    "options": [
+      "Busy spin indefinitely",
+      "Increase the critical section",
+      "Queue and sleep until a wakeup"
+    ],
+    "answer": 2,
+    "hint": "Release the processor while waiting.",
+    "explanation": "Blocking waiting lets other runnable tasks use the CPU.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "condition-variables-q1",
+    "lessonId": "condition-variables",
+    "difficulty": "foundation",
+    "prompt": "What happens to the mutex during pthread_cond_wait?",
+    "options": [
+      "Released atomically with waiting; reacquired before return",
+      "Held the entire sleep",
+      "Destroyed"
+    ],
+    "answer": 0,
+    "hint": "Other thread must be able to update the predicate.",
+    "explanation": "The wait operation combines releasing and sleeping safely.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "condition-variables-q2",
+    "lessonId": "condition-variables",
+    "difficulty": "foundation",
+    "prompt": "Why keep a done predicate if signals exist?",
+    "options": [
+      "Signals are permanent permits",
+      "A signal with no waiter may be lost",
+      "Predicates replace all mutexes"
+    ],
+    "answer": 1,
+    "hint": "Worker may finish before parent waits.",
+    "explanation": "Stored state records completion independent of notification.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "condition-variables-q3",
+    "lessonId": "condition-variables",
+    "difficulty": "foundation",
+    "prompt": "Why recheck after wake?",
+    "options": [
+      "Wake guarantees resource ownership",
+      "All wakes are errors",
+      "The predicate may no longer be true"
+    ],
+    "answer": 2,
+    "hint": "Mesa semantics.",
+    "explanation": "The waiter needs the predicate under lock, not merely a notification.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "semaphore-counting-q1",
+    "lessonId": "semaphore-counting",
+    "difficulty": "foundation",
+    "prompt": "Initial count for an ordering event not yet complete?",
+    "options": [
+      "0",
+      "1",
+      "2"
+    ],
+    "answer": 0,
+    "hint": "A waiter should block until a post.",
+    "explanation": "Zero available permits enforces the dependency.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "semaphore-counting-q2",
+    "lessonId": "semaphore-counting",
+    "difficulty": "foundation",
+    "prompt": "With zero permits and one pending wait, what does a post do?",
+    "options": [
+      "Leaves the wait forever blocked",
+      "Satisfies a pending wait; no spare permit remains",
+      "Creates two spare permits"
+    ],
+    "answer": 1,
+    "hint": "One signal, one permit.",
+    "explanation": "The waiting operation consumes the posted permit.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "semaphore-counting-q3",
+    "lessonId": "semaphore-counting",
+    "difficulty": "foundation",
+    "prompt": "Initial N permits are useful for?",
+    "options": [
+      "Guaranteeing exclusive ownership for N>1",
+      "Eliminating all scheduling",
+      "Limiting concurrent access to N units"
+    ],
+    "answer": 2,
+    "hint": "Think finite capacity.",
+    "explanation": "Each successful wait consumes one permit.",
+    "sourceType": "Original practice"
   }
 ]
