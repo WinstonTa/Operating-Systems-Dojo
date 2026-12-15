@@ -21,7 +21,7 @@ export function validateCurriculum(curriculum, lessons, challenges, actions, exa
   for (const c of collections.values()) require(c.title && c.shortTitle && c.authors, 'Incomplete collection: ' + c.id)
   for (const s of sources.values()) {
     require(collections.has(s.collection), 'Unknown collection: ' + s.id)
-    require(s.title && typeof s.url === 'string' && s.url.startsWith('https://'), 'Invalid public source: ' + s.id)
+    require(s.title && ((typeof s.url === 'string' && s.url.startsWith('https://')) || (s.url === null && s.access === 'course-only')), 'Invalid public source: ' + s.id)
   }
   const ordered = []
   for (const group of groups.values()) {

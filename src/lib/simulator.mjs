@@ -4,7 +4,10 @@ import { filesystemModels, filesystemActions, applyFilesystem } from './simulati
 import { processActions, applyProcess } from './simulations/process.mjs'
 import { ipcActions, applyIpc } from './simulations/ipc.mjs'
 
+import { foundationModels, foundationActions, applyFoundation } from './simulations/foundations.mjs'
+
 const domains = [
+  { models: foundationModels, actions: foundationActions, apply: applyFoundation },
   { models: memoryModels, actions: memoryActions, apply: applyMemory },
   { models: filesystemModels, actions: filesystemActions, apply: applyFilesystem },
   { models: {}, actions: processActions, apply: applyProcess },

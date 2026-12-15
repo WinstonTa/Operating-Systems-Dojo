@@ -568,5 +568,410 @@
     "hint": "Different media have different costs.",
     "explanation": "Locality still can matter, but spinning-disk seek costs do not transfer directly.",
     "sourceType": "Original practice"
+  },
+  {
+    "id": "os-roles-q1",
+    "lessonId": "os-roles",
+    "difficulty": "foundation",
+    "prompt": "Which is a resource-manager decision?",
+    "options": [
+      "Choosing which runnable job gets the next CPU slice",
+      "Naming a file by a path",
+      "Compiling a source file"
+    ],
+    "answer": 0,
+    "hint": "Think allocation among competing programs.",
+    "explanation": "Scheduling is a policy for sharing a scarce resource.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "os-roles-q2",
+    "lessonId": "os-roles",
+    "difficulty": "foundation",
+    "prompt": "Which pairing is correct?",
+    "options": [
+      "CPU time / space; memory / time",
+      "CPU time / time; memory regions / space",
+      "Both are always space multiplexed"
+    ],
+    "answer": 1,
+    "hint": "A CPU takes turns; separate regions coexist.",
+    "explanation": "Time sharing and memory partitioning are distinct.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "os-roles-q3",
+    "lessonId": "os-roles",
+    "difficulty": "foundation",
+    "prompt": "Why prevent arbitrary user-mode device access?",
+    "options": [
+      "It speeds every instruction",
+      "It eliminates memory",
+      "It allows the OS to enforce protection"
+    ],
+    "answer": 2,
+    "hint": "Consider one application reading another user's disk data.",
+    "explanation": "Controlled access protects the system and other programs.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "os-history-q1",
+    "lessonId": "os-history",
+    "difficulty": "foundation",
+    "prompt": "What directly motivated multiprogramming?",
+    "options": [
+      "A blocked job wasted CPU time",
+      "Every program needed its own physical CPU",
+      "Disks stopped requiring drivers"
+    ],
+    "answer": 0,
+    "hint": "Think CPU and I/O overlap.",
+    "explanation": "Another resident job can run while I/O completes.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "os-history-q2",
+    "lessonId": "os-history",
+    "difficulty": "foundation",
+    "prompt": "Which sequence matches the lecture?",
+    "options": [
+      "UNIX → CTSS → Multics",
+      "CTSS → Multics → UNIX",
+      "Linux → Multics → CTSS"
+    ],
+    "answer": 1,
+    "hint": "UNIX borrowed and simplified earlier ideas.",
+    "explanation": "The course identifies this lineage explicitly.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "os-history-q3",
+    "lessonId": "os-history",
+    "difficulty": "foundation",
+    "prompt": "What hardware development marks the fourth generation in the handout?",
+    "options": [
+      "Vacuum tubes",
+      "Paper tape",
+      "The microprocessor"
+    ],
+    "answer": 2,
+    "hint": "Think inexpensive personal computers.",
+    "explanation": "The microprocessor made PC-class hardware widespread.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "hardware-hierarchy-q1",
+    "lessonId": "hardware-hierarchy",
+    "difficulty": "foundation",
+    "prompt": "Which device layer generally has the lowest latency?",
+    "options": [
+      "Registers",
+      "Magnetic disk",
+      "Main memory"
+    ],
+    "answer": 0,
+    "hint": "Start closest to the CPU.",
+    "explanation": "Registers are the fastest level of this hierarchy.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "hardware-hierarchy-q2",
+    "lessonId": "hardware-hierarchy",
+    "difficulty": "foundation",
+    "prompt": "What is 10 ms in nanoseconds?",
+    "options": [
+      "10,000",
+      "10,000,000",
+      "100"
+    ],
+    "answer": 1,
+    "hint": "1 ms = 1,000,000 ns.",
+    "explanation": "Multiply 10 by one million.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "hardware-hierarchy-q3",
+    "lessonId": "hardware-hierarchy",
+    "difficulty": "foundation",
+    "prompt": "Which hardware unit handles virtual-to-physical translation?",
+    "options": [
+      "Disk controller",
+      "Shell",
+      "MMU"
+    ],
+    "answer": 2,
+    "hint": "The abbreviation contains memory management.",
+    "explanation": "The MMU translates and enforces access rules.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "os-abstractions-q1",
+    "lessonId": "os-abstractions",
+    "difficulty": "foundation",
+    "prompt": "What stores state needed to resume a suspended process?",
+    "options": [
+      "Process table",
+      "Disk filename alone",
+      "A terminal prompt"
+    ],
+    "answer": 0,
+    "hint": "Think kernel record.",
+    "explanation": "A process table retains execution and resource state.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "os-abstractions-q2",
+    "lessonId": "os-abstractions",
+    "difficulty": "foundation",
+    "prompt": "Which operation joins filesystem namespaces?",
+    "options": [
+      "fork",
+      "mount",
+      "execve"
+    ],
+    "answer": 1,
+    "hint": "Think attaching a subtree.",
+    "explanation": "Mount makes another filesystem reachable at a mount point.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "os-abstractions-q3",
+    "lessonId": "os-abstractions",
+    "difficulty": "foundation",
+    "prompt": "What is a pipe used for?",
+    "options": [
+      "Replacing the program image",
+      "Mapping every process to the same RAM",
+      "Passing a byte stream between processes"
+    ],
+    "answer": 2,
+    "hint": "Think output to input.",
+    "explanation": "A pipe connects a writer and a reader through an I/O channel.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "syscall-boundary-q1",
+    "lessonId": "syscall-boundary",
+    "difficulty": "foundation",
+    "prompt": "When does privilege change on syscall entry?",
+    "options": [
+      "When a file is named",
+      "When hardware transfers control to the kernel handler",
+      "When an ordinary arithmetic instruction executes"
+    ],
+    "answer": 1,
+    "hint": "Think trap/syscall instruction.",
+    "explanation": "The transition enters a preconfigured privileged handler.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "syscall-boundary-q2",
+    "lessonId": "syscall-boundary",
+    "difficulty": "foundation",
+    "prompt": "What does a successful POSIX fork return to the child?",
+    "options": [
+      "0",
+      "The parent's PID",
+      "-1"
+    ],
+    "answer": 0,
+    "hint": "The two branches must be distinguishable.",
+    "explanation": "The child receives zero and parent receives child PID.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "syscall-boundary-q3",
+    "lessonId": "syscall-boundary",
+    "difficulty": "foundation",
+    "prompt": "What does successful execve do?",
+    "options": [
+      "Creates an unrelated process",
+      "Changes a filename only",
+      "Replaces the current program image"
+    ],
+    "answer": 2,
+    "hint": "The process identity is distinct from its image.",
+    "explanation": "The current process runs new code; success does not return to the old image.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "os-structure-q1",
+    "lessonId": "os-structure",
+    "difficulty": "foundation",
+    "prompt": "Which design moves many services to user space?",
+    "options": [
+      "Microkernel",
+      "Monolithic by definition",
+      "A disk cache"
+    ],
+    "answer": 0,
+    "hint": "Think minimal privileged mechanism.",
+    "explanation": "A microkernel uses separate servers for services.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "os-structure-q2",
+    "lessonId": "os-structure",
+    "difficulty": "foundation",
+    "prompt": "What is the client-server kernel's core role in this model?",
+    "options": [
+      "Compile all applications",
+      "Mediate communication",
+      "Store every user file in registers"
+    ],
+    "answer": 1,
+    "hint": "Think message exchange.",
+    "explanation": "The minimal kernel supports communication among components.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "os-structure-q3",
+    "lessonId": "os-structure",
+    "difficulty": "foundation",
+    "prompt": "What does a virtual-machine monitor expose?",
+    "options": [
+      "A single shared file descriptor only",
+      "An application source tree",
+      "Virtual hardware to guest OSes"
+    ],
+    "answer": 2,
+    "hint": "Think multiple guest kernels.",
+    "explanation": "A guest can run an OS against a virtual machine.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "intro-concurrency-q1",
+    "lessonId": "intro-concurrency",
+    "difficulty": "foundation",
+    "prompt": "Both threads load 0 before either stores; both then store 1. Final count?",
+    "options": [
+      "2",
+      "1",
+      "0"
+    ],
+    "answer": 1,
+    "hint": "Each store writes its local result.",
+    "explanation": "One logical increment is lost.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "intro-concurrency-q2",
+    "lessonId": "intro-concurrency",
+    "difficulty": "foundation",
+    "prompt": "Which operation sequence illustrates the race?",
+    "options": [
+      "load, add, store",
+      "mount, read, close",
+      "fork, exec, wait"
+    ],
+    "answer": 0,
+    "hint": "The increment is not necessarily indivisible.",
+    "explanation": "Separating load and store permits interleaving.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "intro-concurrency-q3",
+    "lessonId": "intro-concurrency",
+    "difficulty": "foundation",
+    "prompt": "What prevents this lost-update interleaving?",
+    "options": [
+      "Increasing the loop count",
+      "Using a larger disk",
+      "A properly synchronized or atomic increment"
+    ],
+    "answer": 2,
+    "hint": "Protect the whole update.",
+    "explanation": "Mutual exclusion or atomic operations preserve the update.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "intro-persistence-q1",
+    "lessonId": "intro-persistence",
+    "difficulty": "foundation",
+    "prompt": "Which is generally volatile?",
+    "options": [
+      "RAM",
+      "Disk blocks",
+      "An archived file on SSD"
+    ],
+    "answer": 0,
+    "hint": "Think power loss.",
+    "explanation": "DRAM contents are lost when power is removed.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "intro-persistence-q2",
+    "lessonId": "intro-persistence",
+    "difficulty": "foundation",
+    "prompt": "What can happen to an unflushed write during a crash?",
+    "options": [
+      "It always survives",
+      "It may be lost",
+      "It becomes a process ID"
+    ],
+    "answer": 1,
+    "hint": "Think buffer versus device.",
+    "explanation": "Buffered data may not have reached persistent storage.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "intro-persistence-q3",
+    "lessonId": "intro-persistence",
+    "difficulty": "foundation",
+    "prompt": "Why batch writes?",
+    "options": [
+      "To remove protection",
+      "To change the CPU privilege level",
+      "To reduce I/O overhead"
+    ],
+    "answer": 2,
+    "hint": "Combine expensive requests.",
+    "explanation": "Batching can improve efficiency.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "unix-design-q1",
+    "lessonId": "unix-design",
+    "difficulty": "foundation",
+    "prompt": "What does a directory entry map in the paper?",
+    "options": [
+      "A PID to a CPU",
+      "A name to an inode number",
+      "A cache to a register"
+    ],
+    "answer": 1,
+    "hint": "Names and object identity are separate.",
+    "explanation": "Multiple directory entries can reference the same inode.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "unix-design-q2",
+    "lessonId": "unix-design",
+    "difficulty": "foundation",
+    "prompt": "What does the shell arrange for a pipeline?",
+    "options": [
+      "Output of one program becomes input of another",
+      "Every program gets its own disk",
+      "All processes share one address space"
+    ],
+    "answer": 0,
+    "hint": "Think standard descriptors.",
+    "explanation": "Pipes let programs compose through a shared interface.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "unix-design-q3",
+    "lessonId": "unix-design",
+    "difficulty": "foundation",
+    "prompt": "Why distinguish the historical fork description from POSIX?",
+    "options": [
+      "UNIX had no processes",
+      "The paper describes Windows",
+      "Calling conventions and implementation details changed"
+    ],
+    "answer": 2,
+    "hint": "The paper reports a specific early system.",
+    "explanation": "The design idea persists, but modern API details differ.",
+    "sourceType": "Original practice"
   }
 ]

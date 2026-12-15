@@ -16,6 +16,22 @@
       "authors": "Michael Kerrisk",
       "edition": "2010",
       "url": "https://man7.org/tlpi/"
+    },
+    {
+      "id": "cecs326",
+      "title": "CECS 326 — Fall 2026 lecture materials",
+      "shortTitle": "CECS 326",
+      "authors": "Course handouts",
+      "edition": "Fall 2026",
+      "url": null
+    },
+    {
+      "id": "unix-paper",
+      "title": "The UNIX Time-Sharing System",
+      "shortTitle": "UNIX 1974",
+      "authors": "Dennis M. Ritchie and Ken Thompson",
+      "edition": "Communications of the ACM, July 1974",
+      "url": "https://doi.org/10.1145/361011.361061"
     }
   ],
   "sources": [
@@ -151,9 +167,46 @@
       "chapter": "54",
       "title": "POSIX shared memory",
       "url": "https://man7.org/tlpi/"
+    },
+    {
+      "id": "ostep-2",
+      "collection": "ostep",
+      "chapter": "2",
+      "title": "Introduction to Operating Systems",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf"
+    },
+    {
+      "id": "cecs326-intro",
+      "collection": "cecs326",
+      "chapter": "Intro",
+      "title": "Introduction to Operating Systems — Cornell handout",
+      "url": null,
+      "access": "course-only"
+    },
+    {
+      "id": "unix-1974",
+      "collection": "unix-paper",
+      "chapter": "1974",
+      "title": "The UNIX Time-Sharing System",
+      "url": "https://doi.org/10.1145/361011.361061"
     }
   ],
   "groups": [
+    {
+      "id": "foundations",
+      "title": "Introduction to operating systems",
+      "lessonIds": [
+        "os-roles",
+        "os-history",
+        "hardware-hierarchy",
+        "os-abstractions",
+        "syscall-boundary",
+        "os-structure",
+        "intro-concurrency",
+        "intro-persistence",
+        "unix-design"
+      ]
+    },
     {
       "id": "memory",
       "title": "Memory virtualization",

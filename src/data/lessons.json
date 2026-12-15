@@ -1,5 +1,372 @@
 [
   {
+    "id": "os-roles",
+    "title": "What is an operating system?",
+    "eyebrow": "Extended machine, resource manager and protection",
+    "objective": "Distinguish the two views of an OS, time/space multiplexing and mechanism from policy.",
+    "concept": "An extended machine hides hardware details behind useful abstractions such as files and processes. As a resource manager, the OS allocates CPU time, physical memory and devices among competing applications. Time multiplexing lets jobs take turns on a CPU; space multiplexing assigns different memory regions. Mechanisms enable sharing; policies choose who receives resources. Hardware privilege restricts user programs; kernel code can perform privileged operations. Protection, reliability, performance and usability can compete.",
+    "example": "A file read provides a convenient interface while the kernel checks access, selects storage and schedules I/O. A scheduler choosing A rather than B is policy; context switching is a mechanism.",
+    "prediction": "Can two programs appear to own the CPU when only one core exists?",
+    "answer": "Yes. Alternating execution produces the virtual-CPU illusion, but the programs cannot both execute on that one core at the same instant.",
+    "lab": "Run A, switch to B, then try a privileged operation from user mode.",
+    "takeaways": [
+      "The OS is both an interface and an allocator.",
+      "A resource can be exhausted even when disk space remains; the handout's watch-limit example illustrates separate kernel budgets.",
+      "Protection requires checked transitions, not simply trusting applications."
+    ],
+    "challengeIds": [
+      "os-roles-q1",
+      "os-roles-q2",
+      "os-roles-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / paraphrased; original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-intro",
+        "locators": [
+          "p. 2, §I"
+        ]
+      },
+      {
+        "sourceId": "ostep-2",
+        "locators": [
+          "pp. 1–4, §2.1",
+          "§2.5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "os-history",
+    "title": "OS history and time sharing",
+    "eyebrow": "From batch jobs to interactive systems",
+    "objective": "Explain how hardware affordability and slow I/O drove changes in OS design.",
+    "concept": "Early systems used libraries and human operators; batch processing grouped jobs rather than providing immediate interaction. Multiprogramming kept several jobs resident so a blocked job need not leave the CPU idle. Time sharing emphasized responsiveness for interactive users. The lecture emphasizes transistors, integrated circuits and microprocessors as hardware shifts; later multicore and cloud systems revisit earlier sharing ideas. CTSS and Multics preceded UNIX, whose creators simplified earlier ideas. The supplied handout does not enumerate all five generations or exact boundaries; use the lecture notes for the instructor's complete chronology.",
+    "example": "If A issues disk I/O while B is ready, a multiprogramming OS can execute B while A waits rather than wasting CPU time.",
+    "prediction": "Does multiprogramming require two processors?",
+    "answer": "No. Overlapping one job's I/O with another job's CPU work is possible on one CPU.",
+    "lab": "Compare a single-job batch machine with a multiprogrammed system.",
+    "takeaways": [
+      "Batch processing is not the same as interactive time sharing.",
+      "Keeping multiple jobs resident requires isolation and controlled switching.",
+      "UNIX began in 1969; the assigned paper describes a later PDP-11 implementation, not every modern UNIX-like system."
+    ],
+    "challengeIds": [
+      "os-history-q1",
+      "os-history-q2",
+      "os-history-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / paraphrased; original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-intro",
+        "locators": [
+          "p. 3, §II"
+        ]
+      },
+      {
+        "sourceId": "ostep-2",
+        "locators": [
+          "§2.6, pp. 12–17"
+        ]
+      },
+      {
+        "sourceId": "unix-1974",
+        "locators": [
+          "§1–2",
+          "§8.1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hardware-hierarchy",
+    "title": "Hardware, interrupts and memory hierarchy",
+    "eyebrow": "Latency, caching and address translation",
+    "objective": "Explain why caching and interrupts matter, and identify the MMU.",
+    "concept": "Registers, cache, main memory and persistent storage form a hierarchy: faster layers are generally smaller and costlier per byte. Caching retains recently or frequently used information in a faster layer. Magnetic disk seek time is the arm movement delay, distinct from rotational latency and transfer time. Polling repeatedly checks device state; interrupts let a device notify the CPU, which can do other work meanwhile. The MMU translates virtual addresses and supports protection. The handout uses nanosecond versus millisecond examples to emphasize scale; timings vary by device and are not a universal specification.",
+    "example": "An illustrative cache access costs 1 ns and a disk seek costs 10 ms = 10,000,000 ns. Reusing cached information can avoid vastly slower accesses.",
+    "prediction": "Why is an interrupt-driven completion different from busy-waiting?",
+    "answer": "The CPU can execute other work until notified rather than continually checking the device.",
+    "lab": "Access a cached item, miss to storage, then compare polling and interrupt completion.",
+    "takeaways": [
+      "Caching exploits locality; a cache hit avoids slower work.",
+      "A disk seek is mechanical; SSDs do not have disk-arm seeks.",
+      "MMU translation and interrupt delivery are hardware mechanisms the OS uses."
+    ],
+    "challengeIds": [
+      "hardware-hierarchy-q1",
+      "hardware-hierarchy-q2",
+      "hardware-hierarchy-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / paraphrased; original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-intro",
+        "locators": [
+          "p. 4, §III"
+        ]
+      },
+      {
+        "sourceId": "ostep-2",
+        "locators": [
+          "§2.2",
+          "§2.4"
+        ]
+      },
+      {
+        "sourceId": "unix-1974",
+        "locators": [
+          "§4.1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "os-abstractions",
+    "title": "Processes, address spaces and files",
+    "eyebrow": "Execution state, isolation and naming",
+    "objective": "Connect the process, address space, file, mount and pipe abstractions.",
+    "concept": "A program is stored instructions; a process is a running instance with CPU state and resources. The process table retains information needed to resume execution, including saved CPU context and resource references. The lecture's simple text/data/stack model describes code, writable data (including dynamic allocations in a fuller model), and call state. Each process has a virtual address space mapped to physical memory. A file is a named byte sequence; mounting grafts a filesystem into a namespace, and a pipe transfers bytes from writer to reader. In the UNIX paper, an image includes memory, registers, open files and current directory.",
+    "example": "Two instances of one program may use the same virtual address but independently update values. A pipe can carry the output of one program to the input of another without a named intermediate file.",
+    "prediction": "If both processes read virtual address 0x20, must they see the same byte?",
+    "answer": "No. Their mappings may point to different physical memory; intentional shared mappings are a separate case.",
+    "lab": "Switch between processes and inspect saved state, then send a byte through a modeled pipe.",
+    "takeaways": [
+      "Program and process are different concepts.",
+      "Virtual addresses need translation; process state survives scheduling.",
+      "Mounts join namespaces; pipes connect streams."
+    ],
+    "challengeIds": [
+      "os-abstractions-q1",
+      "os-abstractions-q2",
+      "os-abstractions-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / paraphrased; original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-intro",
+        "locators": [
+          "p. 5, §IV"
+        ]
+      },
+      {
+        "sourceId": "ostep-2",
+        "locators": [
+          "§2.2",
+          "§2.4"
+        ]
+      },
+      {
+        "sourceId": "unix-1974",
+        "locators": [
+          "§3.2–3.4",
+          "§5–5.2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "syscall-boundary",
+    "title": "System calls and privilege",
+    "eyebrow": "User mode, kernel mode and controlled return",
+    "objective": "Trace the boundary crossing and distinguish process and file APIs.",
+    "concept": "A system call is a controlled request to the kernel. A library wrapper prepares arguments and a syscall number; hardware transfers control to a designated handler and raises privilege. The kernel validates arguments and permissions, performs or waits for work, returns a result and restores user execution. A read may return fewer bytes than requested, zero at EOF, or an error. The handout asks for an eleven-step read trace but does not supply that exact sequence; the lab uses an explicitly illustrative eleven-stage trace, not an instructor answer key or an architecture-specific ABI. Modern POSIX fork returns 0 in the child and the child's PID in the parent on success; execve replaces the image, and Windows CreateProcess is the contrasting combined API.",
+    "example": "A process asks read(fd, buffer, 4); the kernel checks the descriptor and buffer and copies up to four bytes, then returns the number read. A failed request returns an error rather than granting arbitrary access.",
+    "prediction": "Does calling an ordinary user-space function automatically enter kernel mode?",
+    "answer": "No. A system call uses a controlled hardware entry mechanism; ordinary procedure calls do not elevate privilege.",
+    "lab": "Step through the illustrative read trace, then test a bad descriptor.",
+    "takeaways": [
+      "A trap/syscall instruction is the controlled entry, return restores user mode.",
+      "The POSIX file interface includes open, close, read, write, lseek and metadata queries such as stat; the handout leaves its sixth item blank.",
+      "fork creates a process; execve replaces its program; wait collects termination."
+    ],
+    "challengeIds": [
+      "syscall-boundary-q1",
+      "syscall-boundary-q2",
+      "syscall-boundary-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / paraphrased; original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-intro",
+        "locators": [
+          "p. 6, §V; p. 8, Q8–9"
+        ]
+      },
+      {
+        "sourceId": "ostep-2",
+        "locators": [
+          "§2.6, p. 13",
+          "§2.4"
+        ]
+      },
+      {
+        "sourceId": "unix-1974",
+        "locators": [
+          "§3.6",
+          "§5.1–5.5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "os-structure",
+    "title": "Operating system structures",
+    "eyebrow": "Monolithic, microkernel, layered, VM and exokernel",
+    "objective": "Compare designs by placement of services, privilege and communication.",
+    "concept": "A monolithic kernel contains major OS services in privileged space; a microkernel leaves minimal mechanisms privileged and moves many services to user-space servers. A layered structure constrains each layer to services below it. Client-server design uses message exchange. A virtual-machine monitor exposes virtual hardware so guest operating systems can coexist. An exokernel emphasizes protected resource allocation with library OS abstractions. These are design models, not absolute classifications of every real system. The handout points to the Tanenbaum–Torvalds debate but its text has not been supplied.",
+    "example": "A file service fault inside a monolithic kernel may affect the whole system; moving the service into a separate user-space process can contain some failures, but introduces communication costs.",
+    "prediction": "Which organization makes a file service a separate user-space server?",
+    "answer": "A microkernel-style design. The exact reliability/performance outcome depends on implementation.",
+    "lab": "Switch architecture views and simulate a file service failure.",
+    "takeaways": [
+      "Privilege placement is a useful comparison axis.",
+      "Microkernels trade potential isolation for IPC and coordination costs.",
+      "A virtual machine contains a guest OS; it is not merely a user process."
+    ],
+    "challengeIds": [
+      "os-structure-q1",
+      "os-structure-q2",
+      "os-structure-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / paraphrased; original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-intro",
+        "locators": [
+          "p. 7, §VI; p. 8, Q10"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "intro-concurrency",
+    "title": "Concurrency and lost updates",
+    "eyebrow": "OSTEP's shared counter example",
+    "objective": "Explain why a read-modify-write sequence can lose an update.",
+    "concept": "Concurrency creates correctness problems when work overlaps. Threads in one process may share memory while each has execution state. An increment can be modeled as load, add and store, so two threads reading the same old value may both store the same incremented value. OSTEP's demonstration is a motivating example; unsynchronized non-atomic accesses in real C can be a data race with undefined behavior, so the lab is an abstract interleaving, not a C execution guarantee.",
+    "example": "If both workers load 0, both calculate 1 and both store 1, the final value is 1 rather than 2. Serializing the operations gives 2.",
+    "prediction": "Does each thread executing one increment guarantee a final count of two?",
+    "answer": "Only if the update is properly synchronized or atomic; separate loads and stores can overwrite each other.",
+    "lab": "Step through A and B's load/add/store in different orders or run serialized updates.",
+    "takeaways": [
+      "Concurrency is not necessarily parallel execution.",
+      "A logical operation may consist of multiple instructions.",
+      "Atomicity or synchronization protects shared updates."
+    ],
+    "challengeIds": [
+      "intro-concurrency-q1",
+      "intro-concurrency-q2",
+      "intro-concurrency-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / paraphrased; original examples",
+    "references": [
+      {
+        "sourceId": "ostep-2",
+        "locators": [
+          "§2.3, pp. 7–9"
+        ]
+      },
+      {
+        "sourceId": "cecs326-intro",
+        "locators": [
+          "p. 4, §III; p. 5, §IV"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "intro-persistence",
+    "title": "Persistence and OS design goals",
+    "eyebrow": "Files, durability and reliability",
+    "objective": "Distinguish volatile memory from persistent storage and understand buffered I/O.",
+    "concept": "RAM is volatile; a storage device preserves data across power loss. The filesystem manages named data and metadata and provides interfaces such as open, write and close. Buffering and batching reduce I/O overhead, but a successful write or close alone need not mean data is durable. Crash-consistency mechanisms such as journaling or copy-on-write help recover coherent filesystem state. The OS balances abstraction, low overhead, isolation, reliability, security and energy efficiency.",
+    "example": "A text editor writes a source file, a compiler later reads it and creates an executable, and a process runs it. Files carry data between separate executions.",
+    "prediction": "If a write returns successfully, is the data necessarily safe from immediate power failure?",
+    "answer": "No. Data may still be buffered. Durability requires appropriate synchronization and storage guarantees.",
+    "lab": "Write a modeled buffer, flush it or simulate power loss and observe the durable copy.",
+    "takeaways": [
+      "Files are intended to persist and support sharing.",
+      "Buffered writes improve throughput but may delay durability.",
+      "Reliability and performance require explicit trade-offs."
+    ],
+    "challengeIds": [
+      "intro-persistence-q1",
+      "intro-persistence-q2",
+      "intro-persistence-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / paraphrased; original examples",
+    "references": [
+      {
+        "sourceId": "ostep-2",
+        "locators": [
+          "§2.4–2.5, pp. 9–12"
+        ]
+      },
+      {
+        "sourceId": "unix-1974",
+        "locators": [
+          "§3.6",
+          "§4, p. 369"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unix-design",
+    "title": "UNIX time-sharing design (1974)",
+    "eyebrow": "Primary reading: Ritchie and Thompson",
+    "objective": "Analyze the paper's file, process, pipe and shell abstractions in their historical context.",
+    "concept": "Ritchie and Thompson describe an interactive multi-user PDP-11 UNIX with a hierarchical filesystem, mounted volumes, uniform file/device I/O, process control and a user-level shell. Directories map names to inode numbers; hard links refer to the same inode, and the paper describes reference counting and block addressing. Special files give devices familiar read/write interfaces. A process executes an image; fork duplicates execution, execute replaces code/data, wait synchronizes and exit reports status. The 1974 fork calling convention differs from modern POSIX; do not memorize the historical syntax as today's API. Shell redirection uses inherited standard descriptors and pipelines connect filters. Simplicity, self-supporting development and measured overhead are the paper's design perspective.",
+    "example": "A producer writes output to a pipe, a filter consumes it and emits selected lines. A shell can redirect standard output without the producer knowing the destination. Two hard links can name one file independently.",
+    "prediction": "Why could a UNIX utility work with a pipe or ordinary file without changing its basic I/O code?",
+    "answer": "Both are accessed through the same read/write-style descriptor abstraction, even though the kernel handles them differently.",
+    "lab": "Create two names for one inode, unlink one, then route a modeled output through a filter.",
+    "takeaways": [
+      "UNIX separates names from file identity and uses uniform I/O abstractions.",
+      "The shell is a program, not the entire kernel.",
+      "The paper's device sizes, limits, protection bits and syscall conventions describe the historical system, not modern Linux."
+    ],
+    "challengeIds": [
+      "unix-design-q1",
+      "unix-design-q2",
+      "unix-design-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / paraphrased; original examples",
+    "references": [
+      {
+        "sourceId": "unix-1974",
+        "locators": [
+          "§1–4.1 (printed pp. 365–370)",
+          "§5–7 (pp. 370–373)",
+          "§8–9 (pp. 373–375)"
+        ]
+      },
+      {
+        "sourceId": "cecs326-intro",
+        "locators": [
+          "p. 3, §II; p. 5, §IV"
+        ]
+      },
+      {
+        "sourceId": "ostep-2",
+        "locators": [
+          "§2.6"
+        ]
+      }
+    ]
+  },
+  {
     "id": "address-spaces",
     "title": "Address spaces",
     "eyebrow": "Virtual addresses, isolation and transparency",

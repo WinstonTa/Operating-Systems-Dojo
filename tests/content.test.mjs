@@ -38,3 +38,5 @@ test('missing simulator, invalid answer and missing example are rejected', () =>
   args = fixture(); args[1][0].sample = 'missing.c'
   assert.throws(() => validate(args), /invalid C example/)
 })
+
+test('course-only source needs an explicit access marker and null URL',()=>{const args=fixture();const source=args[0].sources.find(s=>s.id==='cecs326-intro');assert.doesNotThrow(()=>validate(args));delete source.access;assert.throws(()=>validate(args),/Invalid public source/)})
