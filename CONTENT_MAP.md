@@ -77,3 +77,21 @@ The supplied 11 PDFs total 166 pages: course handout §§I–VI and OSTEP chapte
 **Source limits:** OSTEP Figure 4.2 depicts four internal process-state transitions; the handout asks for five without identifying the extra one. The common four-condition mutual-exclusion formulation is explicitly labeled rather than represented as a supplied answer key. OSTEP 32 and full external papers (including the Therac-25, Pathfinder, fork and threads readings) were not uploaded. The classic problems introduce circular wait and priority inversion without claiming the full deadlock unit. Scheduling traces use a small deterministic CPU-only workload and zero switch cost; they are not production Linux schedulers. MLFQ and priority inheritance are simplified models. The UNIX/Linux and Ubuntu guides remain optional and ungraded.
 
 **Exam roadmap:** Exam 1 links all sixteen additions; Exam 2 links the introductory circular-wait material without marking the dedicated deadlock unit complete.
+
+## Batch 3 — Deadlock and concurrency bugs
+
+Two PDFs (24 pages) and two official web references checked on 2026-12-15. OSTEP chapter 32 in this batch is v1.20; prior chapters are cataloged under v1.10. The historical Batch 2 notes describe coverage at that point, not current gaps.
+
+| Lesson ID | Source locators | Focus | Checks |
+|---|---|---|---:|
+| deadlock-resources | cecs326-deadlock (§I–II, pp. 2–3; Q1–2); ostep-32 (§32.3, pp. 5–7) | Resource lifecycle and circular dependence | 3 |
+| deadlock-graphs | cecs326-deadlock (§II–III, pp. 3–4; Q3); ostep-32 (§32.3, Fig. 32.7) | Request edges, ownership edges and detection | 3 |
+| deadlock-recovery | cecs326-deadlock (§III, p. 4; Q4–5); ostep-32 (§32.3, Detect and Recover, pp. 13–14) | Observe a deadlock, then choose a recovery policy | 3 |
+| bankers-algorithm | cecs326-deadlock (§IV, p. 5; Q6–7); ostep-32 (§32.3, Deadlock Avoidance via Scheduling, pp. 12–13) | Allocation, Max, Need, Available and Work | 4 |
+| deadlock-prevention | cecs326-deadlock (§V, p. 6; Q8–9); ostep-32 (§32.3, Prevention, pp. 7–12) | Break one necessary condition | 3 |
+| liveness-failures | cecs326-deadlock (§VI, p. 7; Q10); ostep-32 (§32.3, No Preemption, pp. 9–10) | Active retries versus blocked cycles | 3 |
+| concurrency-bug-patterns | ostep-32 (§§32.1–32.2, Figs. 32.1–32.5) | Non-deadlock concurrency bugs | 3 |
+| postgres-deadlock | cecs326-deadlock (§III, p. 4); postgres-locks (§19.12, deadlock_timeout; max_locks_per_transaction; max_pred_locks_per_transaction and promotion settings) | Detector delay, victim cleanup and capacity | 3 |
+| linux-lockdep | cecs326-deadlock (§V, p. 6); kernel-lockdep (Lock-class; Single-lock state rules; Multi-lock dependency rules; Nested data dependencies; Annotations; Proof of 100% correctness; Performance; Recursive read locks) | Historical lock-class order and IRQ context | 3 |
+
+The graph lab distinguishes resource-type cycles from actual deadlock using outstanding-request vectors. The Banker lab uses declared remaining maxima, a tentative allocation, and a separate committed-state matrix. Rejected requests preserve state; traces explicitly label the last evaluation. All scenarios are original, deterministic and simplified. PostgreSQL 19 §19.12 describes detector timing and shared lock-table capacity; Linux lockdep describes observed lock-class dependencies, not automatic prevention. The two supplied web URLs are cited as lesson sources, not retroactively treated as assigned exam reading-list entries. The handout's blanked answers are not official solutions; two-phase locking is distinguished from conservative all-at-once acquisition. Dijkstra, Coffman and Lu primary papers and the full inotify case study were not supplied. Existing lesson IDs/checks are retained; only the stale Batch 2 dining-philosophers note is updated to point to the new unit.
