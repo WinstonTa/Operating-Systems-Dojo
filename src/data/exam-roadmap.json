@@ -101,9 +101,13 @@
           "bounded-buffer",
           "dining-philosophers",
           "readers-writers",
-          "priority-inversion"
+          "priority-inversion",
+          "deadlock-resources",
+          "deadlock-prevention",
+          "liveness-failures",
+          "concurrency-bug-patterns"
         ],
-        "note": "Condition variables, monitors, semaphore ordering, bounded buffers, philosophers, readers–writers and inheritance now have dedicated lessons. Full OSTEP 32 and the original case-study papers are not supplied."
+        "note": "Condition variables, monitors, semaphore ordering, bounded buffers, philosophers, readers–writers, inheritance and OSTEP 32 concurrency bug patterns now have dedicated lessons. Full original case-study papers are not supplied."
       },
       {
         "title": "CPU scheduling",
@@ -263,21 +267,34 @@
         "status": "partial",
         "lessonIds": [
           "dining-philosophers",
-          "priority-inversion"
+          "priority-inversion",
+          "deadlock-resources",
+          "deadlock-graphs"
         ],
-        "note": "Introductory circular wait and priority inversion distinction are available from Batch 2; dedicated deadlock resource graphs, detection, avoidance and recovery await the memory/deadlock intake."
+        "note": "Dedicated resources, Coffman conditions and single/multiple-instance graph detection labs are now available. The original Coffman paper was not supplied."
       },
       {
         "title": "Detection, recovery, avoidance and prevention",
-        "status": "planned",
-        "lessonIds": [],
-        "note": "Ostrich approach, rollback, banker’s safety check, resource ordering pending."
+        "status": "partial",
+        "lessonIds": [
+          "deadlock-recovery",
+          "bankers-algorithm",
+          "deadlock-prevention",
+          "postgres-deadlock",
+          "linux-lockdep"
+        ],
+        "note": "Ostrich strategy, detection, rollback/termination, multi-resource Banker's safety and tentative grants, prevention, PostgreSQL detector timing and Linux lockdep are implemented as teaching models. The original Dijkstra paper was not supplied."
       },
       {
         "title": "Livelock and starvation",
-        "status": "planned",
-        "lessonIds": [],
-        "note": "Distinctions and practical prevention examples pending."
+        "status": "partial",
+        "lessonIds": [
+          "liveness-failures",
+          "concurrency-bug-patterns",
+          "readers-writers",
+          "priority-scheduling"
+        ],
+        "note": "Compare active retries, blocked cycles and unfair admission; distinguish atomicity and ordering violations. The full Lu et al. paper and inotify case study were not supplied."
       }
     ],
     "chapterLinks": [
