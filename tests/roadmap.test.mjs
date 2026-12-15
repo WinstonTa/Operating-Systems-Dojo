@@ -9,3 +9,10 @@ test('exam roadmap has distinct exams, honest coverage labels and valid lesson l
 })
 
 test('reading links retain HTTPS or course-only status',()=>{for(const exam of read('exam-roadmap')){assert.ok(exam.chapterLinks.length>0);assert.ok(exam.chapterLinks.every(x=>x.title&&x.url.startsWith('https://')));assert.ok(exam.readings.every(x=>x.title&&(x.url===null||x.url.startsWith('https://'))))}})
+
+
+test('exam 1 Batch 2 rows link the new CPU and concurrency lessons',()=>{
+  const exam=read('exam-roadmap')[0], ids=new Set(exam.units.flatMap(u=>u.lessonIds))
+  for(const id of ['process-state','process-api-shell','limited-direct-execution','cpu-scheduling','priority-scheduling','mlfq-scheduling','thread-models','pthread-api','critical-regions','lock-implementations','condition-variables','semaphore-counting','bounded-buffer','dining-philosophers','readers-writers','priority-inversion']) assert.ok(ids.has(id),id)
+  assert.equal(exam.units.find(u=>u.title==='CPU scheduling').status,'partial')
+})

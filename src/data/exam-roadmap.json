@@ -48,9 +48,12 @@
           "process-termination",
           "program-execution",
           "address-spaces",
-          "files-directories"
+          "files-directories",
+          "process-state",
+          "process-api-shell",
+          "limited-direct-execution"
         ],
-        "note": "The supplied handout requests an exact eleven-step trace but leaves it unspecified; the Dojo trace is illustrative."
+        "note": "Process lifecycle, shell composition, protected trap entry and timer preemption now have dedicated labs. The exact instructor eleven-step read sequence remains unspecified; the introductory trace is illustrative."
       },
       {
         "title": "Operating system structure",
@@ -66,17 +69,24 @@
         "lessonIds": [
           "os-abstractions",
           "process-creation",
-          "process-termination"
+          "process-termination",
+          "process-state",
+          "limited-direct-execution",
+          "process-api-shell"
         ],
-        "note": "Full state-transition model and context switching lesson pending."
+        "note": "PCB contents, process creation, dispatch, preemption, I/O blocking and wakeup are modeled. OSTEP Figure 4.2 shows four internal edges; the handout requests five without identifying the additional edge."
       },
       {
         "title": "Threads, races and mutual exclusion",
         "status": "partial",
         "lessonIds": [
-          "intro-concurrency"
+          "intro-concurrency",
+          "thread-models",
+          "pthread-api",
+          "critical-regions",
+          "lock-implementations"
         ],
-        "note": "User/kernel thread models, critical-region requirements and locks pending."
+        "note": "Thread mappings, create/join, object lifetime, lost updates, atomic test-and-set, waiting policies and critical regions now have dedicated labs. The handout leaves the complete four-condition answer blank; the lesson labels the common formulation."
       },
       {
         "title": "Synchronization and classic IPC problems",
@@ -85,15 +95,25 @@
           "sysv-semaphores",
           "posix-semaphores",
           "sysv-shared-memory",
-          "posix-shared-memory"
+          "posix-shared-memory",
+          "condition-variables",
+          "semaphore-counting",
+          "bounded-buffer",
+          "dining-philosophers",
+          "readers-writers",
+          "priority-inversion"
         ],
-        "note": "Monitors, condition variables, producer–consumer, dining philosophers, readers–writers and priority inversion pending."
+        "note": "Condition variables, monitors, semaphore ordering, bounded buffers, philosophers, readers–writers and inheritance now have dedicated lessons. Full OSTEP 32 and the original case-study papers are not supplied."
       },
       {
         "title": "CPU scheduling",
-        "status": "planned",
-        "lessonIds": [],
-        "note": "FCFS, SJF, round robin, priority/aging and turnaround exercises pending."
+        "status": "partial",
+        "lessonIds": [
+          "cpu-scheduling",
+          "priority-scheduling",
+          "mlfq-scheduling"
+        ],
+        "note": "FCFS, SJF, STCF, RR, response/turnaround, priority aging and MLFQ are implemented with original deterministic workloads. The models are not production Linux schedulers; CPU-only traces use zero switch cost."
       }
     ],
     "chapterLinks": [
@@ -240,9 +260,12 @@
       },
       {
         "title": "Deadlock concepts, Coffman conditions and graphs",
-        "status": "planned",
-        "lessonIds": [],
-        "note": "Resource graphs, single/multi-instance cases and conditions pending."
+        "status": "partial",
+        "lessonIds": [
+          "dining-philosophers",
+          "priority-inversion"
+        ],
+        "note": "Introductory circular wait and priority inversion distinction are available from Batch 2; dedicated deadlock resource graphs, detection, avoidance and recovery await the memory/deadlock intake."
       },
       {
         "title": "Detection, recovery, avoidance and prevention",
