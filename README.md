@@ -31,6 +31,7 @@ An interactive, local-first operating systems learning lab. Learn through **Unde
 ### Course review tools
 
 - Exam review roadmap: maps all three CECS 326 exam sheets to current lessons and explicitly marked pending topics. Includes assigned public reading links transcribed from the sheets; linked readings are not automatically ingested.
+- Roadmap lesson progress: completed (all graded checks passed), in progress (some passed), or not started (none passed). Each exam shows unique linked graded core lessons completed; optional-only lessons have individual indicators but do not inflate the exam total. The existing browser-local progress store is reused, so previously passed checks are retained. Completion is independent of source coverage and does not certify exam mastery.
 - Optional command-line supplements: searchable UNIX/Linux and Ubuntu Server guides with ungraded self-checks. Separate from core navigation, exam review and progress. Ubuntu's April 2020 sheet is historical; commands are illustrative and not executed by the app.
 
 ## Local development
@@ -72,6 +73,7 @@ Linux CI uses the version-matched official Playwright image with browser OS depe
 | `src/data/exam-roadmap.json` | Exam scope, assigned links, coverage and planned topics |
 | `src/data/cli-supplements.json` | Optional guides and ungraded self-checks |
 | `src/lib/curriculum.mjs` | Pure structural and cross-reference validation |
+| `src/lib/lesson-progress.mjs` | Derive lesson completion and deduplicated exam summaries from passed question IDs |
 | `src/lib/simulator.mjs` | Common state/transition facade and domain registry |
 | `src/lib/simulations/` | Foundations, CPU scheduling, threads, classic synchronization, deadlock, concurrency bugs, I/O, storage, crash consistency, memory, filesystem, process and IPC domain implementations |
 | `src/App.tsx` | Learning interface and browser progress |
