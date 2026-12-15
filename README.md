@@ -2,13 +2,13 @@
 
 An interactive, local-first operating systems learning lab. Learn through **Understand → See → Predict → Try → Explain → Practice → Revisit**.
 
-## Curriculum (V2 · batch 3)
+## Curriculum (V2 · batch 4)
 
-- 53 lessons in nine topic groups: introduction (9), processes and CPU scheduling (6), threads and synchronization (6), classic synchronization problems (4), deadlock and concurrency bugs (9), memory virtualization (9), processes and execution (3), files and file systems (3), and IPC (4).
-- 142 original graded practice checks; 7 original Linux C examples.
+- 71 lessons in twelve topic groups: introduction (9), processes and CPU scheduling (6), threads and synchronization (6), classic synchronization problems (4), deadlock and concurrency bugs (9), memory virtualization (9), processes and execution (3), input/output systems (7), storage devices and scheduling (8), files and file systems (3), crash consistency and journaling (3), and IPC (4).
+- 197 original graded practice checks; 7 original Linux C examples.
 - Deterministic browser simulations are illustrative, not actual kernel calls. C programs run separately on Linux.
 - Search, topic navigation, multi-source references and browser-local progress. No accounts or backend.
-- Original explanations informed by OSTEP, TLPI, the CECS 326 Fall 2026 introduction, processes/threads and deadlock handouts, and Ritchie & Thompson's 1974 UNIX paper. The exam sheets say there is no required textbook this term. See [CONTENT_MAP.md](CONTENT_MAP.md) and [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
+- Original explanations informed by OSTEP, TLPI, the CECS 326 Fall 2026 introduction, processes/threads, deadlock and I/O handouts, and Ritchie & Thompson's 1974 UNIX paper. The exam sheets say there is no required textbook this term. See [CONTENT_MAP.md](CONTENT_MAP.md) and [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
 
 ### Batch 2 · Processes and threads
 
@@ -21,6 +21,12 @@ An interactive, local-first operating systems learning lab. Learn through **Unde
 - Nine lessons and 28 original graded checks based on the CECS 326 deadlock handout, OSTEP 32 (v1.20), PostgreSQL lock management and Linux lockdep documentation.
 - Directed resource-allocation diagrams, single/multi-instance detection, recovery, Coffman prevention strategies, Banker's vector safety and tentative requests, liveness and atomicity/order bugs.
 - PostgreSQL and lockdep are illustrative browser models, not live database or kernel tools. Exam 2 links the full new unit; full exam coverage is not claimed.
+
+### Batch 4 · I/O, storage devices and crash consistency
+
+- 18 lessons and 55 original graded checks based on the CECS 326 I/O handout and OSTEP 36–38, 42, 44. Exam 3 links every new lesson.
+- Device interfaces, DMA and isolation, precise interrupts, software stack, buffers/spooling, shared rings and clocks; exact lecture seek queue, flash/FTL, NVMe, RAID and journal recovery.
+- Visual disk head path, flash map, RAID stripes and journal durability. SCAN endpoint and URE arithmetic assumptions are explicit; lecture incident claims are contextual, not independently verified. No real devices or privileged services are accessed.
 
 ### Course review tools
 
@@ -67,7 +73,7 @@ Linux CI uses the version-matched official Playwright image with browser OS depe
 | `src/data/cli-supplements.json` | Optional guides and ungraded self-checks |
 | `src/lib/curriculum.mjs` | Pure structural and cross-reference validation |
 | `src/lib/simulator.mjs` | Common state/transition facade and domain registry |
-| `src/lib/simulations/` | Foundations, CPU scheduling, threads, classic synchronization, deadlock, concurrency bugs, memory, filesystem, process and IPC domain implementations |
+| `src/lib/simulations/` | Foundations, CPU scheduling, threads, classic synchronization, deadlock, concurrency bugs, I/O, storage, crash consistency, memory, filesystem, process and IPC domain implementations |
 | `src/App.tsx` | Learning interface and browser progress |
 | `tests/`, `scripts/` | Validation, unit and browser checks |
 

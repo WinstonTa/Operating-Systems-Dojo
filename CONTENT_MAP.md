@@ -95,3 +95,32 @@ Two PDFs (24 pages) and two official web references checked on 2026-12-15. OSTEP
 | linux-lockdep | cecs326-deadlock (§V, p. 6); kernel-lockdep (Lock-class; Single-lock state rules; Multi-lock dependency rules; Nested data dependencies; Annotations; Proof of 100% correctness; Performance; Recursive read locks) | Historical lock-class order and IRQ context | 3 |
 
 The graph lab distinguishes resource-type cycles from actual deadlock using outstanding-request vectors. The Banker lab uses declared remaining maxima, a tentative allocation, and a separate committed-state matrix. Rejected requests preserve state; traces explicitly label the last evaluation. All scenarios are original, deterministic and simplified. PostgreSQL 19 §19.12 describes detector timing and shared lock-table capacity; Linux lockdep describes observed lock-class dependencies, not automatic prevention. The two supplied web URLs are cited as lesson sources, not retroactively treated as assigned exam reading-list entries. The handout's blanked answers are not official solutions; two-phase locking is distinguished from conservative all-at-once acquisition. Dijkstra, Coffman and Lu primary papers and the full inotify case study were not supplied. Existing lesson IDs/checks are retained; only the stale Batch 2 dining-philosophers note is updated to point to the new unit.
+
+## Batch 4 — I/O systems, storage devices and crash consistency
+
+Six uploaded PDFs (102 pages): CECS 326 I/O handout §§I–XII and OSTEP chapters 36, 37, 38, 42, 44. All 18 additions have original deterministic models and 55 original graded checks. Prior lessons and questions retain their IDs and contents.
+
+| Lesson ID | Source locators | Focus | Checks |
+|---|---|---|---:|
+| io-devices | cecs326-io (§II, p. 3); ostep-36 (§§36.1–36.3, 36.6; Figs. 36.1–36.3) | Block devices, streams and MMIO | 3 |
+| io-dma | cecs326-io (§II, §V, pp. 3–4; Q2); ostep-36 (§§36.3–36.5) | CPU work versus device work | 3 |
+| precise-interrupts | cecs326-io (§III, §V, pp. 3–5; Q5); ostep-36 (§36.4) | Restartable architectural state | 3 |
+| io-stack | cecs326-io (§I, §IV, §VI, §VIII, pp. 2,4–6; Q1, Q4); ostep-36 (§§36.7–36.8) | Uniform interfaces and privileged code | 3 |
+| io-buffering | cecs326-io (§IV, §VII, pp. 4–5; Q10); ostep-36 (§36.7) | Bridging rate and ownership mismatches | 3 |
+| io-user-space | cecs326-io (§VIII, p. 6; Q3) | Submission, completion and isolation | 3 |
+| io-clocks | cecs326-io (§XII, p. 8; Q9) | Monotonic deadlines versus calendar timestamps | 3 |
+| disk-latency | cecs326-io (§IX, p. 7); ostep-37 (§§37.1–37.4; Eq. 37.1) | Seek, rotation and transfer | 3 |
+| disk-arm-scheduling | cecs326-io (§IX, p. 7; Q6, p. 9); ostep-37 (§37.5; SSTF, elevator/SCAN, SPTF) | The lecture queue and reversal assumptions | 4 |
+| flash-operations | cecs326-io (§X, p. 7); ostep-44 (§§44.1–44.4; Figs. 44.1–44.2) | Read, program, erase and wear | 3 |
+| flash-ftl | cecs326-io (§X, p. 7); ostep-44 (§§44.5–44.10; TRIM aside) | Out-of-place writes, mapping and TRIM | 3 |
+| nvme-queues | cecs326-io (§X, p. 7; Q7); ostep-44 (§44.5; internal parallelism) | Parallel queues without mechanical seek | 3 |
+| raid-layouts | cecs326-io (§XI, p. 8); ostep-38 (§§38.1–38.9; Fig. 38.8) | Capacity and fail-stop disk failures | 3 |
+| raid-parity | cecs326-io (§XI, p. 8); ostep-38 (§§38.6–38.9; parity small writes) | XOR and the write hole | 3 |
+| storage-integrity | cecs326-io (§XI, p. 8; Q8); ostep-38 (§38.2, §38.9) | Probability assumptions and integrity | 3 |
+| crash-consistency | ostep-42 (§§42.1–42.2); cecs326-io (§XI, p. 8; references, p. 9) | Partial writes, metadata invariants and repair | 3 |
+| journal-recovery | ostep-42 (§42.3; Data Journaling, Recovery, Making The Log Finite); cecs326-io (§XI, p. 8; references, p. 9) | Commit, checkpoint, replay and finite log | 3 |
+| journal-modes | ostep-42 (§42.3; Metadata Journaling, Tricky Case: Block Reuse; §42.4); cecs326-io (§XI, p. 8; references, p. 9) | Ordering trade-offs, batching and reuse | 3 |
+
+**Worked queue:** handout Q6 head 20, requests 10,22,20,2,40,6,38, 6 ms/cylinder. FCFS 146 cylinders (876 ms); SSF 60 (360 ms); LOOK-up 58 (348 ms), saves 12 ms versus SSF. Strict SCAN needs physical endpoint; illustrative upper endpoint 49 yields 76 cylinders (456 ms). All requests arrive initially. Do not generalize this result to arbitrary queues.
+
+**Source caveats:** the handout's approximate 16% URE figure does not follow from 20 decimal TB at independent per-bit p=10^-14 (79.81% for at least one error); p=10^-15 gives 14.79%. Vendor rates are not necessarily independent probabilities and URE is not whole-device failure. The 37-hour estimate is consistent with the stated speed. RAID 1 paired layout follows the OSTEP example; RAID 6 is capacity/failure modeling only. NVMe defaults, driver and security incidents are lecture context, not verified current configuration claims. Kernel time64 support does not itself fix all user-space or persisted timestamps. Primary case studies and the USB video were not supplied. The models use atomic durable operations, not real device guarantees. OSTEP 39–41 deeper file-system coverage awaits additional intake; 41 remains optional per exam sheet.
