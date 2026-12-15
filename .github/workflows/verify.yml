@@ -48,7 +48,16 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Install matching Playwright client
-        run: npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.55.0
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: |
+          set -euo pipefail
+          # The browser image already supplies Chromium. Resolve only the matching
+          # client and core, not the application's complete dependency graph.
+          client_dir=$(mktemp -d)
+          npm install --prefix "$client_dir" --no-save --package-lock=false --ignore-scripts --omit=optional --no-audit --no-fund playwright@1.55.0
+          ln -s "$client_dir/node_modules/playwright" node_modules/playwright
+          node -e "const assert=require('node:assert/strict'); assert.equal(require('playwright/package.json').version,'1.55.0'); console.log('Playwright client version verified')"
       - name: Browser smoke tests
         run: |
           npm run preview -- --port 4173 --strictPort > /tmp/dojo-browser.log 2>&1 &
