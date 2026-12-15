@@ -20,3 +20,7 @@ test('page fault cannot load until a frame is freed',()=>{const initial=step(cre
 test('dup shares offset across descriptors',()=>{const s=step(createScenario('files-directories'),'fd-open','fd-read','fd-dup','fd-read-dup');assert.equal(s.model['Last read'],'efgh');assert.equal(s.model['Shared file offset'],8)})
 test('filesystem needs name before read',()=>{const s=step(createScenario('file-system-implementation'),'fs-inode','fs-block','fs-link','fs-read');assert.equal(s.model['Last read'],'Hello')})
 test('FFS locality teaching model changes illustrative seek distance',()=>{const s=step(createScenario('fast-file-system'),'ffs-local');assert.equal(s.model['Illustrative seek distance'],8)})
+
+test('unknown scenarios and cross-scenario actions are rejected',()=>{assert.throws(()=>createScenario('unknown'),/Unknown scenario/);assert.throws(()=>transition(createScenario('paging'),'fork'),/Unsupported action/)})
+test('transition leaves previous state unchanged',()=>{const before=createScenario('paging');const snapshot=structuredClone(before);const after=transition(before,'pg-a');assert.deepEqual(before,snapshot);assert.notEqual(after.model,before.model);assert.notEqual(after.log,before.log)})
+test('reaped child cannot terminate again',()=>{const s=step(createScenario('process-termination'),'fork','exit','wait','exit');assert.equal(s.child,'reaped')})
