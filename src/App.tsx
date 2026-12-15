@@ -81,7 +81,7 @@ function App() {
     {mobile&&<button className="scrim" onClick={()=>setMobile(false)} aria-label="Close navigation overlay"/>}
     <main className="main">
       <header className="topbar"><button className="icon-btn menu-btn" onClick={()=>setMobile(true)} aria-label="Open navigation"><Menu/></button><span className="crumb">COURSE <ChevronRight size={14}/> {view==='exams'?'EXAM REVIEW':view==='supplements'?'OPTIONAL SUPPLEMENTS':chapterLabel(selected)}</span><span className="topright"><span className="status-dot"/> Interactive systems lab</span></header>
-      {view==='exams'?<ExamRoadmap onLesson={switchLesson}/>:view==='supplements'?<CliSupplements/>:<div className="content">
+      {view==='exams'?<ExamRoadmap onLesson={switchLesson} completedIds={completed}/>:view==='supplements'?<CliSupplements/>:<div className="content">
         <div className="hero-heading"><div className="eyebrow">MODULE {String(lessonIndex+1).padStart(2,'0')} / {String(lessons.length).padStart(2,'0')} <span className="slash">/</span> {curriculum.groups.find(g=>g.lessonIds.includes(selected.id))?.title.toUpperCase()}</div><h1>{selected.title}<span className="accent-dot">.</span></h1><p>{selected.eyebrow}</p><div className="objective"><GraduationCap size={18}/><span><b>Learning goal:</b> {selected.objective}</span></div></div>
         <div className="tabs" role="tablist" aria-label="Learning modes">{([['learn','Learn',BookOpen],['lab','Interact',Cpu],['practice','Practice',ListChecks],['reference','Code & sources',Code2]] as const).map(([id,title,Icon])=><button role="tab" aria-selected={section===id} key={id} className={section===id?'tab active':'tab'} onClick={()=>switchSection(id)}><Icon size={17}/>{title}</button>)}</div>
 
