@@ -20,7 +20,10 @@ import { ioModels, ioActions, applyIo } from './simulations/io.mjs'
 
 import { storageModels, storageActions, applyStorage } from './simulations/storage.mjs'
 
+import { crashModels, crashActions, applyCrash } from './simulations/crash-storage.mjs'
+
 const domains = [
+  { models: crashModels, actions: crashActions, apply: applyCrash },
   { models: storageModels, actions: storageActions, apply: applyStorage },
   { models: ioModels, actions: ioActions, apply: applyIo },
   { models: bugModels, actions: bugActions, apply: applyBugs },

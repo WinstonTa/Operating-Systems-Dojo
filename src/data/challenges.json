@@ -2818,5 +2818,140 @@
     "hint": "1−exp(−1.6).",
     "explanation": "The handout value needs other assumptions.",
     "sourceType": "Original practice"
+  },
+  {
+    "id": "crash-consistency-q1",
+    "lessonId": "crash-consistency",
+    "difficulty": "foundation",
+    "prompt": "Only bitmap persisted: what risk?",
+    "options": [
+      "Space leak",
+      "Guaranteed correct append",
+      "CPU deadlock"
+    ],
+    "answer": 0,
+    "hint": "Allocated but unreferenced.",
+    "explanation": "A block may be unavailable without any owner.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "crash-consistency-q2",
+    "lessonId": "crash-consistency",
+    "difficulty": "foundation",
+    "prompt": "Inode points to a block marked free: what risk?",
+    "options": [
+      "Correct metadata",
+      "Block reuse and inconsistent metadata",
+      "No storage allocation"
+    ],
+    "answer": 1,
+    "hint": "The allocator may reuse the block.",
+    "explanation": "The bitmap and inode disagree.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "crash-consistency-q3",
+    "lessonId": "crash-consistency",
+    "difficulty": "foundation",
+    "prompt": "Fsck can always recover?",
+    "options": [
+      "Every byte of lost content",
+      "All unacknowledged writes",
+      "Neither; its primary goal is metadata consistency"
+    ],
+    "answer": 2,
+    "hint": "It cannot infer arbitrary bytes.",
+    "explanation": "Missing user data may be unrecoverable.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "journal-recovery-q1",
+    "lessonId": "journal-recovery",
+    "difficulty": "foundation",
+    "prompt": "Crash before durable commit: recovery?",
+    "options": [
+      "Ignore incomplete transaction",
+      "Always replay",
+      "Erase old file"
+    ],
+    "answer": 0,
+    "hint": "Only committed records qualify.",
+    "explanation": "The old home state remains.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "journal-recovery-q2",
+    "lessonId": "journal-recovery",
+    "difficulty": "foundation",
+    "prompt": "Crash after commit, before checkpoint finishes?",
+    "options": [
+      "Discard committed transaction",
+      "Redo committed block images",
+      "Rebuild all files from memory"
+    ],
+    "answer": 1,
+    "hint": "The log has the new state.",
+    "explanation": "Replay completes the update.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "journal-recovery-q3",
+    "lessonId": "journal-recovery",
+    "difficulty": "foundation",
+    "prompt": "When can the transaction's log space be reclaimed?",
+    "options": [
+      "As soon as begin is written",
+      "Before commit",
+      "After durable checkpoint"
+    ],
+    "answer": 2,
+    "hint": "Recovery still needs the log until then.",
+    "explanation": "Reclaim only once home writes are durable.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "journal-modes-q1",
+    "lessonId": "journal-modes",
+    "difficulty": "foundation",
+    "prompt": "Which mode logs both data and metadata?",
+    "options": [
+      "Data journaling",
+      "Metadata writeback",
+      "No journal"
+    ],
+    "answer": 0,
+    "hint": "It logs payload too.",
+    "explanation": "Data journaling writes both kinds to the log.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "journal-modes-q2",
+    "lessonId": "journal-modes",
+    "difficulty": "foundation",
+    "prompt": "Ordered metadata mode requires?",
+    "options": [
+      "Never write data",
+      "New data durable before metadata commit",
+      "Commit before writing data"
+    ],
+    "answer": 1,
+    "hint": "Order is its defining property.",
+    "explanation": "Data precedes metadata commit in this append model.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "journal-modes-q3",
+    "lessonId": "journal-modes",
+    "difficulty": "foundation",
+    "prompt": "Which mode may expose stale data despite consistent metadata?",
+    "options": [
+      "Data journaling with valid commit",
+      "Ordered append with durable data",
+      "Metadata writeback"
+    ],
+    "answer": 2,
+    "hint": "No data-before-commit constraint.",
+    "explanation": "Metadata may be committed independently.",
+    "sourceType": "Original practice"
   }
 ]

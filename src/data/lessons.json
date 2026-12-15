@@ -2361,6 +2361,117 @@
     ]
   },
   {
+    "id": "crash-consistency",
+    "title": "Crash consistency and fsck",
+    "eyebrow": "Partial writes, metadata invariants and repair",
+    "objective": "Distinguish metadata consistency from preserving file contents.",
+    "concept": "Appending one block requires three separate persistent updates: data, inode pointer/size and allocation bitmap. A crash after only the bitmap is durable leaks space; an inode pointing to a block marked free risks reuse; inode and bitmap can agree even if data is stale. In the toy, the old file is intact and an append targets a new block. All eight subsets of writes are possible before a crash. A simplified fsck trusts a valid inode pointer when reconciling the bitmap; it cannot recreate missing user data. Real fsck checks superblock, inode state, directory links, duplicate and invalid pointers, bitmaps and directory structure, generally offline; scanning large file systems can be expensive.",
+    "example": "Persist only the new inode, crash, then run fsck: the bitmap is repaired but the appended data is still missing.",
+    "prediction": "Does metadata consistency guarantee the file contains the intended new bytes?",
+    "answer": "No. Inode and bitmap may agree while data was never written.",
+    "lab": "Persist data, inode or bitmap in any order, crash and inspect the invariant, then run the toy checker.",
+    "takeaways": [
+      "A multi-block update is not automatically atomic",
+      "A space leak is allocated but unreferenced storage",
+      "Fsck does not reconstruct arbitrary lost data"
+    ],
+    "challengeIds": [
+      "crash-consistency-q1",
+      "crash-consistency-q2",
+      "crash-consistency-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-42",
+        "locators": [
+          "§§42.1–42.2"
+        ]
+      },
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§XI, p. 8; references, p. 9"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "journal-recovery",
+    "title": "Write-ahead journaling and crash recovery",
+    "eyebrow": "Commit, checkpoint, replay and finite log",
+    "objective": "Trace transaction durability and replay at every crash point.",
+    "concept": "A data-journaling transaction writes its begin record and data/metadata to the journal, makes the payload durable, then persists a commit record. Only after commit may it checkpoint blocks to their home locations. After a crash, incomplete transactions are ignored; committed transactions are replayed, including partially checkpointed updates. Redo is idempotent for the toy physical block images. The journal is finite and records can be reclaimed only after safe checkpointing. Device write caches and reordering require appropriate ordering/durability mechanisms; a mere acknowledgment is not always enough. The toy assumes atomic durable operations, valid records and one transaction, with a deliberately partial payload step.",
+    "example": "Crash before commit: discard incomplete log, old home state remains. Crash after commit and one checkpoint: replay all three blocks, restoring consistent new state.",
+    "prediction": "Can the log be freed immediately after commit but before checkpoint?",
+    "answer": "No; recovery may need it until home writes are durable.",
+    "lab": "Write the payload in parts, commit, checkpoint one block, crash, recover and reclaim log; try premature actions.",
+    "takeaways": [
+      "Payload durability precedes commit",
+      "Commit precedes checkpoint",
+      "Reclaim only after durable home writes"
+    ],
+    "challengeIds": [
+      "journal-recovery-q1",
+      "journal-recovery-q2",
+      "journal-recovery-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-42",
+        "locators": [
+          "§42.3; Data Journaling, Recovery, Making The Log Finite"
+        ]
+      },
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§XI, p. 8; references, p. 9"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "journal-modes",
+    "title": "Data journaling, ordered metadata and writeback",
+    "eyebrow": "Ordering trade-offs, batching and reuse",
+    "objective": "Compare durability guarantees and performance of journal modes.",
+    "concept": "Data journaling logs both user data and metadata, commits, then checkpoints both. Ordered metadata journaling writes new file data to its final location before committing the metadata transaction, reducing duplicate data writes while maintaining the append ordering. Metadata writeback mode does not require data before metadata commit; it may expose old/stale content after recovery even when metadata is consistent. Batching multiple changes can reduce redundant journal writes. Reusing freed blocks is subtle: stale committed metadata records must not be replayed over a block now used for data; revoke records or delayed reuse can prevent that. Other approaches include soft updates and copy-on-write. The toy models one append and one commit, not a complete ext4 implementation.",
+    "example": "In writeback mode, commit metadata before data then crash: recovery makes inode and bitmap agree but the new data is stale. Ordered mode rejects that premature commit.",
+    "prediction": "Does metadata journaling necessarily guarantee the latest file contents?",
+    "answer": "No. Ordering and data-durability guarantees depend on the mode and successful persistence.",
+    "lab": "Choose a mode; stage journal, write home data, commit, crash/recover; compare the allowed sequences.",
+    "takeaways": [
+      "Data and metadata journaling have different traffic",
+      "Ordered mode constrains data before metadata commit",
+      "Consistency is not the same as application durability"
+    ],
+    "challengeIds": [
+      "journal-modes-q1",
+      "journal-modes-q2",
+      "journal-modes-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-42",
+        "locators": [
+          "§42.3; Metadata Journaling, Tricky Case: Block Reuse; §42.4"
+        ]
+      },
+      {
+        "sourceId": "cecs326-io",
+        "locators": [
+          "§XI, p. 8; references, p. 9"
+        ]
+      }
+    ]
+  },
+  {
     "id": "sysv-semaphores",
     "title": "System V semaphores",
     "eyebrow": "Atomic operations and blocked processes",

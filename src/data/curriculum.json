@@ -348,6 +348,13 @@
       "chapter": "44",
       "title": "Flash-based SSDs",
       "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf"
+    },
+    {
+      "id": "ostep-42",
+      "collection": "ostep",
+      "chapter": "42",
+      "title": "Crash Consistency: FSCK and Journaling",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-journaling.pdf"
     }
   ],
   "groups": [
@@ -473,6 +480,15 @@
         "files-directories",
         "file-system-implementation",
         "fast-file-system"
+      ]
+    },
+    {
+      "id": "crash-storage",
+      "title": "Crash consistency and journaling",
+      "lessonIds": [
+        "crash-consistency",
+        "journal-recovery",
+        "journal-modes"
       ]
     },
     {
