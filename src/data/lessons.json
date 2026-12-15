@@ -1,7 +1,7 @@
 [
   {
     "id": "os-roles",
-    "title": "What is an operating system?",
+    "title": "What is an operating system",
     "eyebrow": "Extended machine, resource manager and protection",
     "objective": "Distinguish the two views of an OS, time/space multiplexing and mechanism from policy.",
     "concept": "An extended machine hides hardware details behind useful abstractions such as files and processes. As a resource manager, the OS allocates CPU time, physical memory and devices among competing applications. Time multiplexing lets jobs take turns on a CPU; space multiplexing assigns different memory regions. Mechanisms enable sharing; policies choose who receives resources. Hardware privilege restricts user programs; kernel code can perform privileged operations. Protection, reliability, performance and usability can compete.",
@@ -273,12 +273,6 @@
         "sourceId": "ostep-2",
         "locators": [
           "§2.3, pp. 7–9"
-        ]
-      },
-      {
-        "sourceId": "cecs326-intro",
-        "locators": [
-          "p. 4, §III; p. 5, §IV"
         ]
       }
     ]

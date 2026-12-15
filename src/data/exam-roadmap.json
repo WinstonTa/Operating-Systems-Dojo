@@ -5,11 +5,26 @@
     "subtitle": "Introduction to Operating Systems · Processes and Threads",
     "source": "CECS 326 Fall 2026, Exam 1 reference sheet, pp. 1–2",
     "readings": [
-      "OSTEP 2, 4–8, 26–28, 30–32",
-      "Ritchie & Thompson — The UNIX Time-Sharing System (1974)",
-      "Tanenbaum–Torvalds debate — Open Sources, Appendix A",
-      "Baumann et al. — A fork() in the Road (2019)",
-      "Ousterhout — Why Threads Are A Bad Idea (1995)"
+      {
+        "title": "OSTEP 2, 4–8, 26–28, 30–32",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+      },
+      {
+        "title": "Ritchie & Thompson — The UNIX Time-Sharing System (1974)",
+        "url": "https://dsf.berkeley.edu/cs262/unix.pdf"
+      },
+      {
+        "title": "Tanenbaum–Torvalds debate — Open Sources, Appendix A",
+        "url": "https://www.oreilly.com/openbook/opensources/book/appa.html"
+      },
+      {
+        "title": "Baumann et al. — A fork() in the Road (2019)",
+        "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2019/04/fork-hotos19.pdf"
+      },
+      {
+        "title": "Ousterhout — Why Threads Are A Bad Idea (1995)",
+        "url": "https://web.stanford.edu/~ouster/cgi-bin/papers/threads.pdf"
+      }
     ],
     "units": [
       {
@@ -80,6 +95,68 @@
         "lessonIds": [],
         "note": "FCFS, SJF, round robin, priority/aging and turnaround exercises pending."
       }
+    ],
+    "chapterLinks": [
+      {
+        "title": "OSTEP 2",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf"
+      },
+      {
+        "title": "OSTEP 4",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf"
+      },
+      {
+        "title": "OSTEP 5",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf"
+      },
+      {
+        "title": "OSTEP 6",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf"
+      },
+      {
+        "title": "OSTEP 7",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf"
+      },
+      {
+        "title": "OSTEP 8",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf"
+      },
+      {
+        "title": "OSTEP 13",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf"
+      },
+      {
+        "title": "OSTEP 26",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf"
+      },
+      {
+        "title": "OSTEP 27",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-api.pdf"
+      },
+      {
+        "title": "OSTEP 28",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf"
+      },
+      {
+        "title": "OSTEP 30",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf"
+      },
+      {
+        "title": "OSTEP 31",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf"
+      },
+      {
+        "title": "OSTEP 32",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf"
+      },
+      {
+        "title": "OSTEP 37",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf"
+      },
+      {
+        "title": "OSTEP 39",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf"
+      }
     ]
   },
   {
@@ -88,12 +165,30 @@
     "subtitle": "Memory Management · Deadlock",
     "source": "CECS 326 Fall 2026, Exam 2 reference sheet, pp. 1–2",
     "readings": [
-      "OSTEP 13, 15–22 and 32",
-      "Willison — The lethal trifecta for AI agents (2025)",
-      "Kamp — You’re Doing It Wrong (2010)",
-      "Basu et al. — Efficient Virtual Memory for Big Memory Servers (2013)",
-      "Lu et al. — Learning from Mistakes: Real World Concurrency Bugs (2008)",
-      "Jones — What really happened on Mars? (1997)"
+      {
+        "title": "OSTEP 13, 15–22 and 32",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+      },
+      {
+        "title": "Willison — The lethal trifecta for AI agents (2025)",
+        "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+      },
+      {
+        "title": "Kamp — You’re Doing It Wrong (2010)",
+        "url": "https://queue.acm.org/detail.cfm?id=1814327"
+      },
+      {
+        "title": "Basu et al. — Efficient Virtual Memory for Big Memory Servers (2013)",
+        "url": "https://research.cs.wisc.edu/multifacet/papers/isca13_direct_segment.pdf"
+      },
+      {
+        "title": "Lu et al. — Learning from Mistakes: Real World Concurrency Bugs (2008)",
+        "url": "https://people.cs.uchicago.edu/~shanlu/paper/asplos122-lu.pdf"
+      },
+      {
+        "title": "Jones — What really happened on Mars? (1997)",
+        "url": "https://www.cs.cornell.edu/courses/cs614/1999sp/papers/pathfinder.html"
+      }
     ],
     "units": [
       {
@@ -161,6 +256,48 @@
         "lessonIds": [],
         "note": "Distinctions and practical prevention examples pending."
       }
+    ],
+    "chapterLinks": [
+      {
+        "title": "OSTEP 13",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf"
+      },
+      {
+        "title": "OSTEP 15",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf"
+      },
+      {
+        "title": "OSTEP 16",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-segmentation.pdf"
+      },
+      {
+        "title": "OSTEP 17",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf"
+      },
+      {
+        "title": "OSTEP 18",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf"
+      },
+      {
+        "title": "OSTEP 19",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf"
+      },
+      {
+        "title": "OSTEP 20",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-smalltables.pdf"
+      },
+      {
+        "title": "OSTEP 21",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf"
+      },
+      {
+        "title": "OSTEP 22",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf"
+      },
+      {
+        "title": "OSTEP 32",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf"
+      }
     ]
   },
   {
@@ -169,10 +306,22 @@
     "subtitle": "Input/Output Systems · File Systems — Abstraction and Naming",
     "source": "CECS 326 Fall 2026, Exam 3 reference sheet, pp. 1–2",
     "readings": [
-      "OSTEP 36–38, 42, 44",
-      "OSTEP 39–41 (chapter 41 optional on the sheet)",
-      "Ben Eater — How does a USB keyboard work? (2021), with PS/2 comparison",
-      "Inotify Watch Exhaustion: A Case Study (course PDF)"
+      {
+        "title": "OSTEP 36–38, 42, 44",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+      },
+      {
+        "title": "OSTEP 39–41 (chapter 41 optional on the sheet)",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+      },
+      {
+        "title": "Ben Eater — How does a USB keyboard work? (2021), with PS/2 comparison",
+        "url": "https://www.youtube.com/watch?v=wdgULBpRoXk"
+      },
+      {
+        "title": "Inotify Watch Exhaustion: A Case Study (course PDF)",
+        "url": null
+      }
     ],
     "units": [
       {
@@ -249,6 +398,40 @@
           "fast-file-system"
         ],
         "note": "OSTEP 41 remains available as an optional exam-three reading."
+      }
+    ],
+    "chapterLinks": [
+      {
+        "title": "OSTEP 36",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf"
+      },
+      {
+        "title": "OSTEP 37",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf"
+      },
+      {
+        "title": "OSTEP 38",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-raid.pdf"
+      },
+      {
+        "title": "OSTEP 39",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf"
+      },
+      {
+        "title": "OSTEP 40",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf"
+      },
+      {
+        "title": "OSTEP 42",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-journaling.pdf"
+      },
+      {
+        "title": "OSTEP 44",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ssd.pdf"
+      },
+      {
+        "title": "CrowdStrike root cause analysis (2024)",
+        "url": "https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf"
       }
     ]
   }
