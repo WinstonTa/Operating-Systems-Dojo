@@ -1528,5 +1528,185 @@
     "hint": "Think finite capacity.",
     "explanation": "Each successful wait consumes one permit.",
     "sourceType": "Original practice"
+  },
+  {
+    "id": "bounded-buffer-q1",
+    "lessonId": "bounded-buffer",
+    "difficulty": "foundation",
+    "prompt": "For N=3 and an initially empty buffer, semaphore values?",
+    "options": [
+      "empty=3, full=0, mutex=1",
+      "empty=0, full=3, mutex=1",
+      "empty=3, full=3, mutex=0"
+    ],
+    "answer": 0,
+    "hint": "All slots start free.",
+    "explanation": "Empty counts free slots; full counts queued items.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "bounded-buffer-q2",
+    "lessonId": "bounded-buffer",
+    "difficulty": "foundation",
+    "prompt": "Why take empty before the mutex in the producer?",
+    "options": [
+      "To let two producers alter indices at once",
+      "To avoid holding the mutex while waiting for a consumer to free space",
+      "To make the buffer unbounded"
+    ],
+    "answer": 1,
+    "hint": "The consumer needs the mutex.",
+    "explanation": "Acquisition order avoids blocking the complementary operation.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "bounded-buffer-q3",
+    "lessonId": "bounded-buffer",
+    "difficulty": "foundation",
+    "prompt": "After two inserts and one removal from capacity 3, at quiescence?",
+    "options": [
+      "empty=1, full=2",
+      "empty=0, full=3",
+      "empty=2, full=1"
+    ],
+    "answer": 2,
+    "hint": "One item remains.",
+    "explanation": "Two free slots and one occupied slot.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "dining-philosophers-q1",
+    "lessonId": "dining-philosophers",
+    "difficulty": "foundation",
+    "prompt": "Why does the all-left strategy deadlock?",
+    "options": [
+      "Each waits for the next philosopher's held fork",
+      "The forks are unlimited",
+      "Everyone releases before requesting another"
+    ],
+    "answer": 0,
+    "hint": "Trace the ring.",
+    "explanation": "Each holds one resource needed by a neighbor.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "dining-philosophers-q2",
+    "lessonId": "dining-philosophers",
+    "difficulty": "foundation",
+    "prompt": "Which change prevents the naive ring's circular acquisition pattern?",
+    "options": [
+      "Add a longer delay but preserve all-left ordering",
+      "Have one philosopher take the right fork first",
+      "Force every philosopher to hold their left fork longer"
+    ],
+    "answer": 1,
+    "hint": "Change the order rather than speed.",
+    "explanation": "Asymmetry breaks the uniform hold-and-wait cycle.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "dining-philosophers-q3",
+    "lessonId": "dining-philosophers",
+    "difficulty": "foundation",
+    "prompt": "What does a global ascending lock order guarantee?",
+    "options": [
+      "Every task finishes by a deadline",
+      "Every thread gets equal CPU time",
+      "No cycle of increasing lock identifiers"
+    ],
+    "answer": 2,
+    "hint": "A finite strictly increasing cycle is impossible.",
+    "explanation": "Global ordering prevents circular wait for these locks.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "readers-writers-q1",
+    "lessonId": "readers-writers",
+    "difficulty": "foundation",
+    "prompt": "Which access combination is permitted by a reader-writer lock?",
+    "options": [
+      "Two readers together",
+      "A writer plus one reader",
+      "Two writers together"
+    ],
+    "answer": 0,
+    "hint": "Only shared read access is concurrent.",
+    "explanation": "Writers require exclusive access.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "readers-writers-q2",
+    "lessonId": "readers-writers",
+    "difficulty": "foundation",
+    "prompt": "What hazard arises under continuous reader arrivals with reader preference?",
+    "options": [
+      "All reads necessarily deadlock",
+      "The waiting writer can starve",
+      "The reader count must become negative"
+    ],
+    "answer": 1,
+    "hint": "The writer requires zero readers.",
+    "explanation": "New readers may indefinitely postpone an exclusive grant.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "readers-writers-q3",
+    "lessonId": "readers-writers",
+    "difficulty": "foundation",
+    "prompt": "What does a writer-preference admission gate do?",
+    "options": [
+      "Interrupt all active readers immediately",
+      "Allow a writer while readers are active",
+      "Delay new readers while a writer is waiting"
+    ],
+    "answer": 2,
+    "hint": "Existing readers should drain.",
+    "explanation": "The gate prevents an endless stream of readers from keeping the lock occupied.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "priority-inversion-q1",
+    "lessonId": "priority-inversion",
+    "difficulty": "foundation",
+    "prompt": "Which task delays the low-priority owner in the classic inversion?",
+    "options": [
+      "An unrelated medium-priority runnable task",
+      "The blocked high-priority task executing continuously",
+      "A completed task"
+    ],
+    "answer": 0,
+    "hint": "High is sleeping; who wins the CPU?",
+    "explanation": "Medium preempts low and extends high's wait.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "priority-inversion-q2",
+    "lessonId": "priority-inversion",
+    "difficulty": "foundation",
+    "prompt": "What does priority inheritance boost?",
+    "options": [
+      "Every process permanently",
+      "The lock holder's effective priority while a higher-priority waiter depends on it",
+      "Only the blocked waiter's priority"
+    ],
+    "answer": 1,
+    "hint": "The owner must finish to release the lock.",
+    "explanation": "The temporary boost allows the owner to make progress.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "priority-inversion-q3",
+    "lessonId": "priority-inversion",
+    "difficulty": "foundation",
+    "prompt": "Which distinction is correct?",
+    "options": [
+      "Aging and inheritance are always identical",
+      "Inheritance prevents all deadlock",
+      "Aging addresses scheduling starvation; inheritance addresses lock-related inversion"
+    ],
+    "answer": 2,
+    "hint": "Different sources of waiting.",
+    "explanation": "They solve different scheduling problems.",
+    "sourceType": "Original practice"
   }
 ]

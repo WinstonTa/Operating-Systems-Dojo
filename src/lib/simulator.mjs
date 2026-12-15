@@ -10,7 +10,10 @@ import { cpuModels, cpuActions, applyCpu } from './simulations/cpu.mjs'
 
 import { threadModels, threadActions, applyThreads } from './simulations/threads.mjs'
 
+import { classicModels, classicActions, applyClassic } from './simulations/classic.mjs'
+
 const domains = [
+  { models: classicModels, actions: classicActions, apply: applyClassic },
   { models: threadModels, actions: threadActions, apply: applyThreads },
   { models: cpuModels, actions: cpuActions, apply: applyCpu },
   { models: foundationModels, actions: foundationActions, apply: applyFoundation },

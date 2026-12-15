@@ -310,6 +310,16 @@
       ]
     },
     {
+      "id": "classic-ipc",
+      "title": "Classic synchronization problems",
+      "lessonIds": [
+        "bounded-buffer",
+        "dining-philosophers",
+        "readers-writers",
+        "priority-inversion"
+      ]
+    },
+    {
       "id": "memory",
       "title": "Memory virtualization",
       "lessonIds": [

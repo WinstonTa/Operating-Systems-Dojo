@@ -830,6 +830,160 @@
     ]
   },
   {
+    "id": "bounded-buffer",
+    "title": "Producer–consumer and bounded buffers",
+    "eyebrow": "Counting empty/full slots and protecting data",
+    "objective": "Trace capacity invariants, ordering of wait operations and buffer blocking.",
+    "concept": "A bounded buffer of N slots connects producers and consumers. Initialize empty=N, full=0, mutex=1. A producer waits for empty before taking the mutex, inserts an item, releases the mutex, then posts full. A consumer waits for full before taking the mutex, removes an item, releases the mutex, then posts empty. The mutex protects indices and contents. Waiting for a slot while holding the mutex can prevent the complementary operation from making progress. Condition-variable implementations instead wait in while loops on not-empty/not-full predicates under a common mutex, with wait releasing that mutex. The model treats each entire successful operation as an atomic transaction; displayed empty+full=N between transactions. Real in-flight reservations may temporarily make their sum smaller. UNIX pipes illustrate finite buffering and blocking, though actual capacity and EOF behavior are more complex.",
+    "example": "N=3. Three writes fill the queue. A fourth producer attempt waits; a consumer frees a slot, allowing a retry. Reading an empty buffer must wait until a producer supplies data.",
+    "prediction": "Why must the producer reserve an empty slot before locking the buffer?",
+    "answer": "If it locks a full buffer and then sleeps waiting for space, a consumer may be unable to acquire the same mutex and free a slot.",
+    "lab": "Produce until full; consume until empty; simulate the incorrect lock-before-wait order and reset to recover.",
+    "takeaways": [
+      "Empty counts capacity available; full counts ready items.",
+      "Do not hold the mutex while waiting for the other role to change capacity.",
+      "FIFO order and bounded occupancy are distinct from mutual exclusion."
+    ],
+    "challengeIds": [
+      "bounded-buffer-q1",
+      "bounded-buffer-q2",
+      "bounded-buffer-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-31",
+        "locators": [
+          "§31.4"
+        ]
+      },
+      {
+        "sourceId": "ostep-30",
+        "locators": [
+          "§30.2"
+        ]
+      },
+      {
+        "sourceId": "cecs326-processes",
+        "locators": [
+          "§V, p. 6; Q7, p. 8"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dining-philosophers",
+    "title": "Dining philosophers and circular wait",
+    "eyebrow": "Deadlock as a lock-order problem",
+    "objective": "Construct circular wait and compare two prevention strategies.",
+    "concept": "Five philosophers share five forks in a ring; each needs its two adjacent forks to eat. If every philosopher holds the left fork and waits for the right, all five wait for a fork owned by a neighbor, producing a cycle. One fix is to make one philosopher acquire the right fork first, breaking the uniform cycle. Another is to impose a global ascending ordering on fork identifiers, so a circular chain of strictly increasing identifiers cannot exist. An admission limit of four is another strategy for this five-person protocol. Deadlock differs from starvation: deadlock prevents a waiting set from progressing; starvation may occur even when others eat. Detailed deadlock graphs, detection and Banker’s algorithm remain a later unit; OSTEP 32 was not supplied.",
+    "example": "Number forks 0–4. Philosopher i needs i and (i+1) mod 5. If all acquire their first left fork, no second fork is free. In ascending order P4 needs fork 0 before 4, so not everyone can acquire a distinct first fork.",
+    "prediction": "Can an asymmetric acquisition order eliminate this all-left cycle without ensuring every philosopher eventually eats?",
+    "answer": "Yes. Breaking circular wait prevents that deadlock, but fairness/starvation is a separate requirement.",
+    "lab": "Select naive, asymmetric or ordered policy; let each philosopher attempt the first fork, then advance individual philosophers through second acquisition and release.",
+    "takeaways": [
+      "Circular wait is the central hazard in the naive ring.",
+      "Consistent ordering prevents cycles; one reversed philosopher breaks this specific ring.",
+      "Deadlock prevention is not a guarantee of fairness."
+    ],
+    "challengeIds": [
+      "dining-philosophers-q1",
+      "dining-philosophers-q2",
+      "dining-philosophers-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-31",
+        "locators": [
+          "§31.6"
+        ]
+      },
+      {
+        "sourceId": "cecs326-processes",
+        "locators": [
+          "§V, p. 6; Q8, p. 8"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "readers-writers",
+    "title": "Readers–writers synchronization",
+    "eyebrow": "Shared readers, exclusive writer and fairness",
+    "objective": "Trace exclusion and compare reader preference with writer preference.",
+    "concept": "Read-only operations can overlap when they do not modify the protected object. A writer needs exclusive access: no active reader and no other writer. The classic reader-preference algorithm lets the first reader acquire the shared resource lock and the last release it, with a mutex protecting reader count. New readers may continue joining while a writer waits; a sustained stream can starve writers. A writer-preference gate blocks new readers while a writer waits, allowing existing readers to drain; strict writer preference can instead delay readers. Fair policies must account for both. The lab tracks readers, a pending writer and a writer owner, not an implementation of a production rwlock.",
+    "example": "Two readers are active, then a writer requests entry. Reader preference admits another reader while the writer waits. Writer preference stops new arrivals, so the existing readers can leave and allow the writer in.",
+    "prediction": "Can two readers and a writer safely enter the protected region simultaneously under a standard readers–writers lock?",
+    "answer": "No. Readers can coexist; writers require exclusive access.",
+    "lab": "Admit readers, request writer, try a new reader, drain readers and release writer; repeat under writer preference.",
+    "takeaways": [
+      "Reader count must itself be synchronized.",
+      "A writer needs exclusion from both readers and writers.",
+      "Fairness depends on admission policy."
+    ],
+    "challengeIds": [
+      "readers-writers-q1",
+      "readers-writers-q2",
+      "readers-writers-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-31",
+        "locators": [
+          "§31.5"
+        ]
+      },
+      {
+        "sourceId": "cecs326-processes",
+        "locators": [
+          "§V, p. 6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "priority-inversion",
+    "title": "Priority inversion and inheritance",
+    "eyebrow": "Mars Pathfinder course case",
+    "objective": "Explain why a high-priority blocked task may wait behind lower-priority activity.",
+    "concept": "Priority inversion occurs when high-priority H needs a lock held by low-priority L. H blocks, while medium-priority M, unrelated to the lock, can preempt L and delay release. Priority inheritance temporarily raises L's effective priority to H's while H waits, letting L complete the protected work and release; L returns to its base priority afterward. The handout describes this as the Mars Pathfinder problem and fix. The primary Jones article is listed but not supplied, so the scenario is an original illustration, not a reconstruction of spacecraft timing. Inheritance addresses lock-induced inversion; aging raises waiting runnable tasks over time to combat scheduler starvation. Neither alone prevents arbitrary deadlocks.",
+    "example": "L holds a mutex and needs two CPU ticks to finish. H requests it and sleeps. M stays runnable. Without inheritance M wins each tick. With inheritance L runs at H's priority, releases, and H can proceed.",
+    "prediction": "Why isn't simply increasing H's priority enough?",
+    "answer": "H is blocked on a lock, not competing as a runnable task; L must run to release the dependency.",
+    "lab": "Have H request L's lock, run ticks with inheritance disabled, enable inheritance and watch L finish; then dispatch H.",
+    "takeaways": [
+      "H's dependency on L creates inversion.",
+      "Inheritance temporarily boosts the owner, not the blocked waiter.",
+      "Priority inheritance and aging are distinct."
+    ],
+    "challengeIds": [
+      "priority-inversion-q1",
+      "priority-inversion-q2",
+      "priority-inversion-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-processes",
+        "locators": [
+          "§IV, p. 5; Q6, p. 8"
+        ]
+      },
+      {
+        "sourceId": "ostep-28",
+        "locators": [
+          "§28.4; §28.14"
+        ]
+      }
+    ]
+  },
+  {
     "id": "address-spaces",
     "title": "Address spaces",
     "eyebrow": "Virtual addresses, isolation and transparency",
