@@ -1,0 +1,378 @@
+[
+  {
+    "id": "unix-cli",
+    "title": "UNIX / Linux commands",
+    "source": "FOSSwire — Unix/Linux Command Reference, p. 1",
+    "intro": "A practical pocket guide for navigating the shell, inspecting a system and understanding common command patterns. These original examples use a hypothetical practice directory.",
+    "sections": [
+      {
+        "title": "Navigate and inspect",
+        "commands": [
+          {
+            "command": "pwd",
+            "meaning": "Show the current working directory."
+          },
+          {
+            "command": "ls -al",
+            "meaning": "List entries, including dotfiles, with details."
+          },
+          {
+            "command": "cd ~/practice",
+            "meaning": "Move to the practice directory."
+          },
+          {
+            "command": "man ls",
+            "meaning": "Read the command's installed manual."
+          }
+        ]
+      },
+      {
+        "title": "File operations and streams",
+        "commands": [
+          {
+            "command": "mkdir notes; touch notes/day1.txt",
+            "meaning": "Create a directory and empty file."
+          },
+          {
+            "command": "cp notes/day1.txt notes/copy.txt",
+            "meaning": "Copy a file; verify the destination first."
+          },
+          {
+            "command": "mv notes/copy.txt notes/review.txt",
+            "meaning": "Rename a file."
+          },
+          {
+            "command": "ln -s notes/day1.txt shortcut",
+            "meaning": "Make a symbolic link to a pathname."
+          },
+          {
+            "command": "head -n 5 notes/day1.txt",
+            "meaning": "Read the first five lines."
+          },
+          {
+            "command": "tail -f practice.log",
+            "meaning": "Follow a growing file; Ctrl+C stops the viewer."
+          },
+          {
+            "command": "rm -i notes/review.txt",
+            "meaning": "Request confirmation before removing a file; recursive or forced removal is risky."
+          }
+        ]
+      },
+      {
+        "title": "Processes and shell jobs",
+        "commands": [
+          {
+            "command": "ps",
+            "meaning": "Inspect processes associated with the current terminal."
+          },
+          {
+            "command": "top",
+            "meaning": "View live process/resource activity."
+          },
+          {
+            "command": "sleep 30 &",
+            "meaning": "Launch a small background task in a practice shell."
+          },
+          {
+            "command": "jobs; fg %1",
+            "meaning": "Inspect shell jobs and foreground job 1, if it exists."
+          },
+          {
+            "command": "kill PID",
+            "meaning": "Request termination of a process you own; replace PID only after inspecting it."
+          }
+        ]
+      },
+      {
+        "title": "Permissions",
+        "commands": [
+          {
+            "command": "chmod 640 notes/day1.txt",
+            "meaning": "Owner read/write, group read, others no access: 6 = 4+2, 4 = read."
+          },
+          {
+            "command": "chmod 755 script.sh",
+            "meaning": "Owner read/write/execute, group and others read/execute. Avoid broad write access."
+          }
+        ]
+      },
+      {
+        "title": "Find, filter and inspect system",
+        "commands": [
+          {
+            "command": "grep -n 'error' practice.log",
+            "meaning": "Search matching text with line numbers."
+          },
+          {
+            "command": "grep -r 'review' notes",
+            "meaning": "Search recursively through the directory."
+          },
+          {
+            "command": "ps | grep sleep",
+            "meaning": "Pass process listing output into a filter."
+          },
+          {
+            "command": "uname -a; uptime; whoami",
+            "meaning": "Inspect kernel, uptime and current account."
+          },
+          {
+            "command": "df -h; du -sh notes; free -h",
+            "meaning": "Compare filesystem capacity, directory usage and memory usage."
+          },
+          {
+            "command": "command -v gcc",
+            "meaning": "Determine how the shell resolves gcc."
+          }
+        ]
+      },
+      {
+        "title": "Archives, network and packages",
+        "commands": [
+          {
+            "command": "tar -czf notes.tar.gz notes",
+            "meaning": "Create a gzip-compressed archive."
+          },
+          {
+            "command": "tar -tzf notes.tar.gz",
+            "meaning": "Inspect contents before extracting."
+          },
+          {
+            "command": "ssh user@example.org",
+            "meaning": "Connect only to a host you are authorized to access; example domain is illustrative."
+          },
+          {
+            "command": "dig example.org; ping -c 2 example.org",
+            "meaning": "Inspect DNS and test reachability (subject to network policy)."
+          },
+          {
+            "command": "wget --help; dpkg --help; rpm --help",
+            "meaning": "Inspect download/package tools without making changes."
+          },
+          {
+            "command": "./configure; make",
+            "meaning": "Conventional source-build stages; only build trusted software. Installation changes the system."
+          }
+        ]
+      },
+      {
+        "title": "Keyboard shortcuts",
+        "commands": [
+          {
+            "command": "Ctrl+C / Ctrl+Z",
+            "meaning": "Interrupt a foreground command or suspend it; use jobs, fg or bg to manage jobs."
+          },
+          {
+            "command": "Ctrl+D / Ctrl+R",
+            "meaning": "Send EOF in an empty shell input / search command history."
+          },
+          {
+            "command": "Ctrl+W / Ctrl+U",
+            "meaning": "Delete a word / erase the current input line in common shell editing modes."
+          },
+          {
+            "command": "!!",
+            "meaning": "History expansion can repeat the previous command; inspect it before using."
+          }
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "What does chmod 640 permit?",
+        "answer": "Owner read/write, group read, others no access."
+      },
+      {
+        "question": "What is the difference between df and du?",
+        "answer": "df reports filesystem capacity/usage; du estimates space used by files or directories."
+      },
+      {
+        "question": "Why inspect a tar archive before extraction?",
+        "answer": "To see its paths and avoid unintended overwrites or unsafe content."
+      }
+    ]
+  },
+  {
+    "id": "ubuntu-cli",
+    "title": "Ubuntu Server CLI pro tips",
+    "source": "Canonical — Ubuntu Server CLI pro tips, April 2020, pp. 1–2",
+    "intro": "Server-oriented reference material from 2020, not a current Ubuntu release or support schedule. Prefer installed manuals and current official documentation for commands, package availability and administration. Commands are examples, not instructions to change a production server.",
+    "sections": [
+      {
+        "title": "Networking and security",
+        "commands": [
+          {
+            "command": "hostname -I; ip addr",
+            "meaning": "Inspect host and interface addresses."
+          },
+          {
+            "command": "networkctl status",
+            "meaning": "Inspect networkd state where available."
+          },
+          {
+            "command": "sudo ufw status",
+            "meaning": "Inspect firewall status on an authorized host; changing rules may disrupt access."
+          },
+          {
+            "command": "ssh user@example.org",
+            "meaning": "Remote login to a permitted machine."
+          },
+          {
+            "command": "w; chage -l USER",
+            "meaning": "Review active logins and password-aging information where permitted."
+          },
+          {
+            "command": "ss -tulpn",
+            "meaning": "Inspect listening sockets; privileges may affect process details."
+          },
+          {
+            "command": "fail2ban-client status",
+            "meaning": "Inspect Fail2ban status where installed and authorized."
+          },
+          {
+            "command": "pro status",
+            "meaning": "Check available Ubuntu Pro support status on a current compatible installation; the sheet's ubuntu-support-status is historical."
+          }
+        ]
+      },
+      {
+        "title": "Packages and files",
+        "commands": [
+          {
+            "command": "apt search nginx; apt list --upgradable",
+            "meaning": "Search packages and view pending upgrades without installing them."
+          },
+          {
+            "command": "snap find hello",
+            "meaning": "Search the snap catalog if snap is available."
+          },
+          {
+            "command": "apt-file search bin/example",
+            "meaning": "Find a package providing a path, if apt-file and its index are installed."
+          },
+          {
+            "command": "echo 'sample' > note.txt; echo 'more' >> note.txt",
+            "meaning": "Overwrite versus append; use a disposable file."
+          },
+          {
+            "command": "mkdir -p work/logs",
+            "meaning": "Create missing parent directories."
+          },
+          {
+            "command": "find work -mmin -5 -type f",
+            "meaning": "Find regular files modified recently."
+          },
+          {
+            "command": "grep -ri 'error' work",
+            "meaning": "Recursively search text, ignoring case."
+          },
+          {
+            "command": "cut -d ',' -f 2 sample.csv",
+            "meaning": "Extract a simple comma-delimited field (not a general CSV parser)."
+          },
+          {
+            "command": "less practice.log; tail -n 5 practice.log",
+            "meaning": "Inspect a log without modifying it."
+          }
+        ]
+      },
+      {
+        "title": "System status, services and logs",
+        "commands": [
+          {
+            "command": "uname -r; df -h; cat /proc/meminfo",
+            "meaning": "Inspect kernel release, filesystem use and memory information."
+          },
+          {
+            "command": "timedatectl status",
+            "meaning": "View clock and time-zone state."
+          },
+          {
+            "command": "systemctl --state=running --type=service",
+            "meaning": "Inspect running services on a systemd host."
+          },
+          {
+            "command": "systemctl status SERVICE",
+            "meaning": "Read status of a known service; replace SERVICE with its name."
+          },
+          {
+            "command": "journalctl -u SERVICE --since today",
+            "meaning": "Inspect authorized service logs."
+          },
+          {
+            "command": "last; top",
+            "meaning": "Inspect login history and processes; htop is optional."
+          },
+          {
+            "command": "jobs; fg %1",
+            "meaning": "Manage jobs started in the current shell."
+          }
+        ]
+      },
+      {
+        "title": "Archives and remote transfer",
+        "commands": [
+          {
+            "command": "zip -r practice.zip work",
+            "meaning": "Create an archive if zip is installed."
+          },
+          {
+            "command": "unzip -l practice.zip",
+            "meaning": "List archive contents before extraction."
+          },
+          {
+            "command": "tar -czf practice.tar.gz work",
+            "meaning": "Compress a practice directory."
+          },
+          {
+            "command": "scp note.txt user@example.org:~/note.txt",
+            "meaning": "Transfer a file only to an authorized destination; verify path and identity first."
+          }
+        ]
+      },
+      {
+        "title": "Containers, VMs and cloud administration",
+        "commands": [
+          {
+            "command": "multipass list; multipass find",
+            "meaning": "Inspect existing virtual machines and available images if installed."
+          },
+          {
+            "command": "lxc list",
+            "meaning": "Inspect LXD instances on an authorized host; deployment and image syntax vary."
+          },
+          {
+            "command": "microk8s kubectl get nodes",
+            "meaning": "Read Kubernetes node status on an authorized configured cluster."
+          },
+          {
+            "command": "microk8s kubectl get services",
+            "meaning": "Inspect services without changing them."
+          },
+          {
+            "command": "OpenStack / MicroStack",
+            "meaning": "The handout's 2020 install sequence and default credentials are historical; consult current vendor documentation instead of using them."
+          },
+          {
+            "command": "Livepatch and Ubuntu release cadence",
+            "meaning": "The handout's graph is a 2020 snapshot. Consult current support documentation before relying on dates, token rules or installation instructions."
+          }
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "question": "How do you inspect a service without restarting it?",
+        "answer": "Use systemctl status SERVICE; use journalctl for logs."
+      },
+      {
+        "question": "What does >> do compared with >?",
+        "answer": "Append rather than truncate/overwrite a file."
+      },
+      {
+        "question": "Why not execute all commands from a 2020 server cheat sheet verbatim?",
+        "answer": "Release support, package names, command syntax and defaults may have changed; privileged commands can disrupt services or access."
+      }
+    ]
+  }
+]

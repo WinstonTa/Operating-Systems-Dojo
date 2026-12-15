@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronRight, CircleHelp, Code2, Cpu, ExternalLink, GraduationCap, Layers3, Lightbulb, ListChecks, Menu, Play, RotateCcw, Terminal, Trophy, X, XCircle } from 'lucide-react'
 import lessons from './data/lessons.json'
 import { ExamRoadmap } from './ExamRoadmap'
+import { CliSupplements } from './CliSupplements'
 import curriculum from './data/curriculum.json'
 import challenges from './data/challenges.json'
 import { createScenario, transition, availableActions, type Scenario } from './lib/simulator.mjs'
@@ -27,7 +28,7 @@ function App() {
   const [prediction,setPrediction]=useState(false)
   const [mobile,setMobile]=useState(false)
   const [query,setQuery]=useState('')
-  const [view,setView]=useState<'course'|'exams'>('course')
+  const [view,setView]=useState<'course'|'exams'|'supplements'>('course')
   const selected=lessons.find(x=>x.id===lessonId)??lessons[0]
   const lessonIndex=lessons.findIndex(x=>x.id===selected.id)
   const currentChallenges=useMemo(()=>challenges.filter(x=>x.lessonId===selected.id),[selected.id])
@@ -60,12 +61,12 @@ function App() {
         return <button key={lesson.id} className={'chapter '+(view==='course'&&lesson.id===selected.id?'selected':'')} onClick={()=>switchLesson(lesson.id)} aria-current={view==='course'&&lesson.id===selected.id?'page':undefined}>
           <span className="chapter-number">{sourceFor(lesson.references[0].sourceId).chapter||"•"}</span><span className="chapter-text"><strong>{lesson.title}</strong><small>{collectionFor(sourceFor(lesson.references[0].sourceId).collection).shortTitle} · {count}/{c.length} checks</small></span><ChevronRight size={16}/></button>
       })}</section>})}{filtered.length===0&&<p className="muted nav-empty">No matching chapters.</p>}</nav>
-      <div className="sidebar-label">REVIEW TOOLS</div><button className={'resource-nav '+(view==='exams'?'selected':'')} aria-current={view==='exams'?'page':undefined} onClick={()=>{setView('exams');setMobile(false)}}><ListChecks size={18}/> Exam review roadmap</button><div className="sidebar-foot"><span className="status-dot"/> Local-first • No account required<br/><span className="foot-note">Visual models ≠ real kernel execution</span></div>
+      <div className="sidebar-label">REVIEW TOOLS</div><button className={'resource-nav '+(view==='exams'?'selected':'')} aria-current={view==='exams'?'page':undefined} onClick={()=>{setView('exams');setMobile(false)}}><ListChecks size={18}/> Exam review roadmap</button><div className="sidebar-label">OPTIONAL · SUPPLEMENTS</div><button className={'resource-nav '+(view==='supplements'?'selected':'')} aria-current={view==='supplements'?'page':undefined} onClick={()=>{setView('supplements');setMobile(false)}}><Terminal size={18}/> Command-line supplements</button><div className="sidebar-foot"><span className="status-dot"/> Local-first • No account required<br/><span className="foot-note">Visual models ≠ real kernel execution</span></div>
     </aside>
     {mobile&&<button className="scrim" onClick={()=>setMobile(false)} aria-label="Close navigation overlay"/>}
     <main className="main">
-      <header className="topbar"><button className="icon-btn menu-btn" onClick={()=>setMobile(true)} aria-label="Open navigation"><Menu/></button><span className="crumb">COURSE <ChevronRight size={14}/> {view==='exams'?'EXAM REVIEW':chapterLabel(selected)}</span><span className="topright"><span className="status-dot"/> Interactive systems lab</span></header>
-      {view==='exams'?<ExamRoadmap onLesson={switchLesson}/>:<div className="content">
+      <header className="topbar"><button className="icon-btn menu-btn" onClick={()=>setMobile(true)} aria-label="Open navigation"><Menu/></button><span className="crumb">COURSE <ChevronRight size={14}/> {view==='exams'?'EXAM REVIEW':view==='supplements'?'OPTIONAL SUPPLEMENTS':chapterLabel(selected)}</span><span className="topright"><span className="status-dot"/> Interactive systems lab</span></header>
+      {view==='exams'?<ExamRoadmap onLesson={switchLesson}/>:view==='supplements'?<CliSupplements/>:<div className="content">
         <div className="hero-heading"><div className="eyebrow">MODULE {String(lessonIndex+1).padStart(2,'0')} / {String(lessons.length).padStart(2,'0')} <span className="slash">/</span> {curriculum.groups.find(g=>g.lessonIds.includes(selected.id))?.title.toUpperCase()}</div><h1>{selected.title}<span className="accent-dot">.</span></h1><p>{selected.eyebrow}</p><div className="objective"><GraduationCap size={18}/><span><b>Learning goal:</b> {selected.objective}</span></div></div>
         <div className="tabs" role="tablist" aria-label="Learning modes">{([['learn','Learn',BookOpen],['lab','Interact',Cpu],['practice','Practice',ListChecks],['reference','Code & sources',Code2]] as const).map(([id,title,Icon])=><button role="tab" aria-selected={section===id} key={id} className={section===id?'tab active':'tab'} onClick={()=>switchSection(id)}><Icon size={17}/>{title}</button>)}</div>
 
