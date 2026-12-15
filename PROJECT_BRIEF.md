@@ -4,7 +4,7 @@
 A course-wide operating systems learning lab combining conceptual models and Linux programming, using the existing 19 lessons as a stable foundation.
 
 ## Scope
-The approved baseline is the 12 OSTEP and 7 TLPI supplied chapters in [CONTENT_MAP.md](CONTENT_MAP.md), with 38 original practice checks, 19 simulations and seven original C examples. Refactoring does not add unprovided chapters. New lecture material will be inventoried privately and mapped before ingestion. Exclusions: redistribution of instructor/textbook exports, arbitrary native code execution in the browser, account storage and backend integrations.
+The approved baseline is the 12 OSTEP and 7 TLPI supplied chapters in [CONTENT_MAP.md](CONTENT_MAP.md), with 38 original practice checks, 19 simulations and seven original C examples. Batch 1 adds 9 foundational lessons and 27 original checks using the supplied OSTEP intro, UNIX paper and lecture handout (28 core lessons, 65 checks total). Three exam sheets establish scope and reading links, not proof of completed coverage. Two CLI guides are optional separate resources, outside graded progress. Unprovided full readings and lecture-specific answers remain pending. New lecture material will continue to be inventoried privately and mapped before ingestion. Exclusions: redistribution of instructor/textbook exports, arbitrary native code execution in the browser, account storage and backend integrations.
 
 ## User decisions
 - Public static React/TypeScript/Vite app, Vercel-ready; deployment by the human operator.

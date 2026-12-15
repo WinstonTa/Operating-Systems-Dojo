@@ -2,13 +2,18 @@
 
 An interactive, local-first operating systems learning lab. Learn through **Understand → See → Predict → Try → Explain → Practice → Revisit**.
 
-## Curriculum (V2 foundation)
+## Curriculum (V2 · batch 1)
 
-- 19 lessons in four topic groups: memory virtualization (9), processes and execution (3), files and file systems (3), and IPC (4).
-- 38 original practice checks; 7 original Linux C examples.
+- 28 lessons in five topic groups: introduction to operating systems (9), memory virtualization (9), processes and execution (3), files and file systems (3), and IPC (4).
+- 65 original graded practice checks; 7 original Linux C examples.
 - Deterministic browser simulations are illustrative, not actual kernel calls. C programs run separately on Linux.
 - Search, topic navigation, multi-source references and browser-local progress. No accounts or backend.
-- Original explanations informed by OSTEP and TLPI. See [CONTENT_MAP.md](CONTENT_MAP.md) and [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
+- Original explanations informed by OSTEP, TLPI, the CECS 326 Fall 2026 introduction handout, and Ritchie & Thompson's 1974 UNIX paper. The exam sheets say there is no required textbook this term. See [CONTENT_MAP.md](CONTENT_MAP.md) and [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
+
+### Course review tools
+
+- Exam review roadmap: maps all three CECS 326 exam sheets to current lessons and explicitly marked pending topics. Includes assigned public reading links transcribed from the sheets; linked readings are not automatically ingested.
+- Optional command-line supplements: searchable UNIX/Linux and Ubuntu Server guides with ungraded self-checks. Separate from core navigation, exam review and progress. Ubuntu's April 2020 sheet is historical; commands are illustrative and not executed by the app.
 
 ## Local development
 
@@ -46,9 +51,11 @@ Linux CI uses the version-matched official Playwright image with browser OS depe
 | `src/data/curriculum.json` | Source collections, unique source IDs, and ordered topic groups |
 | `src/data/lessons.json` | Stable lesson IDs, original content, source/locator lists, question IDs and optional C example |
 | `src/data/challenges.json` | Stable original question IDs and feedback |
+| `src/data/exam-roadmap.json` | Exam scope, assigned links, coverage and planned topics |
+| `src/data/cli-supplements.json` | Optional guides and ungraded self-checks |
 | `src/lib/curriculum.mjs` | Pure structural and cross-reference validation |
 | `src/lib/simulator.mjs` | Common state/transition facade and domain registry |
-| `src/lib/simulations/` | Memory, filesystem, process and IPC domain implementations |
+| `src/lib/simulations/` | Foundations, memory, filesystem, process and IPC domain implementations |
 | `src/App.tsx` | Learning interface and browser progress |
 | `tests/`, `scripts/` | Validation, unit and browser checks |
 

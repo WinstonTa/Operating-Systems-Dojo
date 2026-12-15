@@ -1,6 +1,6 @@
 # Operating Systems Dojo — content coverage
 
-All nineteen supplied textbook chapters are included. The authoritative public source and lesson relationships are in [curriculum.json](src/data/curriculum.json) and [lessons.json](src/data/lessons.json). Original class materials are maintained privately. Content is original paraphrasing, **not** a republication of the Markdown sources. Some source figures were available only as extracted text and are not reproduced.
+All nineteen baseline textbook chapters remain included. Batch 1 adds nine introductory lessons using the supplied OSTEP chapter 2, CECS 326 introduction handout and UNIX paper. The authoritative public source and lesson relationships are in [curriculum.json](src/data/curriculum.json) and [lessons.json](src/data/lessons.json). Original class materials are maintained privately. Content is original paraphrasing, **not** a republication of the Markdown sources. Some source figures were available only as extracted text and are not reproduced.
 
 | Source ID | Original export filename (internal inventory) | Lesson | Interactive mechanism |
 |---|---|---|---|
@@ -29,3 +29,24 @@ The original seven Linux-process and IPC chapters include corresponding runnable
 All source headings listed in lesson `references[].locators` were inventoried against the Markdown source. There is no claim of verified source figures. Browser models intentionally simplify real operating-system implementations and clearly disclose this.
 
 The OSTEP chapters belong to Remzi H. and Andrea C. Arpaci-Dusseau's [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/) (v1.10); TLPI chapters belong to Michael Kerrisk's [The Linux Programming Interface](https://man7.org/tlpi/) (2010). TLPI links point to the book's public site, not a full chapter copy. New sources may reuse chapter numbers and lessons may cite multiple sources.
+
+## Batch 1 — Introduction to Operating Systems
+
+| Lesson ID | Source locators | Interactive model |
+|---|---|---|
+| os-roles | OSTEP 2.1, 2.5; course handout §I | CPU time slices and privilege check |
+| os-history | OSTEP 2.6; course handout §II; UNIX §§1–2, 8.1 | CPU/I/O overlap under batch vs multiprogramming |
+| hardware-hierarchy | course handout §III; OSTEP 2.2, 2.4; UNIX §4.1 | cache reuse and polling vs interrupts |
+| os-abstractions | course handout §IV; OSTEP 2.2, 2.4; UNIX §§3.2–3.4, 5–5.2 | saved context and modeled pipe |
+| syscall-boundary | course handout §V and Q8–9; OSTEP 2.4, 2.6; UNIX §§3.6, 5.1–5.5 | illustrative eleven-stage read trace and bad descriptor |
+| os-structure | course handout §VI and Q10 | compare service privilege placement and fault scope |
+| intro-concurrency | OSTEP 2.3 | lost update interleaving vs serialized updates |
+| intro-persistence | OSTEP 2.4–2.5; UNIX §§3.6, 4 | buffered write, flush and crash |
+| unix-design | UNIX §§1–9; course handout §§II, IV; OSTEP 2.6 | hard-link identity and pipeline filter |
+
+These lessons use original explanations, questions and models. The course handout has blanks, not the instructor's exact answers. The five-generation chronology and exact eleven-step read sequence are not fully specified in the supplied material; the latter is an illustrative trace. The debate and other linked papers are listed in the roadmap, not represented as read or fully taught. The UNIX paper's historical conventions are distinguished from modern POSIX.
+
+## Review and supplementary material
+
+- Exam 1: introduction, processes and threads. Exam 2: memory management and deadlock. Exam 3: I/O and filesystem abstraction/naming. The roadmap includes existing related lessons and planned gaps; OSTEP 41 is optional per Exam 3. Public reading links were transcribed from the supplied sheets, not independently checked for availability.
+- FOSSwire UNIX/Linux quick reference (p. 1) and Canonical Ubuntu Server CLI pro tips (April 2020, pp. 1–2) are optional, searchable guides with original examples, supplemental self-checks, and explicitly labeled historical caveats. They are not registered as graded core lessons. No raw source PDFs are committed to the public repo.
