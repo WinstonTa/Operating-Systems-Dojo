@@ -1,0 +1,58 @@
+// Run after building and starting Vite preview; uses pinned Playwright in CI.
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { chromium } from 'playwright'
+const read = name => JSON.parse(readFileSync(new URL('../src/data/'+name+'.json', import.meta.url)))
+const lessons = read('lessons'), challenges = read('challenges'), curriculum = read('curriculum')
+const url = process.env.DOJO_URL || 'http://localhost:4173/'
+const browser = await chromium.launch({headless:true})
+try {
+  const page = await browser.newPage({viewport:{width:1280,height:900}})
+  const errors = []
+  page.on('pageerror', e => errors.push(e.message))
+  await page.goto(url)
+  await page.locator('h1').waitFor()
+  assert.equal(await page.locator('.chapter').count(), lessons.length)
+  assert.equal(await page.locator('.chapter-group').count(), curriculum.groups.length)
+  for (const lesson of lessons) {
+    await page.locator('.chapter').filter({has:page.getByText(lesson.title,{exact:true})}).click()
+    assert.equal(await page.locator('h1').innerText(), lesson.title+'.')
+    await page.getByRole('tab',{name:'Interact'}).click()
+    await page.locator('.actions button').first().click()
+    assert.match(await page.locator('.machine-head').innerText(), /STEP 01/)
+    await page.getByRole('button',{name:'Reset',exact:true}).click()
+    assert.match(await page.locator('.machine-head').innerText(), /STEP 00/)
+    await page.getByRole('tab',{name:'Code & sources'}).click()
+    assert.equal(await page.locator('.source-entry').count(),lesson.references.length)
+    assert.equal(await page.getByRole('link',{name:'View C example'}).count(),lesson.sample?1:0)
+    await page.getByRole('tab',{name:'Practice'}).click()
+    assert.equal(await page.locator('.question').count(),lesson.challengeIds.length)
+  }
+  const first=lessons[0], challenge=challenges.find(c=>c.id===first.challengeIds[0])
+  await page.locator('.chapter').first().click()
+  await page.getByRole('tab',{name:'Practice'}).click()
+  const question=page.locator('.question').filter({has:page.getByText(challenge.prompt,{exact:true})})
+  await question.getByRole('radio').nth((challenge.answer+1)%challenge.options.length).check()
+  await question.getByRole('button',{name:'Check answer'}).click()
+  await question.locator('.feedback.incorrect').waitFor()
+  await question.getByRole('radio').nth(challenge.answer).check()
+  await question.getByRole('button',{name:'Check answer'}).click()
+  await question.locator('.feedback.correct').waitFor()
+  await page.reload()
+  await page.getByRole('tab',{name:'Practice'}).click()
+  await question.locator('.passed').waitFor()
+  const search=page.getByRole('textbox',{name:'Search chapters'})
+  await search.fill('zz-no-matching-topic')
+  await page.getByText('No matching chapters.').waitFor()
+  await search.fill('')
+  assert.equal(await page.locator('.chapter').count(),lessons.length)
+  await page.setViewportSize({width:390,height:844})
+  await page.getByRole('button',{name:'Open navigation'}).click()
+  await page.locator('.sidebar.open').waitFor()
+  await page.locator('.chapter').last().click()
+  assert.equal(await page.locator('.sidebar.open').count(),0)
+  assert.equal(await page.locator('h1').innerText(),lessons.at(-1).title+'.')
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'mobile page overflows')
+  assert.deepEqual(errors,[])
+  console.log('Browser smoke passed:',lessons.length,'lessons, practice persistence, search, mobile navigation')
+} finally { await browser.close() }

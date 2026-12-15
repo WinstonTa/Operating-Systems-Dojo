@@ -33,6 +33,20 @@ jobs:
           asset=$(grep -oE 'src="/assets/[^"]+\.js"' /tmp/dojo-index.html | head -1 | cut -d'"' -f2)
           test -n "$asset"
           curl --fail --silent "http://localhost:4173$asset" -o /dev/null
+      - name: Install pinned browser test tool
+        run: |
+          npm install --no-save --package-lock=false playwright@1.55.0
+          npx playwright install --with-deps chromium
+      - name: Browser smoke tests
+        run: |
+          npm run preview -- --port 4173 --strictPort > /tmp/dojo-browser.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://localhost:4173/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/browser-smoke.mjs
   linux-examples:
     runs-on: ubuntu-latest
     steps:
