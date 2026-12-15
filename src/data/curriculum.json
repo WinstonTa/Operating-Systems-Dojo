@@ -32,6 +32,22 @@
       "authors": "Dennis M. Ritchie and Ken Thompson",
       "edition": "Communications of the ACM, July 1974",
       "url": "https://doi.org/10.1145/361011.361061"
+    },
+    {
+      "id": "postgres-docs",
+      "title": "PostgreSQL documentation",
+      "shortTitle": "PostgreSQL",
+      "authors": "PostgreSQL Global Development Group",
+      "edition": "19, checked December 2026",
+      "url": "https://www.postgresql.org/docs/19/"
+    },
+    {
+      "id": "kernel-docs",
+      "title": "Linux kernel documentation",
+      "shortTitle": "Linux",
+      "authors": "Linux kernel contributors",
+      "edition": "Online documentation, checked December 2026",
+      "url": "https://docs.kernel.org/"
     }
   ],
   "sources": [
@@ -282,6 +298,20 @@
       "chapter": "32",
       "title": "Common Concurrency Problems (v1.20)",
       "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf"
+    },
+    {
+      "id": "postgres-locks",
+      "collection": "postgres-docs",
+      "chapter": "19.12",
+      "title": "Lock Management",
+      "url": "https://www.postgresql.org/docs/current/runtime-config-locks.html"
+    },
+    {
+      "id": "kernel-lockdep",
+      "collection": "kernel-docs",
+      "chapter": "Lockdep",
+      "title": "Runtime locking correctness validator",
+      "url": "https://docs.kernel.org/locking/lockdep-design.html"
     }
   ],
   "groups": [
@@ -342,7 +372,11 @@
         "deadlock-graphs",
         "deadlock-recovery",
         "bankers-algorithm",
-        "deadlock-prevention"
+        "deadlock-prevention",
+        "liveness-failures",
+        "concurrency-bug-patterns",
+        "postgres-deadlock",
+        "linux-lockdep"
       ]
     },
     {

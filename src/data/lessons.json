@@ -1170,6 +1170,148 @@
     ]
   },
   {
+    "id": "liveness-failures",
+    "title": "Livelock, starvation and communication waits",
+    "eyebrow": "Active retries versus blocked cycles",
+    "objective": "Diagnose failure modes by checking activity, completion and fairness.",
+    "concept": "Deadlock is a blocked dependency set that cannot resolve itself. Livelock involves activity without useful completion: two tasks repeatedly release and retry in sympathy. Randomized or asymmetric backoff can break symmetry, but a single finite trace does not prove indefinite behavior. Starvation means a particular task is indefinitely denied service while other work continues; examples include reader-preference admission and a resource hog. The handout describes an inotify watch budget example as starvation rather than a circular wait. It also discusses communication recovery via acknowledgements and timeouts; retries must handle duplicates and cannot guarantee progress under permanent failure. The handout's database lock-discipline blank is not an official solution: standard two-phase locking has a growing and shrinking phase and can deadlock; conservative all-at-once acquisition is a distinct variant.",
+    "example": "In the toy retry protocol both tasks take a different lock, discover conflict, release and restart. Staggering retries lets one complete. Under unfair service, only H completes work until fair service admits L.",
+    "prediction": "If CPU activity is high but completed work remains zero, is that necessarily deadlock?",
+    "answer": "No. Repeated active retries may be livelock; inspect the dependency and progress pattern.",
+    "lab": "Select deadlock, livelock or starvation. Advance rounds and then apply an appropriate recovery or fairness action.",
+    "takeaways": [
+      "Deadlock: a blocked set; livelock: repeated activity without progress.",
+      "Starvation can coexist with system-wide progress.",
+      "Backoff and fair admission solve different liveness problems."
+    ],
+    "challengeIds": [
+      "liveness-failures-q1",
+      "liveness-failures-q2",
+      "liveness-failures-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-deadlock",
+        "locators": [
+          "§VI, p. 7; Q10"
+        ]
+      },
+      {
+        "sourceId": "ostep-32",
+        "locators": [
+          "§32.3, No Preemption, pp. 9–10"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "concurrency-bug-patterns",
+    "title": "Atomicity and ordering violations",
+    "eyebrow": "Non-deadlock concurrency bugs",
+    "objective": "Distinguish check-then-use races from missing initialization dependencies.",
+    "concept": "OSTEP 32 distinguishes atomicity violations, where a sequence intended to behave as one operation can interleave, from order violations, where required sequencing is not enforced. Its reported study sample contained 74 non-deadlock bugs and 31 deadlocks; those numbers describe that study, not all software. A check of a shared reference followed by its use can become stale if another thread clears it between operations. Use a common lock over the check and use, and protect the modifying side too. An order violation occurs when a consumer uses an object before initialization. A condition variable with a protected ready predicate or an appropriate semaphore can enforce that dependency. The model shows conceptual interleavings, not real C undefined behavior.",
+    "example": "Reader checks that an entry exists, writer clears it, reader uses a stale assumption. In the protected version, writer waits until the reader finishes. In an initialization scenario, a gated consumer waits until the producer publishes the object.",
+    "prediction": "Does a mutex on the reader alone protect the check/use sequence from an unprotected writer?",
+    "answer": "No. All conflicting accesses must follow the same synchronization discipline.",
+    "lab": "Select check/use or initialization, toggle protection by selecting the repaired model, and try out-of-order actions.",
+    "takeaways": [
+      "Atomicity and ordering are different correctness properties.",
+      "Both conflicting sides must honor the same mutex.",
+      "A readiness predicate records the required event."
+    ],
+    "challengeIds": [
+      "concurrency-bug-patterns-q1",
+      "concurrency-bug-patterns-q2",
+      "concurrency-bug-patterns-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "ostep-32",
+        "locators": [
+          "§§32.1–32.2, Figs. 32.1–32.5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "postgres-deadlock",
+    "title": "PostgreSQL: detecting lock deadlocks",
+    "eyebrow": "Detector delay, victim cleanup and capacity",
+    "objective": "Distinguish lock waits, deadlock checks and transaction recovery.",
+    "concept": "PostgreSQL 19's lock-management documentation defines deadlock_timeout as the delay before investigating a lock wait for deadlock. Its default is one second; more frequent checks can add overhead, while a longer delay can postpone reporting. It also determines when lock-wait logging occurs if log_lock_waits is enabled. This setting is not a deadline that cancels every blocked query. The handout describes aborting a victim transaction after a detected cycle; the toy model chooses T1 for repeatability, not as a prediction of a real victim. The documentation also distinguishes shared object-lock table capacity (max_locks_per_transaction, an average capacity contribution, not a row-lock limit) from predicate-lock capacity and promotion settings. Those are separate from deadlock detection. No actual database is connected.",
+    "example": "T0 holds row A. T1 holds row B. Each requests the other's row. Before the detector delay, both wait. When a check finds their cycle, a toy victim is rolled back and the survivor can continue. An ordinary wait without a cycle does not cause that abort.",
+    "prediction": "Does reaching deadlock_timeout mean a query must be canceled?",
+    "answer": "No. It triggers a check; an ordinary lock wait may continue.",
+    "lab": "Choose ordinary contention or a cycle, set the illustrated detector delay, advance half-second ticks, and inspect the check and victim status.",
+    "takeaways": [
+      "A detector delay is not a general lock-wait timeout.",
+      "Victim selection is illustrative; do not depend on a particular real transaction being chosen.",
+      "Shared lock-table capacity is separate from the detector."
+    ],
+    "challengeIds": [
+      "postgres-deadlock-q1",
+      "postgres-deadlock-q2",
+      "postgres-deadlock-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-deadlock",
+        "locators": [
+          "§III, p. 4"
+        ]
+      },
+      {
+        "sourceId": "postgres-locks",
+        "locators": [
+          "§19.12, deadlock_timeout; max_locks_per_transaction; max_pred_locks_per_transaction and promotion settings"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "linux-lockdep",
+    "title": "Linux lockdep: validating lock dependencies",
+    "eyebrow": "Historical lock-class order and IRQ context",
+    "objective": "Detect an inversion from separately observed lock acquisitions without needing an actual deadlock.",
+    "concept": "Linux lockdep tracks classes of logically equivalent locks and their observed usage. For exclusive-lock examples, an acquisition of B while A is held records A→B. Separately observing B→C and C→A closes a dependency cycle that could permit deadlock, even if those acquisitions never overlap in time. This is a historical lock-class dependency graph, not a snapshot of processes currently blocked. The validator also checks interrupt-context usage, including locks acquired in IRQ context and with interrupts enabled, and detects recursive exclusive acquisition. Nested hierarchies may use annotated subclasses; annotations can check whether a required lock is held. Its correctness claims concern observed component chains and stated assumptions, not every unexecuted code path. The browser lab only models exclusive class edges and a simplified single-class IRQ conflict; actual lockdep also handles reader dependency types, contexts and chain caching. It reports warnings rather than enforcing a universal order or automatically recovering a real deadlock.",
+    "example": "First observe A→B in one task, then B→C elsewhere, then C→A. Each individual acquisition might finish normally, yet the combined graph warns of a possible inversion.",
+    "prediction": "Must a three-task deadlock actually occur before the validator can warn?",
+    "answer": "No. Individually observed chains can establish a potential cycle.",
+    "lab": "Record separate class-order edges, test transitive inversion, recursive acquisition and contradictory IRQ usage; reset the history to start a new example.",
+    "takeaways": [
+      "A lock class represents logically equivalent instances.",
+      "Historical dependency cycles differ from current wait-for cycles.",
+      "Coverage depends on the exercised paths and the validator's rules."
+    ],
+    "challengeIds": [
+      "linux-lockdep-q1",
+      "linux-lockdep-q2",
+      "linux-lockdep-q3"
+    ],
+    "sample": null,
+    "sourceType": "Course-derived / original examples",
+    "references": [
+      {
+        "sourceId": "cecs326-deadlock",
+        "locators": [
+          "§V, p. 6"
+        ]
+      },
+      {
+        "sourceId": "kernel-lockdep",
+        "locators": [
+          "Lock-class; Single-lock state rules; Multi-lock dependency rules; Nested data dependencies; Annotations; Proof of 100% correctness; Performance; Recursive read locks"
+        ]
+      }
+    ]
+  },
+  {
     "id": "address-spaces",
     "title": "Address spaces",
     "eyebrow": "Virtual addresses, isolation and transparency",

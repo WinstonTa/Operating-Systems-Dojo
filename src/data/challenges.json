@@ -1948,5 +1948,185 @@
     "hint": "Both keep acting without completing.",
     "explanation": "Backoff or another progress policy may break symmetry.",
     "sourceType": "Original practice"
+  },
+  {
+    "id": "liveness-failures-q1",
+    "lessonId": "liveness-failures",
+    "difficulty": "foundation",
+    "prompt": "Both threads repeatedly release locks and retry without finishing. Which pattern?",
+    "options": [
+      "Livelock",
+      "Normal completion",
+      "Page replacement"
+    ],
+    "answer": 0,
+    "hint": "They remain active.",
+    "explanation": "Livelock is activity without useful progress.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "liveness-failures-q2",
+    "lessonId": "liveness-failures",
+    "difficulty": "foundation",
+    "prompt": "One task is never served while others complete. Which pattern?",
+    "options": [
+      "A necessary circular wait",
+      "Starvation",
+      "A safe sequence"
+    ],
+    "answer": 1,
+    "hint": "Look at per-task versus system progress.",
+    "explanation": "Starvation does not require a wait cycle.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "liveness-failures-q3",
+    "lessonId": "liveness-failures",
+    "difficulty": "foundation",
+    "prompt": "What can help break symmetric retries?",
+    "options": [
+      "Always retry together",
+      "Disable all cleanup",
+      "Randomized or asymmetric backoff"
+    ],
+    "answer": 2,
+    "hint": "Break timing symmetry.",
+    "explanation": "Different retry times can let one task complete.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "concurrency-bug-patterns-q1",
+    "lessonId": "concurrency-bug-patterns",
+    "difficulty": "foundation",
+    "prompt": "A shared reference changes between its check and its use. Which bug?",
+    "options": [
+      "Atomicity violation",
+      "Deadlock by definition",
+      "Starvation by definition"
+    ],
+    "answer": 0,
+    "hint": "A sequence was assumed indivisible.",
+    "explanation": "The check and use were not protected as a unit.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "concurrency-bug-patterns-q2",
+    "lessonId": "concurrency-bug-patterns",
+    "difficulty": "foundation",
+    "prompt": "A consumer uses an object before it is initialized. Which bug?",
+    "options": [
+      "FIFO scheduling",
+      "Order violation",
+      "Circular wait necessarily"
+    ],
+    "answer": 1,
+    "hint": "The required event order was reversed.",
+    "explanation": "Enforce initialization before consumption.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "concurrency-bug-patterns-q3",
+    "lessonId": "concurrency-bug-patterns",
+    "difficulty": "foundation",
+    "prompt": "Which repair handles a missing initialization dependency?",
+    "options": [
+      "A fixed sleep that assumes speed",
+      "Ignore the result",
+      "A protected readiness predicate and condition wait"
+    ],
+    "answer": 2,
+    "hint": "Wait for state rather than timing.",
+    "explanation": "The predicate ensures the dependency is established.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "postgres-deadlock-q1",
+    "lessonId": "postgres-deadlock",
+    "difficulty": "foundation",
+    "prompt": "What does deadlock_timeout control?",
+    "options": [
+      "Delay before checking a lock wait for deadlock",
+      "Maximum lifetime of every transaction",
+      "Number of permitted row locks"
+    ],
+    "answer": 0,
+    "hint": "It schedules investigation, not automatic cancellation.",
+    "explanation": "A wait can continue after a negative check.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "postgres-deadlock-q2",
+    "lessonId": "postgres-deadlock",
+    "difficulty": "foundation",
+    "prompt": "What is the documented default detector delay?",
+    "options": [
+      "100 seconds",
+      "1 second",
+      "0 milliseconds"
+    ],
+    "answer": 1,
+    "hint": "The current documentation gives 1s.",
+    "explanation": "The default balances detection latency and cost.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "postgres-deadlock-q3",
+    "lessonId": "postgres-deadlock",
+    "difficulty": "foundation",
+    "prompt": "What does max_locks_per_transaction NOT directly limit?",
+    "options": [
+      "Shared object-lock capacity sizing",
+      "Average contribution per server process or prepared transaction",
+      "Number of individual row locks"
+    ],
+    "answer": 2,
+    "hint": "Objects and rows are distinct.",
+    "explanation": "The setting sizes the shared object-lock table, not a row-lock limit.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "linux-lockdep-q1",
+    "lessonId": "linux-lockdep",
+    "difficulty": "foundation",
+    "prompt": "What does A→B mean in the lockdep model?",
+    "options": [
+      "B was acquired while A was held",
+      "A process currently owns both locks forever",
+      "B is necessarily a physical CPU"
+    ],
+    "answer": 0,
+    "hint": "It records acquisition order.",
+    "explanation": "The dependency may persist after the task releases its locks.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "linux-lockdep-q2",
+    "lessonId": "linux-lockdep",
+    "difficulty": "foundation",
+    "prompt": "A→B, B→C, C→A observed in separate executions. What can lockdep report?",
+    "options": [
+      "Nothing unless all tasks are blocked now",
+      "Potential lock-order inversion",
+      "Guaranteed database rollback"
+    ],
+    "answer": 1,
+    "hint": "Combine historical edges.",
+    "explanation": "The cycle can expose a risk without an actual deadlock occurring.",
+    "sourceType": "Original practice"
+  },
+  {
+    "id": "linux-lockdep-q3",
+    "lessonId": "linux-lockdep",
+    "difficulty": "foundation",
+    "prompt": "What is the scope of lockdep's validation?",
+    "options": [
+      "All never-executed code without assumptions",
+      "It forces every task into one global scheduling order",
+      "Observed locking chains under validator assumptions"
+    ],
+    "answer": 2,
+    "hint": "Runtime coverage matters.",
+    "explanation": "It validates recorded usage and combinations, not arbitrary unseen paths.",
+    "sourceType": "Original practice"
   }
 ]
