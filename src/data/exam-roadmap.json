@@ -1,0 +1,255 @@
+[
+  {
+    "id": "exam-1",
+    "title": "Exam 1",
+    "subtitle": "Introduction to Operating Systems · Processes and Threads",
+    "source": "CECS 326 Fall 2026, Exam 1 reference sheet, pp. 1–2",
+    "readings": [
+      "OSTEP 2, 4–8, 26–28, 30–32",
+      "Ritchie & Thompson — The UNIX Time-Sharing System (1974)",
+      "Tanenbaum–Torvalds debate — Open Sources, Appendix A",
+      "Baumann et al. — A fork() in the Road (2019)",
+      "Ousterhout — Why Threads Are A Bad Idea (1995)"
+    ],
+    "units": [
+      {
+        "title": "OS roles, history and hardware",
+        "status": "partial",
+        "lessonIds": [
+          "os-roles",
+          "os-history",
+          "hardware-hierarchy",
+          "unix-design"
+        ],
+        "note": "Full lecture-specific five-generation timeline, hardware figures and additional readings remain to ingest."
+      },
+      {
+        "title": "Processes, address spaces, files and system calls",
+        "status": "partial",
+        "lessonIds": [
+          "os-abstractions",
+          "syscall-boundary",
+          "process-creation",
+          "process-termination",
+          "program-execution",
+          "address-spaces",
+          "files-directories"
+        ],
+        "note": "The supplied handout requests an exact eleven-step trace but leaves it unspecified; the Dojo trace is illustrative."
+      },
+      {
+        "title": "Operating system structure",
+        "status": "partial",
+        "lessonIds": [
+          "os-structure"
+        ],
+        "note": "Assigned debate not supplied yet."
+      },
+      {
+        "title": "Process model and PCB",
+        "status": "partial",
+        "lessonIds": [
+          "os-abstractions",
+          "process-creation",
+          "process-termination"
+        ],
+        "note": "Full state-transition model and context switching lesson pending."
+      },
+      {
+        "title": "Threads, races and mutual exclusion",
+        "status": "partial",
+        "lessonIds": [
+          "intro-concurrency"
+        ],
+        "note": "User/kernel thread models, critical-region requirements and locks pending."
+      },
+      {
+        "title": "Synchronization and classic IPC problems",
+        "status": "partial",
+        "lessonIds": [
+          "sysv-semaphores",
+          "posix-semaphores",
+          "sysv-shared-memory",
+          "posix-shared-memory"
+        ],
+        "note": "Monitors, condition variables, producer–consumer, dining philosophers, readers–writers and priority inversion pending."
+      },
+      {
+        "title": "CPU scheduling",
+        "status": "planned",
+        "lessonIds": [],
+        "note": "FCFS, SJF, round robin, priority/aging and turnaround exercises pending."
+      }
+    ]
+  },
+  {
+    "id": "exam-2",
+    "title": "Exam 2",
+    "subtitle": "Memory Management · Deadlock",
+    "source": "CECS 326 Fall 2026, Exam 2 reference sheet, pp. 1–2",
+    "readings": [
+      "OSTEP 13, 15–22 and 32",
+      "Willison — The lethal trifecta for AI agents (2025)",
+      "Kamp — You’re Doing It Wrong (2010)",
+      "Basu et al. — Efficient Virtual Memory for Big Memory Servers (2013)",
+      "Lu et al. — Learning from Mistakes: Real World Concurrency Bugs (2008)",
+      "Jones — What really happened on Mars? (1997)"
+    ],
+    "units": [
+      {
+        "title": "Address spaces and protection",
+        "status": "partial",
+        "lessonIds": [
+          "address-spaces",
+          "base-bounds",
+          "segmentation"
+        ],
+        "note": "Review relocation, protection and fragmentation; deeper lecture exercises pending."
+      },
+      {
+        "title": "Swapping and free-space management",
+        "status": "partial",
+        "lessonIds": [
+          "swapping",
+          "free-space",
+          "segmentation"
+        ],
+        "note": "First/best/worst fit and bitmap/list comparisons need expanded practice."
+      },
+      {
+        "title": "Virtual memory and paging",
+        "status": "partial",
+        "lessonIds": [
+          "paging",
+          "swapping"
+        ],
+        "note": "More page-fault and translation traces pending."
+      },
+      {
+        "title": "Multi-level tables and TLB",
+        "status": "partial",
+        "lessonIds": [
+          "small-page-tables",
+          "tlb"
+        ],
+        "note": "Inverted tables and additional ASID exercises pending."
+      },
+      {
+        "title": "Replacement, working sets and thrashing",
+        "status": "partial",
+        "lessonIds": [
+          "replacement",
+          "swapping"
+        ],
+        "note": "Optimal, clock, dirty-bit, Belady anomaly and working-set exercises pending."
+      },
+      {
+        "title": "Deadlock concepts, Coffman conditions and graphs",
+        "status": "planned",
+        "lessonIds": [],
+        "note": "Resource graphs, single/multi-instance cases and conditions pending."
+      },
+      {
+        "title": "Detection, recovery, avoidance and prevention",
+        "status": "planned",
+        "lessonIds": [],
+        "note": "Ostrich approach, rollback, banker’s safety check, resource ordering pending."
+      },
+      {
+        "title": "Livelock and starvation",
+        "status": "planned",
+        "lessonIds": [],
+        "note": "Distinctions and practical prevention examples pending."
+      }
+    ]
+  },
+  {
+    "id": "exam-3",
+    "title": "Exam 3",
+    "subtitle": "Input/Output Systems · File Systems — Abstraction and Naming",
+    "source": "CECS 326 Fall 2026, Exam 3 reference sheet, pp. 1–2",
+    "readings": [
+      "OSTEP 36–38, 42, 44",
+      "OSTEP 39–41 (chapter 41 optional on the sheet)",
+      "Ben Eater — How does a USB keyboard work? (2021), with PS/2 comparison",
+      "Inotify Watch Exhaustion: A Case Study (course PDF)"
+    ],
+    "units": [
+      {
+        "title": "I/O layers, classes, drivers, MMIO, DMA and interrupts",
+        "status": "partial",
+        "lessonIds": [
+          "hardware-hierarchy",
+          "os-structure",
+          "syscall-boundary"
+        ],
+        "note": "Device classes, IOMMU, precise interrupts, MSI-X and driver case studies pending."
+      },
+      {
+        "title": "I/O software goals, data paths and buffering",
+        "status": "partial",
+        "lessonIds": [
+          "hardware-hierarchy",
+          "intro-persistence"
+        ],
+        "note": "Programmed/interrupt/DMA comparison, buffering layers and spooling pending."
+      },
+      {
+        "title": "User-space I/O and io_uring",
+        "status": "planned",
+        "lessonIds": [],
+        "note": "Shared rings, FUSE, DPDK and associated readings pending."
+      },
+      {
+        "title": "Magnetic disks and arm scheduling",
+        "status": "partial",
+        "lessonIds": [
+          "hardware-hierarchy"
+        ],
+        "note": "FCFS, shortest seek first and elevator calculations pending."
+      },
+      {
+        "title": "SSDs, NVMe, RAID, partitions and stable storage",
+        "status": "partial",
+        "lessonIds": [
+          "intro-persistence"
+        ],
+        "note": "Flash translation, TRIM, NVMe queues, RAID, GPT and crash consistency pending."
+      },
+      {
+        "title": "Clocks and time",
+        "status": "planned",
+        "lessonIds": [],
+        "note": "Y2038, monotonic and realtime clock topics pending."
+      },
+      {
+        "title": "Files, directory structures and path resolution",
+        "status": "partial",
+        "lessonIds": [
+          "files-directories",
+          "file-system-implementation",
+          "os-abstractions",
+          "unix-design"
+        ],
+        "note": "Directory evolution, cold path walks and expanded metadata practice pending."
+      },
+      {
+        "title": "Hard links and symbolic links",
+        "status": "partial",
+        "lessonIds": [
+          "unix-design",
+          "files-directories"
+        ],
+        "note": "Dedicated symlink versus hard-link and unlink traces pending."
+      },
+      {
+        "title": "Optional Fast File System reading",
+        "status": "optional",
+        "lessonIds": [
+          "fast-file-system"
+        ],
+        "note": "OSTEP 41 remains available as an optional exam-three reading."
+      }
+    ]
+  }
+]
