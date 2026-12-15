@@ -109,6 +109,26 @@ try {
   await page.getByText('No matching chapters.').waitFor()
   await search.fill('')
   assert.equal(await page.locator('.chapter').count(),lessons.length)
+  // Existing saved checks drive roadmap status; visits and wrong answers do not complete lessons.
+  await page.getByRole('button',{name:'Exam review roadmap'}).click()
+  const firstLinks=page.locator('.roadmap-lesson[data-lesson-id="'+first.id+'"]')
+  assert.ok(await firstLinks.count()>0)
+  for(const link of await firstLinks.all()){
+    assert.equal(await link.getAttribute('data-progress-status'),'in-progress')
+    assert.match(await link.innerText(),new RegExp('In progress · 1/'+first.challengeIds.length+' checks'))
+  }
+  assert.ok(await page.locator('.roadmap-lesson[data-progress-status="not-started"]').count()>0)
+  assert.equal(await page.locator('.roadmap-lesson[data-progress-status="completed"]').count(),0)
+  await firstLinks.first().click()
+  await page.getByRole('tab',{name:'Practice'}).click()
+  for(const id of first.challengeIds.slice(1)){
+    const item=challenges.find(c=>c.id===id)
+    const row=page.locator('.question').filter({has:page.getByText(item.prompt,{exact:true})})
+    await row.getByRole('radio').nth(item.answer).check()
+    await row.getByRole('button',{name:'Check answer'}).click()
+    await row.locator('.feedback.correct').waitFor()
+  }
+  await page.reload()
   const priorProgress=await page.locator('.progress-meta').innerText()
   await page.getByRole('button',{name:'Exam review roadmap'}).click()
   assert.equal(await page.locator('h1').innerText(),'Exam review roadmap.')
@@ -117,9 +137,21 @@ try {
   assert.equal(await page.getByRole('link',{name:'OSTEP 2',exact:true}).getAttribute('href'),'https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf')
   // Coverage evolves as batches are ingested; test every current status, including zero.
   const roadmap=read('exam-roadmap')
+  for(const link of await firstLinks.all()){
+    assert.equal(await link.getAttribute('data-progress-status'),'completed')
+    assert.match(await link.innerText(),new RegExp('Completed · '+first.challengeIds.length+'/'+first.challengeIds.length+' checks'))
+    assert.equal(await link.locator('svg').count(),1)
+  }
+  assert.ok(await page.locator('.roadmap-lesson[data-progress-status="not-started"]').count()>0)
   for(const exam of roadmap){
     const region=page.getByRole('region',{name:exam.title,exact:true})
     assert.equal(await region.locator('.resource-row').count(),exam.units.length)
+    const tracked=[...new Set(exam.units.filter(u=>u.status!=='optional').flatMap(u=>u.lessonIds))].filter(id=>lessons.find(l=>l.id===id)?.challengeIds.length>0)
+    const expectedCompleted=tracked.includes(first.id)?1:0
+    assert.match(await region.locator('.exam-progress-summary').innerText(),new RegExp(expectedCompleted+' / '+tracked.length+' completed'))
+    const bar=region.getByRole('progressbar',{name:exam.title+' completed lessons'})
+    assert.equal(await bar.getAttribute('value'),String(expectedCompleted))
+    assert.equal(await bar.getAttribute('max'),String(tracked.length))
     for(const status of ['partial','planned','optional']){
       assert.equal(await region.locator('.coverage.'+status).count(),exam.units.filter(unit=>unit.status===status).length,exam.id+' '+status+' coverage')
     }
@@ -146,6 +178,12 @@ try {
   assert.equal(await page.locator('.progress-meta').innerText(),priorProgress)
   assert.equal(await page.locator('.chapter').count(),lessons.length)
   await page.setViewportSize({width:390,height:844})
+  await page.getByRole('button',{name:'Open navigation'}).click()
+  await page.locator('.sidebar.open').waitFor()
+  await page.getByRole('button',{name:'Exam review roadmap'}).click()
+  assert.equal(await page.locator('.sidebar.open').count(),0)
+  assert.equal(await firstLinks.first().getAttribute('data-progress-status'),'completed')
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'mobile roadmap overflows')
   await page.getByRole('button',{name:'Open navigation'}).click()
   await page.locator('.sidebar.open').waitFor()
   await page.locator('.chapter').last().click()
