@@ -1,46 +1,65 @@
 # Operating Systems Dojo
 
-**Interactive operating systems learning lab.** Covers all nineteen supplied chapters from the TaskBoard OperatingSystemsDojo references, with a pedagogical flow of **Understand → See → Predict → Try → Explain → Practice → Revisit**.
+An interactive, local-first operating systems learning lab. Learn through **Understand → See → Predict → Try → Explain → Practice → Revisit**.
 
-## Features
-- Nineteen chapter lessons: nine virtual-memory topics (13, 15–22), three file-system topics (39–41), and seven Linux process/IPC chapters (24, 25, 27, 47, 48, 53, 54).
-- Browser-only deterministic teaching simulations with event traces and state inspectors. **These are not actual kernel system calls.**
-- Thirty-eight authored multiple-choice knowledge checks with hints and explanatory feedback; progress saved to browser `localStorage`.
-- Seven original Linux C examples, plus compilation and execution instructions in [examples/README.md](examples/README.md).
-- Responsive navigation, chapter search, source attribution, no login or telemetry backend.
+## Curriculum (V2 foundation)
 
-## Run locally
+- 19 lessons in four topic groups: memory virtualization (9), processes and execution (3), files and file systems (3), and IPC (4).
+- 38 original practice checks; 7 original Linux C examples.
+- Deterministic browser simulations are illustrative, not actual kernel calls. C programs run separately on Linux.
+- Search, topic navigation, multi-source references and browser-local progress. No accounts or backend.
+- Original explanations informed by OSTEP and TLPI. See [CONTENT_MAP.md](CONTENT_MAP.md) and [PROJECT_BRIEF.md](PROJECT_BRIEF.md).
 
-Node.js 22+ recommended.
+## Local development
+
+Use Node.js 22 (at least 22.12) and npm; `.nvmrc` declares the major version. Use the committed npm lockfile.
 
 ```sh
-npm install
+npm ci
 npm run dev
-# open the local URL displayed by Vite
 ```
+
+Before pushing a change:
 
 ```sh
 npm run validate
 npm test
 npm run typecheck
 npm run build
-npm run preview
+npm run preview -- --port 4173 --strictPort
 ```
 
-## Architecture
-- `src/data/lessons.json` — course-derived paraphrased chapter lessons and source references
-- `src/data/challenges.json` — original practice prompts, answer indices, hints and explanations
-- `src/lib/simulator.mjs` — pure deterministic illustrative process/IPC state transitions
-- `src/App.tsx` — lesson deck, simulation lab, graded practice and source reference
-- `src/styles.css` — responsive interface
-- `tests/` and `scripts/validate-content.mjs` — curriculum integrity and model behavior checks
-- `examples/` — real C programs to compile and execute on Linux
+The preview serves the built `dist/` directory. To reproduce the optional Chromium smoke check, with preview running in another terminal:
 
-## Scope and provenance
-See [PROJECT_BRIEF.md](PROJECT_BRIEF.md) and [CONTENT_MAP.md](CONTENT_MAP.md). Source material lives at TaskBoard `tasks_OperatingSystemsDojo`. We paraphrase and build new visual representations; textbook figure text was available as OCR-like content in some chapters but original image assets were not. No copyrighted source chapters are copied into this app. This app is for learning, not an exhaustive Linux/POSIX specification.
+```sh
+npm install --no-save --package-lock=false playwright@1.55.0
+npx playwright install chromium
+node scripts/browser-smoke.mjs
+```
 
-## Deploy
-Import `WinstonTa/Operating-Systems-Dojo` into Vercel using the Vite framework, build `npm run build`, output `dist`. `vercel.json` provides a SPA rewrite. No API keys or backend are needed. Deploy directly from `main` during rapid development. Browser localStorage progress is per-origin, per-browser.
+Linux CI installs browser OS dependencies as well. See [examples/README.md](examples/README.md) for native C instructions.
 
-## Verification status
-GitHub Actions has separate web validation/typecheck/build and strict Linux C compilation jobs. The frontend and 19 state-machine scenarios are checked on each push. Their actual run statuses should be checked before merging. CLI checks cannot substitute for a browser accessibility or Vercel preview smoke test.
+## Architecture and expansion
+
+| Path | Responsibility |
+|---|---|
+| `src/data/curriculum.json` | Source collections, unique source IDs, and ordered topic groups |
+| `src/data/lessons.json` | Stable lesson IDs, original content, source/locator lists, question IDs and optional C example |
+| `src/data/challenges.json` | Stable original question IDs and feedback |
+| `src/lib/curriculum.mjs` | Pure structural and cross-reference validation |
+| `src/lib/simulator.mjs` | Common state/transition facade and domain registry |
+| `src/lib/simulations/` | Memory, filesystem, process and IPC domain implementations |
+| `src/App.tsx` | Learning interface and browser progress |
+| `tests/`, `scripts/` | Validation, unit and browser checks |
+
+See [CURRICULUM_GUIDE.md](CURRICULUM_GUIDE.md) for a new-content checklist. Raw course materials remain private; public citations do not require TaskBoard access. Follow [GITHUB_BEST_PRACTICES.md](GITHUB_BEST_PRACTICES.md).
+
+## Deploy to Vercel (human operator)
+
+Import this repository, select production branch `main`, framework Vite, Node.js 22.x, root directory repository root, install command `npm ci`, build command `npm run build`, output directory `dist`. The checked-in `vercel.json` supplies the framework, commands, output and SPA rewrite. No environment variables or secrets are required. Progress is stored per browser and origin, so a new deployment URL starts with separate local progress.
+
+Before importing, verify the latest [GitHub Actions run](https://github.com/WinstonTa/Operating-Systems-Dojo/actions?query=branch%3Amain) at the intended SHA. After deployment, open the actual Vercel URL and test navigation, one simulation, practice persistence, a source link and mobile navigation. A CI build or local preview does not prove the live site is deployed.
+
+## Verification
+
+[Verify Dojo](.github/workflows/verify.yml) performs npm clean install, curriculum validation, unit tests, typecheck, production build, HTTP asset smoke, Chromium interaction smoke, and compilation/execution of all seven native Linux examples. Check actual results for the exact SHA; no live deployment is claimed.

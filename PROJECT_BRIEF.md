@@ -1,21 +1,20 @@
-# Operating Systems Dojo — Project Brief
+# Operating Systems Dojo — V2 Project Brief
 
 ## Goal
-Help learners understand and experiment with Linux process lifecycle and interprocess communication through accurate deterministic visual models, worked explanations, predictions, practice, and original C examples.
+A course-wide operating systems learning lab combining conceptual models and Linux programming, using the existing 19 lessons as a stable foundation.
 
-## Approved scope
-All nineteen chapter exports in [TaskBoard/tasks_OperatingSystemsDojo](https://github.com/WinstonTa/TaskBoard/tree/main/tasks_OperatingSystemsDojo): Chapters 13, 15–22, 24, 25, 27, 39–41, 47–48, 53–54. The scope includes fork/wait, termination, exec, System V semaphores/shared memory, POSIX semaphores/shared memory. Explicitly excluded: unprovided course chapters, live arbitrary native execution, account storage, instructor source reproduction.
+## Scope
+The approved baseline is the 12 OSTEP and 7 TLPI supplied chapters in [CONTENT_MAP.md](CONTENT_MAP.md), with 38 original practice checks, 19 simulations and seven original C examples. Refactoring does not add unprovided chapters. New lecture material will be inventoried privately and mapped before ingestion. Exclusions: redistribution of instructor/textbook exports, arbitrary native code execution in the browser, account storage and backend integrations.
 
 ## User decisions
-- Repository: WinstonTa/Operating-Systems-Dojo.
-- All seven chapter exports are in scope.
-- Hybrid client-only execution: deterministic browser simulations plus original C programs and Linux build/run instructions.
-- Public Vercel static site; paraphrase instructor/textbook material, don't redistribute the original exports or their diagrams.
-- Rapid development: commit and push reviewable increments directly to main, per updated user direction.
-- Keep TaskBoard as coordination source; no Supabase, Master-Memory or live agent bus without authorization.
+- Public static React/TypeScript/Vite app, Vercel-ready; deployment by the human operator.
+- Private TaskBoard for source inventory and coordination, public Dojo for product code and original educational content.
+- Preserve stable lesson and question IDs, progress key and existing learning flow.
+- Small reviewable commits directly to app main during the authorized rapid development period; follow GITHUB_BEST_PRACTICES.md.
+- No Supabase, Master-Memory or live agent bus without authorization.
 
 ## Product contract
-React 19, TypeScript, Vite. Versioned data under src/data, pure state-machine logic in src/lib, browser localStorage for progress, no API keys, safe deterministic exercise evaluation. Follow Understand → See → Predict → Try → Explain → Practice → Revisit. All simulations explicitly labeled and state-machine unit tested. C code never executes in the browser.
+Versioned curriculum manifest with unique source IDs and ordered topic groups, multiple public citations per lesson, explicit source locators, extensible integrity checks, independent simulator domains, localStorage progress and no runtime secrets. Browser models are not Linux system calls. Original C examples run on Linux.
 
 ## Acceptance
-Nineteen navigable chapters; sourced explanations, runnable predictive state changes, graded exercises with hint and explanation, seven mapped Linux C examples for process/IPC; twelve additional virtual-memory/file-system interactive models, local progress, source map, responsive UI, validation and build CI, Vercel configuration. Clearly distinguish passing tests, actual browser QA and actual deployment.
+All existing content remains reachable; manifest validates coverage and relationship integrity without a fixed chapter count; simulator actions are registered and tested; source citations are public; clean install, typecheck, production build, preview smoke, browser smoke and Linux C compile/run checks are recorded against the exact commit. Vercel configuration is prepared, not deployed.
