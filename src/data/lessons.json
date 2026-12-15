@@ -26,7 +26,17 @@
       "address-spaces-b"
     ],
     "sample": null,
-    "sourceType": "Course-derived / paraphrased"
+    "sourceType": "Course-derived / paraphrased",
+    "references": [
+      {
+        "sourceId": "ostep-13",
+        "locators": [
+          "13.2",
+          "13.3",
+          "13.4"
+        ]
+      }
+    ]
   },
   {
     "id": "base-bounds",
@@ -55,7 +65,17 @@
       "base-bounds-b"
     ],
     "sample": null,
-    "sourceType": "Course-derived / paraphrased"
+    "sourceType": "Course-derived / paraphrased",
+    "references": [
+      {
+        "sourceId": "ostep-15",
+        "locators": [
+          "15.2",
+          "15.3",
+          "15.5"
+        ]
+      }
+    ]
   },
   {
     "id": "segmentation",
@@ -86,7 +106,19 @@
       "segmentation-b"
     ],
     "sample": null,
-    "sourceType": "Course-derived / paraphrased"
+    "sourceType": "Course-derived / paraphrased",
+    "references": [
+      {
+        "sourceId": "ostep-16",
+        "locators": [
+          "16.1",
+          "16.2",
+          "16.3",
+          "16.4",
+          "16.6"
+        ]
+      }
+    ]
   },
   {
     "id": "free-space",
@@ -115,7 +147,17 @@
       "free-space-b"
     ],
     "sample": null,
-    "sourceType": "Course-derived / paraphrased"
+    "sourceType": "Course-derived / paraphrased",
+    "references": [
+      {
+        "sourceId": "ostep-17",
+        "locators": [
+          "17.2",
+          "17.3",
+          "17.4"
+        ]
+      }
+    ]
   },
   {
     "id": "paging",
@@ -145,7 +187,18 @@
       "paging-b"
     ],
     "sample": null,
-    "sourceType": "Course-derived / paraphrased"
+    "sourceType": "Course-derived / paraphrased",
+    "references": [
+      {
+        "sourceId": "ostep-18",
+        "locators": [
+          "18.1",
+          "18.2",
+          "18.3",
+          "18.4"
+        ]
+      }
+    ]
   },
   {
     "id": "tlb",
@@ -177,7 +230,20 @@
       "tlb-b"
     ],
     "sample": null,
-    "sourceType": "Course-derived / paraphrased"
+    "sourceType": "Course-derived / paraphrased",
+    "references": [
+      {
+        "sourceId": "ostep-19",
+        "locators": [
+          "19.1",
+          "19.2",
+          "19.3",
+          "19.4",
+          "19.5",
+          "19.6"
+        ]
+      }
+    ]
   },
   {
     "id": "small-page-tables",
@@ -207,7 +273,18 @@
       "small-page-tables-b"
     ],
     "sample": null,
-    "sourceType": "Course-derived / paraphrased"
+    "sourceType": "Course-derived / paraphrased",
+    "references": [
+      {
+        "sourceId": "ostep-20",
+        "locators": [
+          "20.1",
+          "20.2",
+          "20.3",
+          "20.4"
+        ]
+      }
+    ]
   },
   {
     "id": "swapping",
@@ -238,7 +315,19 @@
       "swapping-b"
     ],
     "sample": null,
-    "sourceType": "Course-derived / paraphrased"
+    "sourceType": "Course-derived / paraphrased",
+    "references": [
+      {
+        "sourceId": "ostep-21",
+        "locators": [
+          "21.1",
+          "21.2",
+          "21.3",
+          "21.4",
+          "21.5"
+        ]
+      }
+    ]
   },
   {
     "id": "replacement",
@@ -270,7 +359,20 @@
       "replacement-b"
     ],
     "sample": null,
-    "sourceType": "Course-derived / paraphrased"
+    "sourceType": "Course-derived / paraphrased",
+    "references": [
+      {
+        "sourceId": "ostep-22",
+        "locators": [
+          "22.2",
+          "22.3",
+          "22.5",
+          "22.6",
+          "22.8",
+          "22.11"
+        ]
+      }
+    ]
   },
   {
     "id": "process-creation",
@@ -299,7 +401,18 @@
       "fork-return",
       "fork-order"
     ],
-    "sample": "fork_wait.c"
+    "sample": "fork_wait.c",
+    "references": [
+      {
+        "sourceId": "tlpi-24",
+        "locators": [
+          "24.1",
+          "24.2",
+          "24.4",
+          "24.5"
+        ]
+      }
+    ]
   },
   {
     "id": "process-termination",
@@ -328,7 +441,18 @@
       "exit-handlers",
       "wait-zombie"
     ],
-    "sample": "exit_vs__exit.c"
+    "sample": "exit_vs__exit.c",
+    "references": [
+      {
+        "sourceId": "tlpi-25",
+        "locators": [
+          "25.1",
+          "25.2",
+          "25.3",
+          "25.4"
+        ]
+      }
+    ]
   },
   {
     "id": "program-execution",
@@ -358,7 +482,19 @@
       "exec-pid",
       "cloexec"
     ],
-    "sample": "exec_demo.c"
+    "sample": "exec_demo.c",
+    "references": [
+      {
+        "sourceId": "tlpi-27",
+        "locators": [
+          "27.1",
+          "27.2",
+          "27.3",
+          "27.4",
+          "27.5"
+        ]
+      }
+    ]
   },
   {
     "id": "files-directories",
@@ -392,7 +528,22 @@
       "files-directories-b"
     ],
     "sample": null,
-    "sourceType": "Course-derived / paraphrased"
+    "sourceType": "Course-derived / paraphrased",
+    "references": [
+      {
+        "sourceId": "ostep-39",
+        "locators": [
+          "39.1",
+          "39.2",
+          "39.4",
+          "39.5",
+          "39.6",
+          "39.9",
+          "39.14",
+          "39.15"
+        ]
+      }
+    ]
   },
   {
     "id": "file-system-implementation",
@@ -425,7 +576,21 @@
       "file-system-implementation-b"
     ],
     "sample": null,
-    "sourceType": "Course-derived / paraphrased"
+    "sourceType": "Course-derived / paraphrased",
+    "references": [
+      {
+        "sourceId": "ostep-40",
+        "locators": [
+          "40.1",
+          "40.2",
+          "40.3",
+          "40.4",
+          "40.5",
+          "40.6",
+          "40.7"
+        ]
+      }
+    ]
   },
   {
     "id": "fast-file-system",
@@ -457,7 +622,20 @@
       "fast-file-system-b"
     ],
     "sample": null,
-    "sourceType": "Course-derived / paraphrased"
+    "sourceType": "Course-derived / paraphrased",
+    "references": [
+      {
+        "sourceId": "ostep-41",
+        "locators": [
+          "41.1",
+          "41.2",
+          "41.3",
+          "41.4",
+          "41.5",
+          "41.6"
+        ]
+      }
+    ]
   },
   {
     "id": "sysv-semaphores",
@@ -489,7 +667,21 @@
       "sysv-block",
       "sysv-init"
     ],
-    "sample": "sysv_sem.c"
+    "sample": "sysv_sem.c",
+    "references": [
+      {
+        "sourceId": "tlpi-47",
+        "locators": [
+          "47.1",
+          "47.2",
+          "47.3",
+          "47.5",
+          "47.6",
+          "47.7",
+          "47.8"
+        ]
+      }
+    ]
   },
   {
     "id": "sysv-shared-memory",
@@ -520,7 +712,20 @@
       "sysv-visibility",
       "sysv-sync"
     ],
-    "sample": "sysv_shm.c"
+    "sample": "sysv_shm.c",
+    "references": [
+      {
+        "sourceId": "tlpi-48",
+        "locators": [
+          "48.1",
+          "48.2",
+          "48.3",
+          "48.4",
+          "48.6",
+          "48.7"
+        ]
+      }
+    ]
   },
   {
     "id": "posix-semaphores",
@@ -550,7 +755,19 @@
       "posix-block",
       "posix-unlink"
     ],
-    "sample": "posix_sem.c"
+    "sample": "posix_sem.c",
+    "references": [
+      {
+        "sourceId": "tlpi-53",
+        "locators": [
+          "53.1",
+          "53.2",
+          "53.3",
+          "53.4",
+          "53.5"
+        ]
+      }
+    ]
   },
   {
     "id": "posix-shared-memory",
@@ -580,6 +797,18 @@
       "posix-size",
       "posix-lifecycle"
     ],
-    "sample": "posix_shm.c"
+    "sample": "posix_shm.c",
+    "references": [
+      {
+        "sourceId": "tlpi-54",
+        "locators": [
+          "54.1",
+          "54.2",
+          "54.3",
+          "54.4",
+          "54.5"
+        ]
+      }
+    ]
   }
 ]

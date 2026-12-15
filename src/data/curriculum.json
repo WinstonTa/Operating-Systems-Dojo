@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "collections": [
+    {
+      "id": "ostep",
+      "title": "Operating Systems: Three Easy Pieces",
+      "shortTitle": "OSTEP",
+      "authors": "Remzi H. Arpaci-Dusseau and Andrea C. Arpaci-Dusseau",
+      "edition": "1.10",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+    },
+    {
+      "id": "tlpi",
+      "title": "The Linux Programming Interface",
+      "shortTitle": "TLPI",
+      "authors": "Michael Kerrisk",
+      "edition": "2010",
+      "url": "https://man7.org/tlpi/"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ostep-13",
+      "collection": "ostep",
+      "chapter": "13",
+      "title": "Address spaces",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf"
+    },
+    {
+      "id": "ostep-15",
+      "collection": "ostep",
+      "chapter": "15",
+      "title": "Address translation",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf"
+    },
+    {
+      "id": "ostep-16",
+      "collection": "ostep",
+      "chapter": "16",
+      "title": "Segmentation",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-segmentation.pdf"
+    },
+    {
+      "id": "ostep-17",
+      "collection": "ostep",
+      "chapter": "17",
+      "title": "Free-space management",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf"
+    },
+    {
+      "id": "ostep-18",
+      "collection": "ostep",
+      "chapter": "18",
+      "title": "Paging",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf"
+    },
+    {
+      "id": "ostep-19",
+      "collection": "ostep",
+      "chapter": "19",
+      "title": "Translation lookaside buffers",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf"
+    },
+    {
+      "id": "ostep-20",
+      "collection": "ostep",
+      "chapter": "20",
+      "title": "Smaller page tables",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-smalltables.pdf"
+    },
+    {
+      "id": "ostep-21",
+      "collection": "ostep",
+      "chapter": "21",
+      "title": "Beyond physical memory",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf"
+    },
+    {
+      "id": "ostep-22",
+      "collection": "ostep",
+      "chapter": "22",
+      "title": "Page replacement policies",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf"
+    },
+    {
+      "id": "tlpi-24",
+      "collection": "tlpi",
+      "chapter": "24",
+      "title": "Process creation",
+      "url": "https://man7.org/tlpi/"
+    },
+    {
+      "id": "tlpi-25",
+      "collection": "tlpi",
+      "chapter": "25",
+      "title": "Process termination",
+      "url": "https://man7.org/tlpi/"
+    },
+    {
+      "id": "tlpi-27",
+      "collection": "tlpi",
+      "chapter": "27",
+      "title": "Program execution",
+      "url": "https://man7.org/tlpi/"
+    },
+    {
+      "id": "ostep-39",
+      "collection": "ostep",
+      "chapter": "39",
+      "title": "Files and directories",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf"
+    },
+    {
+      "id": "ostep-40",
+      "collection": "ostep",
+      "chapter": "40",
+      "title": "File-system implementation",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf"
+    },
+    {
+      "id": "ostep-41",
+      "collection": "ostep",
+      "chapter": "41",
+      "title": "Fast File System and locality",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-ffs.pdf"
+    },
+    {
+      "id": "tlpi-47",
+      "collection": "tlpi",
+      "chapter": "47",
+      "title": "System V semaphores",
+      "url": "https://man7.org/tlpi/"
+    },
+    {
+      "id": "tlpi-48",
+      "collection": "tlpi",
+      "chapter": "48",
+      "title": "System V shared memory",
+      "url": "https://man7.org/tlpi/"
+    },
+    {
+      "id": "tlpi-53",
+      "collection": "tlpi",
+      "chapter": "53",
+      "title": "POSIX semaphores",
+      "url": "https://man7.org/tlpi/"
+    },
+    {
+      "id": "tlpi-54",
+      "collection": "tlpi",
+      "chapter": "54",
+      "title": "POSIX shared memory",
+      "url": "https://man7.org/tlpi/"
+    }
+  ],
+  "groups": [
+    {
+      "id": "memory",
+      "title": "Memory virtualization",
+      "lessonIds": [
+        "address-spaces",
+        "base-bounds",
+        "segmentation",
+        "free-space",
+        "paging",
+        "tlb",
+        "small-page-tables",
+        "swapping",
+        "replacement"
+      ]
+    },
+    {
+      "id": "processes",
+      "title": "Processes and execution",
+      "lessonIds": [
+        "process-creation",
+        "process-termination",
+        "program-execution"
+      ]
+    },
+    {
+      "id": "filesystems",
+      "title": "Files and file systems",
+      "lessonIds": [
+        "files-directories",
+        "file-system-implementation",
+        "fast-file-system"
+      ]
+    },
+    {
+      "id": "ipc",
+      "title": "Interprocess communication",
+      "lessonIds": [
+        "sysv-semaphores",
+        "sysv-shared-memory",
+        "posix-semaphores",
+        "posix-shared-memory"
+      ]
+    }
+  ]
+}
